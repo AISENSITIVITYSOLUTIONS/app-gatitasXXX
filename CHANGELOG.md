@@ -1,0 +1,99 @@
+# Cambios
+
+
+## 2026-11-23 — gatitasXXX
+
+- Copia de app-gatitos (master 087f508) como proyecto independiente `gatitasxxx`.
+- Nueva capa de efectos en `src/effects/`: ruleta 3D, partículas, aura de cursor, marquesinas, contadores, revelado al desplazar, inclinación 3D y botones magnéticos.
+- El sitio ya no se rompe si falta la configuración de Firebase: oculta «Entrar» y sigue funcionando.
+
+## 2026-10-07
+
+- Se conserva el repositorio privado y la rama master existentes.
+- Se desactiva la carga del MP4 para publicar la página sin video local.
+- Se eliminan autoplay, fuentes remotas y referencias institucionales del README.
+- El catálogo real queda vacío; los espacios pendientes se generan por separado.
+- Se distinguen «Ver presentación» y «Ver video».
+- El aviso antecede al montaje del catálogo; la salida muestra una pantalla neutral.
+- Se añade reapertura del aviso, diálogo nativo, pausa al cerrar y devolución del foco.
+- Los enlaces externos requieren proveedor, host exacto, ruta oficial y parámetros permitidos.
+- Se fija la configuración React/Vite y se incorporan pruebas de validación.
+- Hosting se asocia al proyecto independiente comprobado; se corrige la caché del MP4.
+- Se documentan contenido, publicación, dominio y limitaciones de verificación.
+
+## 2026-10-15 — Rediseño prémium y primeros videos
+
+- Nuevo sistema visual «sala privada»: Fraunces + Manrope alojadas localmente, paleta tinta y oro, profundidad 3D en hero y tarjetas.
+- Tres YouTube Shorts publicados en los primeros recuadros (formato 9:16), reproducidos dentro de la tarjeta desde youtube-nocookie solo tras un clic.
+- Proveedor `youtube` aprobado con host exacto, ruta anclada y sandbox.
+- CSP de Hosting: `frame-src` a youtube-nocookie e `img-src` a i.ytimg.com; Referrer-Policy `strict-origin-when-cross-origin` (requerido por YouTube).
+- Se elimina `premium.css`; los estilos quedan unificados en `styles.css`.
+- v2: fichas compactas (cinco por fila en escritorio), dos Shorts nuevos (RA4ngw9lYTk, aUgemX_W2GE) y cinco espacios de muestra con el video común en bucle silencioso.
+
+## 2026-10-15 — Catálogo de 50 piezas y sitio para todo público
+
+- Se retira el aviso de edad (+18): el contenido es apto para todas las edades. Se eliminan `AgeGate.jsx`, sus estilos y la configuración asociada.
+- El catálogo pasa de 10 a 50 YouTube Shorts verticales; cada identificador se verificó contra su miniatura vertical (oar2) y se revisó visualmente.
+- Se excluyen piezas generadas con IA, animaciones, rescates con lesiones visibles y miniaturas engañosas.
+- Nueva categoría «Amistad» (perros y gatos). La sección muestra el conteo real de piezas.
+- Las pruebas exigen 50 entradas con identificadores únicos, título y categoría.
+
+## 2026-10-15 — Recuadros compactos
+
+- Las tarjetas se reducen a la mitad: 10 por fila en PC, 8 en laptop, 6 en tableta horizontal, 5 en tableta vertical y 3 en celular.
+- Al reproducir, la tarjeta se amplía a 3 columnas y se centra en pantalla; el resto se reacomoda sin huecos.
+- En tamaño compacto se ocultan categoría, autor y descripción; quedan número, título y «Ver en YouTube».
+
+## 2026-10-15 — Descubrimiento: ediciones, Sorpréndeme y compartir
+
+- Ediciones semanales (`src/data/editions.js`): la más reciente va primero, con etiqueta «Nuevo», y alimenta la portada. Aviso para quien regresa tras una edición nueva.
+- Botón «Sorpréndeme» (portada y barra superior): reproduce un video aún no visto por ese navegador.
+- Compartir por video: menú nativo en celular; en PC copia el enlace y ofrece WhatsApp y X. Cada video tiene enlace directo `/?v=ID`, que lo resalta al abrir.
+- Créditos: los 50 videos muestran su canal (oEmbed oficial de YouTube); los 50 admiten inserción.
+- Guía de operación en `docs/ediciones.md`. Pruebas nuevas en `tests/discovery.test.js`.
+
+## 2026-10-15 — Página propia por edición
+
+- `npm run build` ejecuta `scripts/prerender.mjs`: genera `/edicion/0N/` por edición y metadatos de la portada (título, descripción, canónica, Open Graph, Twitter y JSON-LD), con la lista de videos legible sin JavaScript.
+- `sitemap.xml` y `robots.txt` generados en cada compilación.
+- Imágenes para compartir 1200×630 en `public/og/` (`scripts/og_image.py`).
+- En `/edicion/0N/` la app muestra esa edición primero, con su presentación; el pie enlaza a todas las ediciones.
+- `SITE.url` configurable para el futuro subdominio `gatitos.nni.ai`.
+
+## 2026-10-16 — Dominio gatitos.nni.ai
+
+- `SITE.url` pasa a `https://gatitos.nni.ai`: enlaces canónicos, sitemap, robots y vistas previas usan el subdominio propio.
+
+## 2026-10-16 — Secuencia cinematográfica en la portada
+
+- La parte derecha del hero pasa de tres tarjetas inclinadas a un «Recorrido visual»: 12 portadas verticales con título y canal que se deslizan despacio en bucle continuo.
+- Se pausa al pasar el cursor o con el foco del teclado; un clic reproduce el video en la selección.
+- Con «reducir movimiento» activado queda como carrusel desplazable sin animación.
+- Usa la miniatura vertical (oar2) en lugar de la horizontal recortada.
+
+## 2026-10-16 — Recorrido visual siempre en movimiento
+
+- El recorrido de portadas se desliza solo también con «reducir movimiento» activado (antes quedaba quieto con barra de desplazamiento). Sin barra visible; se pausa al pasar el cursor o al tocarlo.
+
+## 2026-10-24 — Sin sección «El espacio»
+
+- Se elimina la sección «02 — El espacio» y su enlace en el menú: repetía lo que ya dicen la portada y las tarjetas. La página pasa de la selección directamente al pie.
+
+## 2026-10-25 — Voz cercana y filtros por necesidad
+
+- Cambio en el tono del hero (Opción A): «Para cuando necesitas un gatito» en lugar de «El arte de mirar despacio». El título es ahora «Elegidos uno a uno» y la descripción menciona reírse, enternecerse y compartir.
+- El botón principal cambia de «Sorpréndeme» a «Dame un gatito».
+- Se agregan cinco botones de filtro antes de la grid: «Todos» (✨), «Reírme» (😂), «Ternura» (🥹), «Calma» (😌) y «Amigos» (🐶🐱). Filtran por categoría (Humor, Ternura, Cotidiano, Amistad).
+- La selección en localStorage se persiste (`gatitos-category`), recordando la preferencia del usuario en futuras visitas.
+- Los conteos de la portada y la selección ahora reflejan los videos filtrados, no todos.
+- Estilos nuevos: `.category-filter`, `.filter-btn` con estado `.is-active`; responsive en móvil.
+
+## 2026-10-25 — Dedicatorias al compartir + Gatito del día
+
+- Se agregan cuatro dedicatorias predefinidas al compartir: «Esto me recordó a ti 🐱», «Para que te rías un ratito 😂», «Para mi grupo de la familia 👨‍👩‍👧‍👦» y «Mira, es igualito a tu gato 🪞». Al compartir, el usuario elige una y el mensaje se personaliza según la dedicatoria elegida.
+- Se introduce el «Gatito del día»: un video destacado que es el mismo para todos ese día (cambia a medianoche). Aparece arriba del recorrido visual con miniatura y título.
+- Nuevo componente `.daily-pet` con botón para reproducir el gatito del día.
+- La función `buildShareText()` ahora acepta una dedicatoria como parámetro.
+- Se exportan `SHARE_TEMPLATES` y `getDailyPet()` desde `discovery.js`.
+- El componente Toast ahora soporta acciones con `onClick` además de enlaces (`href`).
+- Estilos nuevos: `.daily-pet`, `.daily-button`, `.daily-cover`, `.daily-meta` y `.toast-action-btn`.

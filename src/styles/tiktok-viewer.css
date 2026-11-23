@@ -1,0 +1,65 @@
+.tiktok-viewer-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+}
+
+.tiktok-header {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+.tiktok-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.tiktok-header p {
+  margin: 0.5rem 0 0 0;
+  opacity: 0.95;
+  font-size: 1rem;
+}
+
+.tiktok-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.tiktok-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tiktok-container iframe {
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+  .tiktok-header {
+    padding: 1.5rem;
+  }
+
+  .tiktok-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .tiktok-main {
+    padding: 1rem;
+  }
+
+  .tiktok-container iframe {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 325px;
+  }
+}

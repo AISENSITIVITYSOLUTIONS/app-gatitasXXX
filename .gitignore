@@ -1,0 +1,8 @@
+node_modules/
+.qa/
+dist/
+.firebase/
+.env
+.env.*
+!.env.example
+npm-debug.log*

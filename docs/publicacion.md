@@ -1,33 +1,40 @@
-# Publicación de gatitasXXX en Firebase Hosting
+# Publicación de GatitasXXX en Firebase Hosting (cuenta de Google aparte)
 
-Proyecto Firebase propio: `gatitasxxx` (asociado en `.firebaserc`). Es independiente de `app-gatitos-web`; no despliegues este repositorio en el proyecto de Gatit@s.
-
-Si el ID `gatitasxxx` ya está ocupado en Firebase, usa otro (por ejemplo `gatitasxxx-nni`) y cámbialo también en `.firebaserc` y en `SITE.url` (`src/config/site.js`).
+GatitasXXX vive en una cuenta de Google dedicada solo a este sitio (**murrieta.filipo@gmail.com**), separada de fdealbam@nni.ai. Si Google llegara a suspender esa cuenta por el contenido para adultos, los demás proyectos no se ven afectados. No agregues esa cuenta como miembro de proyectos de NNI ni al revés.
 
 ## Primera vez (PowerShell, en la PC de Felipe)
 
+1. Crea la cuenta de Google en https://accounts.google.com/signup y entra con ella a https://console.firebase.google.com/ para aceptar los términos.
+2. En la terminal:
+
 ```powershell
-cd "H:\Telegram Desktop\0 NNI issues"
-git clone https://github.com/AISENSITIVITYSOLUTIONS/gatitasXXX.git
-cd gatitasXXX
+cd "H:\Telegram Desktop\0 NNI issues\App GatitasXXX"
+git fetch origin
+git checkout master
+git pull
 npm install
-firebase login                     # cuenta fdealbam@nni.ai
-firebase projects:create gatitasxxx --display-name "gatitasXXX"
-firebase use gatitasxxx
+firebase logout                    # cierra la sesión de fdealbam@nni.ai
+firebase login                     # entra con murrieta.filipo@gmail.com
+firebase projects:create gatitasxxx-18 --display-name "GatitasXXX"
+firebase use gatitasxxx-18
 npm run build
 firebase deploy --only hosting
 ```
 
-El sitio queda en `https://gatitasxxx.web.app`.
+El sitio queda en `https://gatitasxxx-18.web.app`.
 
-## Inicio de sesión y generador con IA (opcional)
+Si `gatitasxxx-18` ya está ocupado, elige otro ID (por ejemplo `gatitasxxx-mx`) y cámbialo en **dos** lugares antes de compilar: `.firebaserc` (`"default"`) y `url` en `src/config/site.js`.
 
-Sin archivo `.env`, el sitio funciona completo (catálogo, Sorpréndeme, compartir, ruleta y efectos) y simplemente oculta el botón «Entrar». Para activar el inicio de sesión:
+3. Al terminar, si vas a seguir trabajando en otros proyectos de NNI: `firebase logout` y `firebase login` con fdealbam@nni.ai. Para no cerrar sesión cada vez, puedes tener las dos cuentas: `firebase login:add murrieta.filipo@gmail.com` y luego, dentro de esta carpeta, `firebase login:use murrieta.filipo@gmail.com`.
 
-1. Consola de Firebase › proyecto gatitasxxx › Configuración del proyecto › Tus apps › Web (`</>`) › registra la app.
-2. Copia `.env.example` como `.env` y pega los valores de `firebaseConfig`.
-3. Authentication › Comenzar › activa Correo/contraseña y Google.
-4. El generador de video (Functions, Firestore, Storage) requiere plan Blaze y los secretos `WAN_API_KEY` y `MINIMAX_API_KEY`; ver `functions/.env.example`.
+## Sitio anterior (gatitasxxx.web.app)
+
+El proyecto `gatitasxxx` de la cuenta fdealbam@nni.ai sigue mostrando la versión de gatitos. Cuando la nueva esté arriba, puedes apagarlo desde esta carpeta con la cuenta de NNI:
+
+```powershell
+firebase login:use fdealbam@nni.ai
+firebase hosting:disable --project gatitasxxx
+```
 
 ## Publicar cambios después
 
@@ -36,15 +43,11 @@ git checkout master
 git pull
 npm install
 npm run build
-firebase deploy --only hosting
+firebase deploy --only hosting --project gatitasxxx-18
 ```
 
-Recarga el sitio con Ctrl + Shift + R.
+Verifica en vivo con Ctrl + Shift + R.
 
-## Verificar
+## Salir de Firebase
 
-1. El catálogo aparece sin aviso de edad.
-2. Ruleta: arrastrar gira, las flechas avanzan y tocar la portada del frente reproduce el video.
-3. Cursor con aura (solo PC), barra de progreso arriba, partículas en la portada, tarjetas que aparecen al desplazar e inclinación 3D al pasar el mouse.
-4. Con «reducir movimiento» activado en el sistema, las animaciones se detienen.
-5. Revisa PC, tableta, Android e iPhone.
+`npm run build` deja todo en `dist/` (HTML estático). Para otro hosting que acepte contenido para adultos, sube esa carpeta y replica las cabeceras de `firebase.json` (`Rating`, `X-Frame-Options: SAMEORIGIN`, `nosniff`).

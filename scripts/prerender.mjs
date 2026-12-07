@@ -1,37 +1,56 @@
-// Se ejecuta después de `vite build`: genera una página estática por edición,
-// metadatos para la portada, sitemap.xml y robots.txt dentro de dist/.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Se ejecuta después de `vite build` y `vite build --ssr`: genera el HTML de cada ruta
+// (la portada sale con la puerta de edad), las zonas aisladas de código de afiliado,
+// sitemap.xml y robots.txt dentro de dist/.
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { SITE } from '../src/config/site.js';
-import { CATALOG } from '../src/data/catalog.js';
-import { EDITIONS } from '../src/data/editions.js';
-import { isPublishedItem } from '../src/lib/video.js';
-import { sortByEdition, padEdition } from '../src/lib/discovery.js';
-import { editionMeta, homeMeta, injectHead, robots, sitemap, staticBody } from '../src/lib/seo.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
+const ssrDir = join(root, '.ssr');
+const { render, AFFILIATES, LEGAL_PAGES, SITE, RTA_LABEL } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
-const items = sortByEdition(CATALOG.filter(isPublishedItem));
-const editions = [...EDITIONS].sort((a, b) => a.number - b.number);
 
-function write(meta) {
-  const html = injectHead(template, SITE, meta)
-    .replace('<div id="root"></div>', `<div id="root">${staticBody(SITE, meta, items, editions)}</div>`);
-  const file = join(dist, meta.path, 'index.html');
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function page(path, title, description) {
+  const url = SITE.url + path;
+  const head = [
+    `<title>${esc(title)}</title>`,
+    `<meta name="description" content="${esc(description)}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:locale" content="es_MX" />`,
+    `<meta property="og:site_name" content="${esc(SITE.name)}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+  ].join('\n    ');
+  const html = template
+    .replace(/<title>[^<]*<\/title>/, head)
+    .replace('<div id="root"></div>', `<div id="root">${render(path)}</div>`)
+;
+  const file = join(dist, path, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
-  console.log('página:', meta.path);
+  console.log('página:', path);
 }
 
-write(homeMeta(SITE, items));
-for (const edition of editions) {
-  const image = `/og/edicion-${padEdition(edition.number)}.jpg`;
-  const hasImage = existsSync(join(root, 'public', image));
-  if (!hasImage) console.warn(`aviso: falta public${image}; se usa la imagen general.`);
-  write(editionMeta(SITE, edition, items, hasImage ? image : '/og/gatitos.jpg'));
+page('/', `${SITE.name} — solo para adultos (18+)`, 'Cámaras en vivo, videos y citas de sitios para adultos en un solo lugar. Exclusivo para mayores de 18 años.');
+for (const p of LEGAL_PAGES) page(p.path, `${p.title} · ${SITE.name}`, `${p.title} de ${SITE.name}, sitio exclusivo para mayores de 18 años.`);
+
+// Zonas aisladas: el código pegado en adCode se sirve en su propia página, con su propia CSP
+// (firebase.json) y dentro de un iframe con sandbox sin allow-same-origin.
+for (const slot of AFFILIATES) {
+  if (!slot.adCode?.trim()) continue;
+  const file = join(dist, 'zonas', `${slot.id}.html`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="rating" content="${RTA_LABEL}"><style>html,body{margin:0;background:#0c0a0b;color:#f4ede3;font-family:system-ui,sans-serif;display:flex;justify-content:center}</style></head><body>\n${slot.adCode}\n</body></html>`);
+  console.log('zona:', `/zonas/${slot.id}.html`);
 }
-writeFileSync(join(dist, 'sitemap.xml'), sitemap(SITE, editions));
-writeFileSync(join(dist, 'robots.txt'), robots(SITE));
+
+const paths = ['/', ...LEGAL_PAGES.map((p) => p.path)];
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /zonas/\nSitemap: ${SITE.url}/sitemap.xml\n`);
+rmSync(ssrDir, { recursive: true, force: true });
 console.log('sitemap.xml y robots.txt listos');

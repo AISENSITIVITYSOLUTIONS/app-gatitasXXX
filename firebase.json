@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "gatitasxxx-18",
     "public": "dist",
     "ignore": [
       "firebase.json",

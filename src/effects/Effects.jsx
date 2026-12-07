@@ -1,10 +1,9 @@
 // Efectos visuales de gatitasXXX: aura de cursor, barra de progreso, revelado al
 // desplazar, inclinación 3D con brillo, botones magnéticos, frases rotativas,
-// cinta de texto, contadores, ruleta 3D de portadas y partículas en la portada.
+// cinta de texto y partículas en la portada.
 // Todo respeta prefers-reduced-motion y se desactiva en pantallas táctiles cuando
 // el efecto depende del puntero.
 import { useEffect, useRef, useState } from 'react';
-import { getSafeThumbnailUrl } from '../lib/video.js';
 
 const canUseDOM = typeof window !== 'undefined';
 export const prefersReducedMotion = () =>
@@ -22,7 +21,7 @@ export function CursorAura() {
     let x = innerWidth / 2, y = innerHeight / 2, ax = x, ay = y, rx = x, ry = y, raf;
     const move = (e) => {
       x = e.clientX; y = e.clientY;
-      const hot = e.target.closest?.('a,button,[role="button"],.wheel-stage');
+      const hot = e.target.closest?.('a,button,[role="button"]');
       ring.current?.classList.toggle('is-hot', !!hot);
     };
     const tick = () => {
@@ -77,10 +76,10 @@ export function useGlobalEffects() {
       }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     const scan = () => {
-      document.querySelectorAll('[data-reveal]:not(.is-in),.vcard:not(.is-in)').forEach((el, i) => {
+      document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el, i) => {
         if (el.dataset.fxObserved) return;
         el.dataset.fxObserved = '1';
-        if (el.classList.contains('vcard')) el.style.setProperty('--fx-delay', `${(i % 10) * 45}ms`);
+        
         if (reduced) el.classList.add('is-in'); else io.observe(el);
       });
     };
@@ -93,7 +92,7 @@ export function useGlobalEffects() {
     // Inclinación con brillo en tarjetas y botones magnéticos.
     let tilted = null, magnet = null;
     const onMove = (e) => {
-      const frame = e.target.closest?.('.vcard:not(.is-playing) .vcard-frame, .reel-card');
+      const frame = e.target.closest?.('.slot-empty');
       if (tilted && tilted !== frame) reset(tilted);
       tilted = frame;
       if (frame) {
@@ -146,122 +145,6 @@ export function Marquee({ words, reverse = false }) {
   </div>;
 }
 
-/* ---------- Contador que sube al entrar en pantalla ---------- */
-export function CountUp({ to, label, suffix = '' }) {
-  const ref = useRef(null);
-  const [value, setValue] = useState(to);
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    setValue(0);
-    const el = ref.current;
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now(), dur = 1400;
-      const step = (t) => {
-        const k = Math.min(1, (t - start) / dur);
-        setValue(Math.round(to * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [to]);
-  return <div className="fx-stat" ref={ref}>
-    <b>{String(value).padStart(2, '0')}{suffix}</b><span>{label}</span>
-  </div>;
-}
-
-/* ---------- Ruleta 3D de portadas: arrastra para girar, toca para reproducir ---------- */
-export function CoverWheel({ items, onPlay }) {
-  const stage = useRef(null);
-  const ring = useRef(null);
-  const state = useRef({ angle: 0, vel: 0, dragging: false, lastX: 0, moved: 0, idle: true, goal: null });
-  const [front, setFront] = useState(0);
-  const n = items.length;
-  const step = 360 / Math.max(n, 1);
-
-  useEffect(() => {
-    if (!n) return;
-    const s = state.current;
-    const reduced = prefersReducedMotion();
-    let raf;
-    const tick = () => {
-      if (!s.dragging) {
-        if (s.idle && !reduced) { // giro lento en reposo
-          s.goal = null;
-          s.vel += (-0.06 - s.vel) * 0.02;
-          s.angle += s.vel;
-        } else {
-          s.angle += s.vel;
-          s.vel *= 0.92;
-          // Al frenar, la portada más cercana queda de frente.
-          if (Math.abs(s.vel) < 0.4) {
-            const goal = s.goal ?? Math.round(s.angle / step) * step;
-            s.angle += (goal - s.angle) * 0.14;
-          }
-        }
-      }
-      if (ring.current) ring.current.style.transform = `translateZ(calc(var(--wheel-r) * -1)) rotateY(${s.angle}deg)`;
-      const idx = ((Math.round(-s.angle / step) % n) + n) % n;
-      setFront((f) => (f === idx ? f : idx));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [n, step]);
-
-  const down = (e) => {
-    const s = state.current;
-    s.dragging = true; s.idle = false; s.goal = null; s.lastX = e.clientX; s.moved = 0; s.vel = 0; s.pid = e.pointerId;
-  };
-  const move = (e) => {
-    const s = state.current;
-    if (!s.dragging) return;
-    const dx = e.clientX - s.lastX;
-    s.lastX = e.clientX; s.moved += Math.abs(dx);
-    // Captura el puntero solo cuando ya es un arrastre, para no anular el clic en la portada.
-    if (s.moved > 6 && !s.captured) { s.captured = true; try { stage.current.setPointerCapture(s.pid); } catch { /* opcional */ } }
-    s.angle += dx * 0.35; s.vel = dx * 0.35;
-  };
-  const up = () => {
-    const s = state.current;
-    s.dragging = false; s.captured = false;
-    setTimeout(() => { s.idle = true; }, 2500);
-  };
-  const nudge = (dir) => { const s = state.current; s.idle = false; s.vel = 0; s.goal = (Math.round((s.goal ?? s.angle) / step) - dir) * step; setTimeout(() => { s.idle = true; }, 2500); };
-
-  if (!n) return null;
-  return <div className="wheel">
-    <div className="wheel-stage" ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-      style={{ '--wheel-n': n }} aria-roledescription="carrusel" aria-label="Ruleta de gatitos">
-      <div className="wheel-ring" ref={ring}>
-        {items.map((item, i) => {
-          const src = getSafeThumbnailUrl(item.thumbnailUrl) || getSafeThumbnailUrl(item.thumbnailFallback);
-          return <button key={item.id} type="button" className={'wheel-card' + (i === front ? ' is-front' : '')}
-            style={{ transform: `rotateY(${i * step}deg) translateZ(var(--wheel-r))` }}
-            tabIndex={i === front ? 0 : -1} aria-hidden={i !== front}
-            aria-label={'Reproducir «' + item.title + '»'}
-            onClick={() => { if (state.current.moved < 6) onPlay(item.id); }}>
-            {src && <img src={src} alt="" loading="lazy" decoding="async" draggable="false" />}
-            <span className="wheel-num">{String(i + 1).padStart(2, '0')}</span>
-          </button>;
-        })}
-      </div>
-    </div>
-    <div className="wheel-caption">
-      <button type="button" className="wheel-arrow" onClick={() => nudge(-1)} aria-label="Anterior">←</button>
-      <div className="wheel-title" aria-live="polite">
-        <span className="kicker">{items[front]?.category || 'Gatito'}</span>
-        <strong>{items[front]?.title}</strong>
-      </div>
-      <button type="button" className="wheel-arrow" onClick={() => nudge(1)} aria-label="Siguiente">→</button>
-    </div>
-    <p className="wheel-hint">Arrastra para girar · toca la portada para verla</p>
-  </div>;
-}
-
 /* ---------- Partículas doradas (bokeh y huellas) que reaccionan al puntero ---------- */
 export function HeroParticles() {
   const canvas = useRef(null);
@@ -298,10 +181,10 @@ export function HeroParticles() {
           if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; p.vy = -0.1 - Math.random() * 0.35; }
           if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
           ctx.globalAlpha = p.a;
-          if (p.paw) { ctx.fillStyle = '#e3a86f'; paw(p); }
+          if (p.paw) { ctx.fillStyle = '#ef5f82'; paw(p); }
           else {
             const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
-            g.addColorStop(0, 'rgba(244,201,154,1)'); g.addColorStop(1, 'rgba(244,201,154,0)');
+            g.addColorStop(0, 'rgba(255,157,180,1)'); g.addColorStop(1, 'rgba(255,157,180,0)');
             ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); ctx.fill();
           }
         }

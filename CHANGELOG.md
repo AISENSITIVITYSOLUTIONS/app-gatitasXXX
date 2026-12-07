@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-07 — sitio para adultos con afiliados
+
+- GatitasXXX deja de ser la copia de Gatit@s: se retiran el catálogo de gatos, el generador de video, el inicio de sesión y las Functions.
+- Puerta de edad 18+ obligatoria antes de cualquier contenido; etiqueta RTA en meta y cabecera.
+- Páginas de términos, privacidad, aviso 2257 y reportes/DMCA.
+- Espacios configurables para Stripcash, TubeProfit y CrakRevenue (`src/config/affiliates.js`), con zonas aisladas para códigos `<script>`.
+- Prerender con React en el servidor; nueva paleta rosa.
+- Proyecto Firebase nuevo `gatitasxxx-18` en una cuenta de Google aparte.
+
 
 ## 2026-11-23 — gatitasXXX
 

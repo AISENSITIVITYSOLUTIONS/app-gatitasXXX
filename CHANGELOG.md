@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-12-09 — acceso, inglés y ofertas
+
+- Botones «Iniciar sesión» (menú con los sitios socios) y «Regístrate» (registro gratuito de un socio con enlace de afiliado) en la barra superior. El sitio sigue sin cuentas propias.
+- Versión completa en inglés bajo `/en/` (portada, puerta de edad y las cuatro páginas legales), con selector ES | EN y etiquetas hreflang.
+- La sección «Más para adultos» muestra 10 etiquetas de ofertas configurables en `OFFERS` (`src/config/affiliates.js`).
+
 ## 2026-12-07 — sitio para adultos con afiliados
 
 - GatitasXXX deja de ser la copia de Gatit@s: se retiran el catálogo de gatos, el generador de video, el inicio de sesión y las Functions.

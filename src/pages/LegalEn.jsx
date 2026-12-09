@@ -1,0 +1,67 @@
+// English versions of the legal pages. Keep them in step with the Spanish ones in Legal.jsx.
+import { SITE } from '../config/site.js';
+
+const Mail = () => <b>{SITE.contactEmail}</b>;
+const Report = ({ children = 'Report content' }) => <a href="/en/report/">{children}</a>;
+
+function Terms() {
+  return <>
+    <p>These terms govern the use of {SITE.name} ({SITE.url}), operated by {SITE.operator} from {SITE.country.en}. By entering the site you accept them; if you do not agree, do not use it.</p>
+    <h2>1. Adults only</h2>
+    <p>The site is exclusively for people aged 18 or over, or the age of majority set by the law where they live if it is higher. Minors are prohibited from accessing it. If viewing adult material is prohibited where you are, do not enter. You are responsible for preventing minors from using your device to access the site.</p>
+    <h2>2. What {SITE.name} is</h2>
+    <p>{SITE.name} is a directory that shows widgets, banners and affiliate links supplied by third-party programs (such as Stripcash/Stripchat, CrakRevenue and TubeProfit). {SITE.name} does not produce, host, stream or store videos, images or live broadcasts: all of that content is served from each provider’s servers, under its own terms, policies and verification.</p>
+    <h2>3. Affiliate links</h2>
+    <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. {SITE.name} has no user accounts of its own; the “Log in” and “Sign up” buttons take you to those third-party sites. Any payment, subscription or refund is handled directly with that third party.</p>
+    <h2>4. Acceptable use</h2>
+    <p>You may not use the site for unlawful purposes, try to breach its security, scrape its content automatically or help minors access it. {SITE.name} has zero tolerance for child sexual abuse material and non-consensual content; report any case at <Report />.</p>
+    <h2>5. No warranties and limitation of liability</h2>
+    <p>The site is provided “as is”. {SITE.name} does not control or guarantee the content, availability or practices of third-party sites and is not liable for damages arising from their use, to the extent permitted by applicable law.</p>
+    <h2>6. Changes</h2>
+    <p>We may change these terms; the version in force is the one published on this page. If the Spanish and English versions differ, the Spanish version prevails.</p>
+    <h2>7. Contact</h2>
+    <p>Questions about these terms: <Mail />.</p>
+  </>;
+}
+
+function Privacy() {
+  return <>
+    <p>{SITE.operator} is responsible for the data generated when you use {SITE.name}. Contact: <Mail />.</p>
+    <h2>What we store</h2>
+    <p>{SITE.name} has no user registration, forms or analytics tools of its own. It only stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days. You can delete it by clearing this site’s data in your browser.</p>
+    <p>The hosting provider technically logs data such as your IP address and browser in order to deliver the pages and protect them against abuse, under its own policies.</p>
+    <h2>What third parties store</h2>
+    <p>Widgets, banners and affiliate links load from each program’s servers (Stripchat/Stripcash, CrakRevenue, TubeProfit or others). Those third parties may use cookies and similar technologies to measure visits, attribute commissions and show content. What they do with your data is governed by their own privacy notices, which we recommend you read before signing up with them.</p>
+    <h2>Your rights</h2>
+    <p>You can exercise your rights of access, rectification, cancellation and objection (ARCO under Mexican law), or the equivalent rights in your country, by writing to <Mail />. Since we do not collect data that identifies you, in most cases we will hold no information linked to you.</p>
+    <h2>Minors</h2>
+    <p>The site is not aimed at minors and does not knowingly collect data from minors.</p>
+  </>;
+}
+
+function Statement2257() {
+  return <>
+    <p>{SITE.name} is not a primary or secondary producer (as defined in 18 U.S.C. § 2257 and 28 C.F.R. Part 75) of any sexually explicit visual material. The site does not produce, host or store such material: it only shows widgets and links delivered directly by third-party affiliate programs from their own servers.</p>
+    <p>The records required by law on the age and identity of the people appearing in that material are kept by each producer or source platform. See the 2257 statement published on each provider’s site.</p>
+    <p>Everyone appearing in the content of the linked programs must be over 18 at the time of production or broadcast, under those programs’ policies. If you find anything that may breach this, report it immediately at <Report />; we will remove the widget or link while it is reviewed.</p>
+  </>;
+}
+
+function ReportPage() {
+  return <>
+    <h2>Minors or non-consensual content</h2>
+    <p>If you see anything that may involve a minor or content shared without consent, write to <Mail /> with the page address and a description. We will remove the widget or link immediately while it is reviewed and notify the affiliate program concerned.</p>
+    <p>You can also report it directly to the authorities: in Mexico, to your state’s Cyber Police or the National Guard (088); elsewhere, to the <a href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer">NCMEC CyberTipline</a> or your country’s <a href="https://www.inhope.org/EN" target="_blank" rel="noopener noreferrer">INHOPE hotline</a>.</p>
+    <h2>Copyright (DMCA)</h2>
+    <p>{SITE.name} does not host videos or images; the material is served from each provider’s servers, and the provider is the one who can remove it at the source. Even so, if you believe a widget or link on this site infringes your rights, send to <Mail />:</p>
+    <ul>
+      <li>your name and contact details;</li>
+      <li>the protected work and the exact address where it appears on {SITE.name};</li>
+      <li>a good-faith statement that the use is not authorized, and a statement, under penalty of perjury, that the information is accurate and that you are the owner or act on the owner’s behalf;</li>
+      <li>your physical or electronic signature.</li>
+    </ul>
+    <p>We will remove or disable the item as soon as we receive a complete notice.</p>
+  </>;
+}
+
+export const BODIES_EN = { terminos: Terms, privacidad: Privacy, '2257': Statement2257, reportar: ReportPage };

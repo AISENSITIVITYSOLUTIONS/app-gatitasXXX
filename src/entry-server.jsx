@@ -4,5 +4,6 @@ import App from './App.jsx';
 
 export const render = (path) => renderToString(<App path={path} />);
 export { AFFILIATES } from './config/affiliates.js';
-export { LEGAL_PAGES } from './routes.js';
+export { ALL_PATHS, langFromPath, legalPageFor, translatePath, LANGS } from './routes.js';
+export { UI } from './i18n.js';
 export { SITE, RTA_LABEL } from './config/site.js';

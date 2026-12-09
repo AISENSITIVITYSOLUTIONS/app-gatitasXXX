@@ -7,9 +7,9 @@ export const SITE = {
   // Responsable del sitio y contacto para avisos legales, DMCA y reportes.
   operator: '[Nombre o razón social del responsable]',
   contactEmail: '[correo de contacto, p. ej. contacto@dominio]',
-  country: 'México',
+  country: { es: 'México', en: 'Mexico' },
   // Fecha de la última revisión de las páginas legales.
-  legalUpdated: '7 de diciembre de 2026',
+  legalUpdated: { es: '9 de diciembre de 2026', en: 'December 9, 2026' },
   // Días que se recuerda la confirmación de edad en este navegador.
   ageGateDays: 30,
 };

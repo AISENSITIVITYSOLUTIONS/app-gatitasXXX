@@ -1,17 +1,19 @@
 import { SITE } from '../config/site.js';
-import { LEGAL_PAGES } from '../routes.js';
+import { legalPagesIn, HOME } from '../routes.js';
+import { t } from '../i18n.js';
+import { BODIES_EN } from './LegalEn.jsx';
 
 const Mail = () => <b>{SITE.contactEmail}</b>;
 
 function Terminos() {
   return <>
-    <p>Estos términos regulan el uso de {SITE.name} ({SITE.url}), operado por {SITE.operator} desde {SITE.country}. Al entrar al sitio los aceptas; si no estás de acuerdo, no lo uses.</p>
+    <p>Estos términos regulan el uso de {SITE.name} ({SITE.url}), operado por {SITE.operator} desde {SITE.country.es}. Al entrar al sitio los aceptas; si no estás de acuerdo, no lo uses.</p>
     <h2>1. Solo personas adultas</h2>
     <p>El sitio es exclusivamente para personas de 18 años o más, o de la mayoría de edad que establezca la ley de su lugar de residencia si es mayor. Está prohibido el acceso a menores. Si ver material para adultos está prohibido donde te encuentras, no entres. Eres responsable de impedir que menores usen tu dispositivo para acceder al sitio.</p>
     <h2>2. Qué es {SITE.name}</h2>
     <p>{SITE.name} es un directorio que muestra widgets, banners y enlaces de afiliado proporcionados por programas de terceros (como Stripcash/Stripchat, CrakRevenue y TubeProfit). {SITE.name} no produce, aloja, transmite ni almacena videos, imágenes ni transmisiones en vivo: todo ese contenido se sirve desde los servidores de cada proveedor, bajo sus propios términos, políticas y verificaciones.</p>
     <h2>3. Enlaces de afiliado</h2>
-    <p>Algunos enlaces y widgets son de afiliado: si te registras o compras en un sitio de terceros, {SITE.name} puede recibir una comisión, sin costo adicional para ti. Cualquier pago, suscripción o reembolso se gestiona directamente con ese tercero.</p>
+    <p>Algunos enlaces y widgets son de afiliado: si te registras o compras en un sitio de terceros, {SITE.name} puede recibir una comisión, sin costo adicional para ti. {SITE.name} no tiene cuentas de usuario propias; los botones «Iniciar sesión» y «Regístrate» llevan a esos sitios de terceros. Cualquier pago, suscripción o reembolso se gestiona directamente con ese tercero.</p>
     <h2>4. Uso aceptable</h2>
     <p>No puedes usar el sitio para fines ilegales, intentar vulnerar su seguridad, extraer su contenido de forma automatizada ni facilitar el acceso a menores. {SITE.name} tiene tolerancia cero con el material de abuso sexual infantil y con el contenido no consentido; reporta cualquier caso en <a href="/reportar/">Reportar contenido</a>.</p>
     <h2>5. Sin garantías y limitación de responsabilidad</h2>
@@ -65,16 +67,17 @@ function Reportar() {
 
 const BODIES = { terminos: Terminos, privacidad: Privacidad, '2257': Aviso2257, reportar: Reportar };
 
-export default function Legal({ page }) {
-  const Body = BODIES[page.key];
-  return <main id="inicio" className="legal section-wrap" tabIndex={-1}>
-    <span className="eyebrow">Legal</span>
+export default function Legal({ page, lang = 'es' }) {
+  const ui = t(lang);
+  const Body = (lang === 'en' ? BODIES_EN : BODIES)[page.key];
+  return <main id="inicio" className="legal section-wrap" tabIndex={-1} lang={lang}>
+    <span className="eyebrow">{ui.legalEyebrow}</span>
     <h1>{page.title}</h1>
-    <p className="legal-date">Última actualización: {SITE.legalUpdated}</p>
+    <p className="legal-date">{ui.legalUpdated} {SITE.legalUpdated[lang]}</p>
     <article className="legal-body"><Body /></article>
-    <nav className="legal-nav" aria-label="Otras páginas legales">
-      {LEGAL_PAGES.filter((p) => p.key !== page.key).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}
-      <a href="/">Volver al inicio →</a>
+    <nav className="legal-nav" aria-label={ui.legalOther}>
+      {legalPagesIn(lang).filter((p) => p.key !== page.key).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}
+      <a href={HOME[lang]}>{ui.backHome}</a>
     </nav>
   </main>;
 }

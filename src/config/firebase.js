@@ -3,12 +3,12 @@
 // depende de los proveedores activados y de los dominios autorizados en la consola.
 // Si `apiKey` o `appId` están vacíos, el registro se muestra como «muy pronto».
 export const FIREBASE = {
-  apiKey: '',
+  apiKey: 'AIzaSyDWZcN9csXHJiNM6lTEq13JZz6fy4MKmGI',
   authDomain: 'gatitasxxx-18-76d1d.firebaseapp.com',
   projectId: 'gatitasxxx-18-76d1d',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  storageBucket: 'gatitasxxx-18-76d1d.firebasestorage.app',
+  messagingSenderId: '647554021639',
+  appId: '1:647554021639:web:126b2033a8c845817eeda2',
 };
 
 export const AUTH = {

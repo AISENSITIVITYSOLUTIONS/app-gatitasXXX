@@ -103,3 +103,17 @@ test('sección de videos: sitios de TubeProfit con enlace https y textos en los 
   assert.equal(offerView({ ...VIDEO_SITES[0], link: 'https://aff.test/v' }).affiliate, true);
   assert.equal(offerView(VIDEO_SITES[0]).affiliate, false);
 });
+
+test('videos de TubeProfit: código corto en base 62 y enlaces https de cada sitio', async () => {
+  const { shortCode, videosFor, VIDEO_FEEDS } = await import('../src/config/videos.js');
+  assert.equal(shortCode(44798), 'lOI');
+  assert.equal(shortCode(2563619), 'kU4R');
+  assert.equal(shortCode(1), 'b');
+  for (const site of VIDEO_SITES) {
+    assert.ok(VIDEO_FEEDS[site.id], site.id);
+    for (const v of videosFor(site.id)) {
+      assert.match(v.url, /^https:\/\/[a-z0-9]+vid\.com\/v\/[A-Za-z0-9]+$/);
+      assert.match(v.thumb, /^https:\/\/pics\./);
+    }
+  }
+});

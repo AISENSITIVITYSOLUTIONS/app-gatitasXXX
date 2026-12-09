@@ -47,14 +47,14 @@ export const AFFILIATES = [
       eyebrow: '02 — Videos',
       nav: 'Videos',
       title: ['Videos', 'para adultos.'],
-      description: 'Los sitios de videos de la red TubeProfit. Cada video se reproduce en su propio sitio.',
+      description: 'Videos nuevos de Winporn, HD21 y YepTube. Mira el avance aquí y el video completo en su sitio.',
       cta: 'Ver videos',
     },
     en: {
       eyebrow: '02 — Videos',
       nav: 'Videos',
       title: ['Adult', 'videos.'],
-      description: 'The video sites of the TubeProfit network. Every video plays on its own site.',
+      description: 'New videos from Winporn, HD21 and YepTube. Watch the preview here and the full video on its site.',
       cta: 'Watch videos',
     },
     // Muestra las etiquetas de VIDEO_SITES en esta sección.

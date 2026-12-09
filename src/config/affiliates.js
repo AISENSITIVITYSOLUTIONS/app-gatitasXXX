@@ -1,5 +1,6 @@
 // Espacios de afiliado. Pega aquí lo que te den los paneles de cada programa y
 // vuelve a compilar (npm run build) y desplegar. Un espacio vacío muestra «Muy pronto».
+// Los textos visibles van en dos idiomas: `es` (español) y `en` (inglés).
 //
 // Cada programa admite tres formas, de la más simple a la más completa (usa una):
 //   link      Enlace de afiliado (https://...). Se muestra como botón.
@@ -17,10 +18,20 @@ export const AFFILIATES = [
     anchor: 'en-vivo',
     program: 'Stripcash',
     network: 'Stripchat',
-    eyebrow: '01 — En vivo',
-    title: ['Cámaras', 'en vivo.'],
-    description: 'Modelos adultas transmitiendo ahora mismo. Mirar es gratis; el chat y los privados se gestionan en Stripchat.',
-    cta: 'Ver cámaras en vivo',
+    es: {
+      eyebrow: '01 — En vivo',
+      nav: 'En vivo',
+      title: ['Cámaras', 'en vivo.'],
+      description: 'Modelos adultas transmitiendo ahora mismo. Mirar es gratis; el chat y los privados se gestionan en Stripchat.',
+      cta: 'Ver cámaras en vivo',
+    },
+    en: {
+      eyebrow: '01 — Live',
+      nav: 'Live',
+      title: ['Live', 'cams.'],
+      description: 'Adult models streaming right now. Watching is free; chat and private shows are handled on Stripchat.',
+      cta: 'Watch live cams',
+    },
     signup: 'https://stripcash.com/',
     link: '',
     widgetUrl: '',
@@ -32,10 +43,20 @@ export const AFFILIATES = [
     anchor: 'videos',
     program: 'TubeProfit',
     network: 'TubeProfit',
-    eyebrow: '02 — Videos',
-    title: ['Videos', 'para adultos.'],
-    description: 'Una selección de videos de los socios de TubeProfit. Cada video se reproduce en el sitio de su productor.',
-    cta: 'Ver videos',
+    es: {
+      eyebrow: '02 — Videos',
+      nav: 'Videos',
+      title: ['Videos', 'para adultos.'],
+      description: 'Una selección de videos de los socios de TubeProfit. Cada video se reproduce en el sitio de su productor.',
+      cta: 'Ver videos',
+    },
+    en: {
+      eyebrow: '02 — Videos',
+      nav: 'Videos',
+      title: ['Adult', 'videos.'],
+      description: 'A selection of videos from TubeProfit partners. Every video plays on its producer’s own site.',
+      cta: 'Watch videos',
+    },
     signup: 'https://www.tubeprofit.com/',
     link: '',
     widgetUrl: '',
@@ -47,10 +68,22 @@ export const AFFILIATES = [
     anchor: 'ofertas',
     program: 'CrakRevenue',
     network: 'CrakRevenue',
-    eyebrow: '03 — Más para adultos',
-    title: ['Citas, cámaras', 'y más.'],
-    description: 'Ofertas de sitios para adultos elegidas automáticamente según tu país y dispositivo.',
-    cta: 'Descubrir ofertas',
+    es: {
+      eyebrow: '03 — Más para adultos',
+      nav: 'Más para adultos',
+      title: ['Citas, cámaras', 'y más.'],
+      description: 'Los sitios para adultos que recomendamos: cámaras, citas, juegos y más. Toca una etiqueta para abrirlo.',
+      cta: 'Descubrir ofertas',
+    },
+    en: {
+      eyebrow: '03 — More for adults',
+      nav: 'More for adults',
+      title: ['Dating, cams', '& more.'],
+      description: 'The adult sites we recommend: cams, dating, games and more. Tap a tile to open it.',
+      cta: 'Discover offers',
+    },
+    // Muestra las 10 etiquetas de OFFERS en esta sección.
+    offers: true,
     signup: 'https://www.crakrevenue.com/',
     link: '',
     widgetUrl: '',
@@ -58,6 +91,63 @@ export const AFFILIATES = [
     height: 300,
   },
 ];
+
+// Textos del espacio en un idioma.
+export const slotText = (slot, lang = 'es') => slot[lang] || slot.es;
+
+// ---------------------------------------------------------------------------
+// Las 10 etiquetas de la sección «Más para adultos».
+//   link      Tu enlace de afiliado para esa oferta (https://...). Sin enlace, la
+//             etiqueta se ve pero dice «Pronto» y no se puede abrir.
+//   image     Opcional: dirección https de un banner o logotipo OFICIAL sacado de las
+//             herramientas promocionales del programa (Promo Tools / Banners). Sin
+//             imagen se muestra una portada de diseño propio con el nombre.
+//   loginUrl  Página pública del sitio, para el menú «Iniciar sesión» cuando aún no
+//             hay enlace de afiliado. Si hay `link`, se usa el enlace de afiliado.
+//   program   Programa de afiliados donde se consigue el enlace (ver docs/afiliados.md).
+// Nunca uses imágenes copiadas de otros sitios ni palabras que sugieran menores.
+export const OFFERS = [
+  { id: 'stripchat', name: 'Stripchat', program: 'Stripcash', kind: 'cams', loginUrl: 'https://stripchat.com/',
+    es: { tag: 'Cámaras en vivo', line: 'Miles de shows ahora' }, en: { tag: 'Live cams', line: 'Thousands of shows now' },
+    link: '', image: '' },
+  { id: 'jerkmate', name: 'Jerkmate', program: 'CrakRevenue', kind: 'cams', loginUrl: 'https://jerkmate.com/',
+    es: { tag: 'Cámaras 1 a 1', line: 'Te empareja con una modelo' }, en: { tag: '1-on-1 cams', line: 'Matches you with a model' },
+    link: '', image: '' },
+  { id: 'chaturbate', name: 'Chaturbate', program: 'Chaturbate Affiliates', kind: 'cams', loginUrl: 'https://chaturbate.com/',
+    es: { tag: 'Cámaras gratis', line: 'Salas abiertas sin pagar' }, en: { tag: 'Free cams', line: 'Open rooms, no payment' },
+    link: '', image: '' },
+  { id: 'bongacams', name: 'BongaCams', program: 'BongaCash', kind: 'cams', loginUrl: 'https://bongacams.com/',
+    es: { tag: 'Cámaras', line: 'Modelos de todo el mundo' }, en: { tag: 'Cams', line: 'Models from everywhere' },
+    link: '', image: '' },
+  { id: 'camsoda', name: 'CamSoda', program: 'CamSoda Affiliates', kind: 'cams', loginUrl: 'https://www.camsoda.com/',
+    es: { tag: 'Shows en vivo', line: 'Shows y juegos en directo' }, en: { tag: 'Live shows', line: 'Shows and live games' },
+    link: '', image: '' },
+  { id: 'flirt4free', name: 'Flirt4Free', program: 'Flirt4Free Affiliates', kind: 'cams', loginUrl: 'https://www.flirt4free.com/',
+    es: { tag: 'Shows privados', line: 'Cámaras en HD' }, en: { tag: 'Private shows', line: 'HD cams' },
+    link: '', image: '' },
+  { id: 'citas', name: 'Citas', program: 'CrakRevenue (Dating Smartlink)', kind: 'dating',
+    es: { name: 'Citas', tag: 'Citas adultas', line: 'Conoce gente cerca de ti' }, en: { name: 'Dating', tag: 'Adult dating', line: 'Meet people near you' },
+    link: '', image: '' },
+  { id: 'ia', name: 'Compañía IA', program: 'CrakRevenue (AI)', kind: 'ai',
+    es: { name: 'Compañía IA', tag: 'Chat con IA', line: 'Personajes virtuales +18' }, en: { name: 'AI companion', tag: 'AI chat', line: '18+ virtual characters' },
+    link: '', image: '' },
+  { id: 'juegos', name: 'Juegos', program: 'CrakRevenue (Games)', kind: 'games',
+    es: { name: 'Juegos', tag: 'Juegos para adultos', line: 'Gratis en el navegador' }, en: { name: 'Games', tag: 'Adult games', line: 'Free in your browser' },
+    link: '', image: '' },
+  { id: 'videos-hd', name: 'Videos HD', program: 'TubeProfit', kind: 'videos',
+    es: { name: 'Videos HD', tag: 'Videos', line: 'Videos completos en HD' }, en: { name: 'HD videos', tag: 'Videos', line: 'Full-length HD videos' },
+    link: '', image: '' },
+];
+
+// Botones de la barra superior. GatitasXXX no tiene cuentas propias: mirar es gratis.
+//   signupLink  «Regístrate»: enlace de afiliado al registro gratuito de un socio
+//               (p. ej. el de Stripchat que da Stripcash). Vacío = primera oferta con
+//               enlace; si no hay ninguna, baja a la sección de ofertas.
+//   «Iniciar sesión» abre un menú con los sitios de OFFERS que tienen `link` o `loginUrl`.
+export const ACCOUNT = {
+  signupNetwork: 'Stripchat',
+  signupLink: '',
+};
 
 const isHttps = (value) => {
   try { return new URL(value).protocol === 'https:'; } catch { return false; }
@@ -68,4 +158,28 @@ export function slotMode(slot) {
   const link = isHttps(slot.link) ? slot.link : '';
   const frame = isHttps(slot.widgetUrl) ? slot.widgetUrl : (slot.adCode?.trim() ? `/zonas/${slot.id}.html` : '');
   return { link, frame, sandboxed: !isHttps(slot.widgetUrl) && !!frame, empty: !link && !frame };
+}
+
+// Etiqueta lista para mostrar: textos del idioma, enlace válido e imagen válida.
+export function offerView(offer, lang = 'es') {
+  const t = { ...offer.es, ...(offer[lang] || {}) };
+  return {
+    id: offer.id, kind: offer.kind,
+    name: t.name || offer.name, tag: t.tag, line: t.line,
+    href: isHttps(offer.link) ? offer.link : '',
+    image: isHttps(offer.image) ? offer.image : '',
+  };
+}
+
+// Sitios para el menú «Iniciar sesión»: prefiere el enlace de afiliado.
+export const loginTargets = () => OFFERS
+  .map((o) => ({ id: o.id, name: o.name, href: isHttps(o.link) ? o.link : (isHttps(o.loginUrl) ? o.loginUrl : '') }))
+  .filter((o) => o.href);
+
+// Destino del botón «Regístrate».
+export function signupTarget() {
+  if (isHttps(ACCOUNT.signupLink)) return { href: ACCOUNT.signupLink, external: true };
+  const first = OFFERS.find((o) => isHttps(o.link));
+  if (first) return { href: first.link, external: true };
+  return { href: '#ofertas', external: false };
 }

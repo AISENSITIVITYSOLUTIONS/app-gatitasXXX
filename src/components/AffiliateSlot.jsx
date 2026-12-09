@@ -1,21 +1,27 @@
-import { slotMode } from '../config/affiliates.js';
+import { slotMode, slotText } from '../config/affiliates.js';
+import { t } from '../i18n.js';
 import { SparkIcon } from './Icons.jsx';
+import OfferGrid from './OfferGrid.jsx';
 
 // Un espacio de afiliado: widget (iframe) o código aislado, más un botón de enlace.
-export default function AffiliateSlot({ slot }) {
+// Si el espacio tiene `offers`, muestra también las 10 etiquetas de ofertas.
+export default function AffiliateSlot({ slot, lang = 'es' }) {
+  const ui = t(lang);
+  const text = slotText(slot, lang);
   const { link, frame, sandboxed, empty } = slotMode(slot);
   return <section className="slot section-wrap" id={slot.anchor} aria-labelledby={`${slot.id}-title`}>
     <div className="section-heading" data-reveal>
       <div>
-        <span className="eyebrow">{slot.eyebrow}</span>
-        <h2 id={`${slot.id}-title`}>{slot.title[0]}<br/><em>{slot.title[1]}</em></h2>
+        <span className="eyebrow">{text.eyebrow}</span>
+        <h2 id={`${slot.id}-title`}>{text.title[0]}<br/><em>{text.title[1]}</em></h2>
       </div>
-      <p>{slot.description}</p>
+      <p>{text.description}</p>
     </div>
+    {slot.offers && <OfferGrid lang={lang} />}
     {frame && <div className="slot-frame" data-reveal style={{ '--slot-h': `${slot.height}px` }}>
       <iframe
         src={frame}
-        title={`${slot.network}: contenido de afiliado`}
+        title={ui.slotFrameTitle(slot.network)}
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         sandbox={sandboxed
@@ -24,12 +30,12 @@ export default function AffiliateSlot({ slot }) {
       />
     </div>}
     {link && <div className="slot-cta" data-reveal>
-      <a className="button button-primary" href={link} target="_blank" rel="sponsored nofollow noopener">{slot.cta} <SparkIcon /></a>
-      <span className="slot-note">Abre {slot.network} en una pestaña nueva · Enlace de afiliado</span>
+      <a className="button button-primary" href={link} target="_blank" rel="sponsored nofollow noopener">{text.cta} <SparkIcon /></a>
+      <span className="slot-note">{ui.slotNote(slot.network)}</span>
     </div>}
-    {empty && <div className="slot-empty" data-reveal>
-      <span className="kicker">Muy pronto</span>
-      <p>Estamos preparando esta sección.</p>
+    {empty && !slot.offers && <div className="slot-empty" data-reveal>
+      <span className="kicker">{ui.soonKicker}</span>
+      <p>{ui.soonText}</p>
     </div>}
   </section>;
 }

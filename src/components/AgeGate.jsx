@@ -1,34 +1,37 @@
 import { useEffect, useRef } from 'react';
 import { Brand } from './Icons.jsx';
+import LangSwitch from './LangSwitch.jsx';
 import { saveAgeConfirmation } from '../lib/age.js';
+import { legalPagesIn } from '../routes.js';
+import { t } from '../i18n.js';
 
 // Puerta de edad: ocupa toda la pantalla y el resto del sitio no se monta hasta aceptar.
-export default function AgeGate({ onConfirm }) {
+export default function AgeGate({ lang = 'es', path = '/', onConfirm }) {
+  const ui = t(lang);
+  const a = ui.age;
+  const [terms, privacy] = legalPagesIn(lang);
   const enter = useRef(null);
   useEffect(() => { enter.current?.focus(); }, []);
   const accept = () => { saveAgeConfirmation(); onConfirm(); };
   return <div className="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-text">
     <div className="age-card">
-      <Brand />
+      <div className="age-top"><Brand /><LangSwitch lang={lang} path={path} /></div>
       <span className="age-mark" aria-hidden="true">18+</span>
-      <h1 id="age-title">Solo para <em>adultos.</em></h1>
+      <h1 id="age-title">{a.title[0]} <em>{a.title[1]}</em></h1>
       <div id="age-text">
-        <p>Este sitio contiene material sexualmente explícito, solo para personas mayores de edad.</p>
-        <p>Al entrar confirmas que:</p>
+        <p>{a.text}</p>
+        <p>{a.confirm}</p>
         <ul>
-          <li>tienes <b>18 años o más</b>, o la mayoría de edad que marque la ley de tu lugar si es mayor;</li>
-          <li>ver material para adultos es legal donde te encuentras y no te ofende;</li>
-          <li>no permitirás que menores de edad accedan a este sitio desde tu dispositivo;</li>
-          <li>aceptas los <a href="/terminos/">Términos de uso</a> y el <a href="/privacidad/">Aviso de privacidad</a>.</li>
+          {a.items.map((item, i) => <li key={i}>{item.length === 3 ? <>{item[0]}<b>{item[1]}</b>{item[2]}</> : item[0]}</li>)}
+          <li>{a.accept[0]}<a href={terms.path}>{a.accept[1]}</a>{a.accept[2]}<a href={privacy.path}>{a.accept[3]}</a>{a.accept[4]}</li>
         </ul>
       </div>
       <div className="age-actions">
-        <button ref={enter} type="button" className="button button-primary" onClick={accept}>Soy mayor de edad · Entrar</button>
-        <a className="button button-quiet" href="https://www.google.com/" rel="noreferrer">Salir</a>
+        <button ref={enter} type="button" className="button button-primary" onClick={accept}>{a.enter}</button>
+        <a className="button button-quiet" href="https://www.google.com/" rel="noreferrer">{a.exit}</a>
       </div>
       <p className="age-foot">
-        ¿Hay menores en tu casa? Activa un control parental; este sitio está etiquetado
-        con <a href="https://www.rtalabel.org/" target="_blank" rel="noopener noreferrer">RTA</a> para que se bloquee automáticamente.
+        {a.foot[0]}<a href="https://www.rtalabel.org/" target="_blank" rel="noopener noreferrer">RTA</a>{a.foot[1]}
       </p>
     </div>
   </div>;

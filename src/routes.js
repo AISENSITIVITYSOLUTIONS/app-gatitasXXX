@@ -1,10 +1,22 @@
-// Rutas del sitio. Las páginas legales se pueden leer sin pasar la puerta de edad
+// Rutas del sitio en los dos idiomas. Español en la raíz y su gemelo en inglés bajo /en/.
+// Las páginas legales se pueden leer sin pasar la puerta de edad
 // (no contienen material para adultos) para que cualquiera revise las condiciones.
+export const LANGS = ['es', 'en'];
+export const HOME = { es: '/', en: '/en/' };
+
 export const LEGAL_PAGES = [
-  { path: '/terminos/', key: 'terminos', label: 'Términos de uso', title: 'Términos de uso' },
-  { path: '/privacidad/', key: 'privacidad', label: 'Privacidad y cookies', title: 'Aviso de privacidad y cookies' },
-  { path: '/2257/', key: '2257', label: 'Aviso 2257', title: 'Aviso 18 U.S.C. § 2257 y del contenido' },
-  { path: '/reportar/', key: 'reportar', label: 'Reportar contenido · DMCA', title: 'Reportar contenido y DMCA' },
+  { key: 'terminos',
+    es: { path: '/terminos/', label: 'Términos de uso', title: 'Términos de uso' },
+    en: { path: '/en/terms/', label: 'Terms of use', title: 'Terms of use' } },
+  { key: 'privacidad',
+    es: { path: '/privacidad/', label: 'Privacidad y cookies', title: 'Aviso de privacidad y cookies' },
+    en: { path: '/en/privacy/', label: 'Privacy & cookies', title: 'Privacy and cookie notice' } },
+  { key: '2257',
+    es: { path: '/2257/', label: 'Aviso 2257', title: 'Aviso 18 U.S.C. § 2257 y del contenido' },
+    en: { path: '/en/2257/', label: '2257 statement', title: '18 U.S.C. § 2257 and content statement' } },
+  { key: 'reportar',
+    es: { path: '/reportar/', label: 'Reportar contenido · DMCA', title: 'Reportar contenido y DMCA' },
+    en: { path: '/en/report/', label: 'Report content · DMCA', title: 'Report content and DMCA' } },
 ];
 
 export function normalizePath(pathname = '/') {
@@ -12,7 +24,31 @@ export function normalizePath(pathname = '/') {
   return clean;
 }
 
+export function langFromPath(pathname) {
+  const path = normalizePath(pathname);
+  return path === '/en/' || path.startsWith('/en/') ? 'en' : 'es';
+}
+
+// Página legal (en el idioma de la ruta) o null.
 export function legalPageFor(pathname) {
   const path = normalizePath(pathname);
-  return LEGAL_PAGES.find((page) => page.path === path) || null;
+  for (const page of LEGAL_PAGES) {
+    for (const lang of LANGS) {
+      if (page[lang].path === path) return { key: page.key, lang, ...page[lang] };
+    }
+  }
+  return null;
 }
+
+// Lista de páginas legales en un idioma: [{ key, path, label, title }].
+export const legalPagesIn = (lang) => LEGAL_PAGES.map((p) => ({ key: p.key, ...p[lang] }));
+
+// La misma página en el otro idioma (para el selector de idioma y hreflang).
+export function translatePath(pathname, lang) {
+  const legal = legalPageFor(pathname);
+  if (legal) return LEGAL_PAGES.find((p) => p.key === legal.key)[lang].path;
+  return HOME[lang];
+}
+
+// Todas las rutas que hay que generar al compilar.
+export const ALL_PATHS = [...LANGS.map((l) => HOME[l]), ...LEGAL_PAGES.flatMap((p) => LANGS.map((l) => p[l].path))];

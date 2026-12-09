@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AFFILIATES, slotMode } from '../src/config/affiliates.js';
-import { legalPageFor, normalizePath } from '../src/routes.js';
+import { AFFILIATES, OFFERS, offerView, loginTargets, signupTarget, slotMode } from '../src/config/affiliates.js';
+import { ALL_PATHS, langFromPath, legalPageFor, normalizePath, translatePath } from '../src/routes.js';
+import { UI } from '../src/i18n.js';
 import { readAgeConfirmation, saveAgeConfirmation } from '../src/lib/age.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
@@ -39,6 +40,52 @@ test('rutas legales', () => {
   assert.equal(normalizePath('/terminos'), '/terminos/');
   assert.equal(normalizePath('/'), '/');
   assert.equal(legalPageFor('/2257').key, '2257');
+  assert.equal(legalPageFor('/en/terms').key, 'terminos');
+  assert.equal(legalPageFor('/en/terms').lang, 'en');
+  assert.equal(legalPageFor('/en/'), null);
   assert.equal(legalPageFor('/'), null);
   assert.equal(legalPageFor('/otra/'), null);
+});
+
+test('versión en inglés: rutas, traducción de rutas y textos completos', () => {
+  assert.equal(langFromPath('/en/'), 'en');
+  assert.equal(langFromPath('/en/privacy/'), 'en');
+  assert.equal(langFromPath('/enlace/'), 'es');
+  assert.equal(langFromPath('/'), 'es');
+  assert.equal(translatePath('/terminos/', 'en'), '/en/terms/');
+  assert.equal(translatePath('/en/report/', 'es'), '/reportar/');
+  assert.equal(translatePath('/', 'en'), '/en/');
+  assert.equal(ALL_PATHS.length, 10);
+  assert.equal(new Set(ALL_PATHS).size, 10);
+  // Toda clave de la interfaz existe en los dos idiomas.
+  assert.deepEqual(Object.keys(UI.en).sort(), Object.keys(UI.es).sort());
+  assert.deepEqual(Object.keys(UI.en.age).sort(), Object.keys(UI.es.age).sort());
+  for (const slot of AFFILIATES) for (const k of ['eyebrow', 'nav', 'title', 'description', 'cta']) {
+    assert.ok(slot.es[k] && slot.en[k], `${slot.id}.${k}`);
+  }
+});
+
+test('ofertas: exactamente 10, ids únicos, textos en los dos idiomas, solo https', () => {
+  assert.equal(OFFERS.length, 10);
+  assert.equal(new Set(OFFERS.map((o) => o.id)).size, 10);
+  for (const o of OFFERS) for (const lang of ['es', 'en']) {
+    const v = offerView(o, lang);
+    assert.ok(v.name && v.tag && v.line, `${o.id} ${lang}`);
+  }
+  const v = offerView({ ...OFFERS[0], link: 'javascript:alert(1)', image: 'http://x.test/a.png' });
+  assert.equal(v.href, '');
+  assert.equal(v.image, '');
+  assert.equal(offerView({ ...OFFERS[0], link: 'https://aff.test/x' }).href, 'https://aff.test/x');
+});
+
+test('ninguna palabra que sugiera menores en textos propios', () => {
+  const banned = /\b(teen|teens|colegiala|jovencita|schoolgirl|barely|lolita|underage|young girl|niña|menorcita)\b/i;
+  const texts = JSON.stringify([AFFILIATES, OFFERS, UI.es.taglines, UI.en.taglines, UI.es.marqueeA, UI.en.marqueeA]);
+  assert.equal(banned.test(texts), false);
+});
+
+test('registro e inicio de sesión: sin enlaces baja a ofertas; los menús usan https', () => {
+  const s = signupTarget();
+  if (!OFFERS.some((o) => o.link)) assert.deepEqual(s, { href: '#ofertas', external: false });
+  for (const l of loginTargets()) assert.match(l.href, /^https:\/\//);
 });

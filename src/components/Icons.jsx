@@ -9,9 +9,13 @@ export function Brand({ className = '' }) {
   </span>;
 }
 
-export function RtaBadge() {
+export function UserIcon() {
+  return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M4.8 19.5c1.2-3.4 4-5.2 7.2-5.2s6 1.8 7.2 5.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>;
+}
+
+export function RtaBadge({ title = 'Sitio etiquetado RTA: los controles parentales pueden bloquearlo' }) {
   return <a className="rta-badge" href="https://www.rtalabel.org/" target="_blank" rel="noopener noreferrer"
-    title="Sitio etiquetado RTA: los controles parentales pueden bloquearlo">
+    title={title}>
     <b>RTA</b><span>Restricted<br/>To Adults</span>
   </a>;
 }

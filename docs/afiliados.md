@@ -27,6 +27,33 @@ Después de pegar: `npm run build` y `firebase deploy --only hosting`.
 2. En **Smartlinks** genera un Smartlink (por ejemplo, de cámaras o citas) → `link`. El Smartlink elige la oferta según el país y dispositivo del visitante.
 3. Si quieres un banner o widget (Promo Tools), su `src` va en `widgetUrl` o su código en `adCode`.
 
+## 4. Las 10 etiquetas de «Más para adultos» y los botones de la barra
+
+En `src/config/affiliates.js`, la lista `OFFERS` tiene 10 etiquetas. Cada una tiene:
+
+- `link`: el enlace de afiliado de esa oferta. Sin enlace, la etiqueta dice «Pronto» y no se puede abrir.
+- `image` (opcional): dirección `https://` de un banner o logotipo **oficial** del programa (Promo Tools / Banners). Sin imagen se ve una portada propia.
+
+| Etiqueta | Dónde sacar el enlace |
+| --- | --- |
+| Stripchat | Stripcash › Tools › Links |
+| Jerkmate | CrakRevenue › Offers › Jerkmate |
+| Chaturbate | https://chaturbate.com/affiliates/ |
+| BongaCams | BongaCash (https://bongacash.com/) |
+| CamSoda | CamSoda Affiliates |
+| Flirt4Free | Flirt4Free Affiliates |
+| Citas | CrakRevenue › Smartlinks › Dating |
+| Compañía IA | CrakRevenue › oferta de AI companion |
+| Juegos | CrakRevenue › oferta de juegos para adultos |
+| Videos HD | TubeProfit › enlace de tráfico |
+
+Botones de la barra (GatitasXXX no tiene cuentas propias):
+
+- **Regístrate**: usa `ACCOUNT.signupLink` (pon el enlace de registro de Stripchat que da Stripcash). Si está vacío, usa la primera etiqueta con enlace; si no hay ninguna, baja a la sección de ofertas.
+- **Iniciar sesión**: abre un menú con los sitios de cámaras. Usa el enlace de afiliado de cada etiqueta si existe; si no, la página pública del sitio (`loginUrl`).
+
+Los textos van en español (`es`) y en inglés (`en`); si cambias uno, cambia el otro.
+
 ## Reglas
 
 - Solo material de las herramientas oficiales de cada programa. Nada de videos, miniaturas o previews copiados de otros sitios (por ejemplo, el CDN de XVideos).

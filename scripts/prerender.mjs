@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, '.ssr');
-const { render, AFFILIATES, ALL_PATHS, LANGS, langFromPath, legalPageFor, translatePath, UI, SITE, RTA_LABEL } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, AFFILIATES, VIDEO_SITES, ALL_PATHS, LANGS, langFromPath, legalPageFor, translatePath, UI, SITE, RTA_LABEL } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,7 +51,7 @@ for (const p of ALL_PATHS) page(p);
 
 // Zonas aisladas: el código pegado en adCode se sirve en su propia página, con su propia CSP
 // (firebase.json) y dentro de un iframe con sandbox sin allow-same-origin.
-for (const slot of AFFILIATES) {
+for (const slot of [...AFFILIATES, ...VIDEO_SITES]) {
   if (!slot.adCode?.trim()) continue;
   const file = join(dist, 'zonas', `${slot.id}.html`);
   mkdirSync(dirname(file), { recursive: true });

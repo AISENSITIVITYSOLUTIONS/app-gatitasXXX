@@ -49,10 +49,9 @@ En `src/config/affiliates.js`, la lista `OFFERS` tiene 10 etiquetas. Cada una ti
 | Juegos | CrakRevenue › oferta de juegos para adultos |
 | Videos HD | TubeProfit › enlace de tráfico |
 
-Botones de la barra (GatitasXXX no tiene cuentas propias):
+Botones de la barra: **Iniciar sesión** y **Regístrate** son cuentas propias de GatitasXXX (Firebase Authentication, ver `src/config/firebase.js`). La sección «Videos» pide cuenta.
 
-- **Regístrate**: usa `ACCOUNT.signupLink` (pon el enlace de registro de Stripchat que da Stripcash). Si está vacío, usa la primera etiqueta con enlace; si no hay ninguna, baja a la sección de ofertas.
-- **Iniciar sesión**: abre un menú con los sitios de cámaras. Usa el enlace de afiliado de cada etiqueta si existe; si no, la página pública del sitio (`loginUrl`).
+Widgets de videos: en TubeProfit › Tools/Widgets genera un widget por sitio (Winporn, HD21, YepTube). Si te da un iframe, pega su `src` en `widgetUrl` de `VIDEO_SITES`; si te da `<script>`, pega todo en `adCode`.
 
 Los textos van en español (`es`) y en inglés (`en`); si cambias uno, cambia el otro.
 

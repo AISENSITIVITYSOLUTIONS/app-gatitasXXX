@@ -2,6 +2,7 @@ import { slotMode, slotText } from '../config/affiliates.js';
 import { t } from '../i18n.js';
 import { SparkIcon } from './Icons.jsx';
 import OfferGrid from './OfferGrid.jsx';
+import VideoGrid from './VideoGrid.jsx';
 
 // Un espacio de afiliado: widget (iframe) o código aislado, más un botón de enlace.
 // Si el espacio tiene `offers`, muestra también las 10 etiquetas de ofertas.
@@ -17,7 +18,7 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
       </div>
       <p>{text.description}</p>
     </div>
-    {slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
+    {slot.offers === 'videos' ? <VideoGrid lang={lang} /> : slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
     {frame && <div className="slot-frame" data-reveal style={{ '--slot-h': `${slot.height}px` }}>
       <iframe
         src={frame}

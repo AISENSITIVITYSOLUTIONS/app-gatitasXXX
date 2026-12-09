@@ -12,14 +12,16 @@ function Terms() {
     <h2>2. What {SITE.name} is</h2>
     <p>{SITE.name} is a directory that shows widgets, banners and affiliate links supplied by third-party programs (such as Stripcash/Stripchat, CrakRevenue and TubeProfit). {SITE.name} does not produce, host, stream or store videos, images or live broadcasts: all of that content is served from each provider’s servers, under its own terms, policies and verification.</p>
     <h2>3. Affiliate links</h2>
-    <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. {SITE.name} has no user accounts of its own; the “Log in” and “Sign up” buttons take you to those third-party sites. Any payment, subscription or refund is handled directly with that third party.</p>
-    <h2>4. Acceptable use</h2>
+    <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. Any payment, subscription or refund is handled directly with that third party.</p>
+    <h2>4. Your account</h2>
+    <p>Some sections, such as “Videos”, require a free {SITE.name} account. By creating it you confirm again that you are an adult. You are responsible for keeping your password secret and not sharing the account. We may suspend or delete accounts that break these terms. You can delete your account whenever you want from “My account”. Your {SITE.name} account is separate from any account you open on third-party sites.</p>
+    <h2>5. Acceptable use</h2>
     <p>You may not use the site for unlawful purposes, try to breach its security, scrape its content automatically or help minors access it. {SITE.name} has zero tolerance for child sexual abuse material and non-consensual content; report any case at <Report />.</p>
-    <h2>5. No warranties and limitation of liability</h2>
+    <h2>6. No warranties and limitation of liability</h2>
     <p>The site is provided “as is”. {SITE.name} does not control or guarantee the content, availability or practices of third-party sites and is not liable for damages arising from their use, to the extent permitted by applicable law.</p>
-    <h2>6. Changes</h2>
+    <h2>7. Changes</h2>
     <p>We may change these terms; the version in force is the one published on this page. If the Spanish and English versions differ, the Spanish version prevails.</p>
-    <h2>7. Contact</h2>
+    <h2>8. Contact</h2>
     <p>Questions about these terms: <Mail />.</p>
   </>;
 }
@@ -28,12 +30,15 @@ function Privacy() {
   return <>
     <p>{SITE.operator} is responsible for the data generated when you use {SITE.name}. Contact: <Mail />.</p>
     <h2>What we store</h2>
-    <p>{SITE.name} has no user registration, forms or analytics tools of its own. It only stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days. You can delete it by clearing this site’s data in your browser.</p>
+    <p>{SITE.name} does not use analytics tools of its own. It stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days. You can delete it by clearing this site’s data in your browser.</p>
+    <h2>Your account</h2>
+    <p>To watch the videos section we ask you for a free account. If you sign up we store your email address, the dates you signed up and last logged in and, if you use Google, your Google profile name and photo. We never see your password: it is handled by Firebase Authentication, a Google LLC service that stores data on servers in the United States and other countries. We use this data only to give you access, send you the password-reset link and, if needed, contact you about your account. We do not sell it or share it with the affiliate programs.</p>
+    <p>We keep it while you have the account. You can delete it yourself at any time from “My account” › “Delete my account”, or ask us by email.</p>
     <p>The hosting provider technically logs data such as your IP address and browser in order to deliver the pages and protect them against abuse, under its own policies.</p>
     <h2>What third parties store</h2>
     <p>Widgets, banners and affiliate links load from each program’s servers (Stripchat/Stripcash, CrakRevenue, TubeProfit or others). Those third parties may use cookies and similar technologies to measure visits, attribute commissions and show content. What they do with your data is governed by their own privacy notices, which we recommend you read before signing up with them.</p>
     <h2>Your rights</h2>
-    <p>You can exercise your rights of access, rectification, cancellation and objection (ARCO under Mexican law), or the equivalent rights in your country, by writing to <Mail />. Since we do not collect data that identifies you, in most cases we will hold no information linked to you.</p>
+    <p>You can exercise your rights of access, rectification, cancellation and objection (ARCO under Mexican law), or the equivalent rights in your country, by writing to <Mail />. If you have no account, we will hold no information linked to you.</p>
     <h2>Minors</h2>
     <p>The site is not aimed at minors and does not knowingly collect data from minors.</p>
   </>;

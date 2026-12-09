@@ -1,51 +1,57 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { ACCOUNT, loginTargets, signupTarget } from '../config/affiliates.js';
-import { HOME } from '../routes.js';
+import { deleteAccount, errorKey, signOutUser, useAuth } from '../lib/auth.js';
 import { t } from '../i18n.js';
 import { UserIcon } from './Icons.jsx';
+import { openAuth } from './AuthModal.jsx';
 
-// «Iniciar sesión» y «Regístrate». GatitasXXX no tiene cuentas propias: el primero abre
-// un menú con los sitios socios donde el visitante puede entrar a su cuenta, y el
-// segundo lleva al registro gratuito de un socio con el enlace de afiliado.
+// «Iniciar sesión» y «Regístrate» abren la ventana de cuentas de GatitasXXX.
+// Con la sesión iniciada se ve «Mi cuenta» con cerrar sesión y eliminar la cuenta.
 export default function AccountButtons({ lang }) {
   const ui = t(lang);
+  const a = ui.auth;
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const [note, setNote] = useState('');
   const box = useRef(null);
-  const trigger = useRef(null);
   const panelId = useId();
-  const sites = loginTargets();
-  const signup = signupTarget();
-  const signupHref = signup.external ? signup.href : `${HOME[lang]}${signup.href}`;
-  const external = signup.external ? { target: '_blank', rel: 'sponsored nofollow noopener' } : {};
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) { setConfirm(false); setNote(''); return; }
     const onDown = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); trigger.current?.focus(); } };
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
   }, [open]);
 
-  return <div className="account" ref={box}>
-    <button ref={trigger} type="button" className="login-btn" aria-expanded={open} aria-controls={panelId}
-      onClick={() => setOpen((v) => !v)}>
+  if (!user) return <div className="account">
+    <button type="button" className="login-btn" onClick={() => openAuth('login')}>
       <UserIcon /><span className="login-label">{ui.login}</span>
     </button>
-    <a className="signup-btn" href={signupHref} {...external}
-      title={signup.external ? ui.signupNote(ACCOUNT.signupNetwork) : undefined}>{ui.signup}</a>
-    {open && <div className="login-panel" id={panelId} role="dialog" aria-label={ui.loginTitle}>
-      <div className="login-head">
-        <b>{ui.loginTitle}</b>
-        <button type="button" className="login-close" aria-label={ui.close} onClick={() => setOpen(false)}>×</button>
+    <button type="button" className="signup-btn" onClick={() => openAuth('signup')}>{ui.signup}</button>
+  </div>;
+
+  const remove = async () => {
+    try { await deleteAccount(); setOpen(false); } catch (error) { setNote(a.errors[errorKey(error)]); }
+  };
+  return <div className="account" ref={box}>
+    <button type="button" className="login-btn is-in" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
+      <UserIcon /><span className="login-label">{a.account}</span>
+    </button>
+    {open && <div className="login-panel" id={panelId} role="dialog" aria-label={a.account}>
+      <div className="login-head"><b>{a.account}</b>
+        <button type="button" className="login-close" aria-label={ui.close} onClick={() => setOpen(false)}>×</button></div>
+      <p className="account-email">{user.email || user.name}</p>
+      <div className="account-actions">
+        <button type="button" className="button button-quiet" onClick={() => { signOutUser(); setOpen(false); }}>{a.signOut}</button>
+        {!confirm
+          ? <button type="button" className="link-danger" onClick={() => setConfirm(true)}>{a.del}</button>
+          : <div className="danger-box"><p>{a.delConfirm}</p>
+            <div><button type="button" className="link-danger" onClick={remove}>{a.delYes}</button>
+              <button type="button" className="link-plain" onClick={() => setConfirm(false)}>{a.delNo}</button></div></div>}
+        {note && <p className="auth-msg is-error" role="alert">{note}</p>}
       </div>
-      <p>{sites.length ? ui.loginIntro : ui.loginEmpty}</p>
-      {sites.length > 0 && <ul className="login-sites">
-        {sites.map((s) => <li key={s.id}>
-          <a href={s.href} target="_blank" rel="sponsored nofollow noopener">{s.name}<span aria-hidden="true">↗</span></a>
-        </li>)}
-      </ul>}
-      <p className="login-foot">{ui.loginNoAccount} <a href={signupHref} {...external}>{ui.loginSignup} →</a></p>
     </div>}
   </div>;
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AFFILIATES, OFFERS, VIDEO_SITES, offerView, loginTargets, signupTarget, slotMode } from '../src/config/affiliates.js';
+import { AFFILIATES, OFFERS, VIDEO_SITES, offerView, slotMode } from '../src/config/affiliates.js';
 import { ALL_PATHS, langFromPath, legalPageFor, normalizePath, translatePath } from '../src/routes.js';
 import { UI } from '../src/i18n.js';
 import { readAgeConfirmation, saveAgeConfirmation } from '../src/lib/age.js';
@@ -84,10 +84,12 @@ test('ninguna palabra que sugiera menores en textos propios', () => {
   assert.equal(banned.test(texts), false);
 });
 
-test('registro e inicio de sesión: sin enlaces baja a ofertas; los menús usan https', () => {
-  const s = signupTarget();
-  if (!OFFERS.some((o) => o.link)) assert.deepEqual(s, { href: '#ofertas', external: false });
-  for (const l of loginTargets()) assert.match(l.href, /^https:\/\//);
+test('cuentas: los errores de Firebase tienen texto en los dos idiomas', async () => {
+  const { errorKey } = await import('../src/lib/auth.js');
+  const codes = ['auth/email-already-in-use', 'auth/invalid-credential', 'auth/weak-password', 'auth/popup-blocked', 'auth/requires-recent-login', 'gx/not-configured', 'otro'];
+  for (const lang of ['es', 'en']) for (const c of codes) assert.ok(UI[lang].auth.errors[errorKey({ code: c })], `${lang} ${c}`);
+  const { authConfigured } = await import('../src/config/firebase.js');
+  assert.equal(typeof authConfigured(), 'boolean');
 });
 
 test('sección de videos: sitios de TubeProfit con enlace https y textos en los dos idiomas', () => {

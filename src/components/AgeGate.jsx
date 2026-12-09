@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { Brand, PartnerLink } from './Icons.jsx';
 import LangSwitch from './LangSwitch.jsx';
 import { saveAgeConfirmation } from '../lib/age.js';
-import { legalPagesIn } from '../routes.js';
+import { guidesIn, legalPagesIn } from '../routes.js';
+import { GUIDES_INDEX } from '../content/guides.js';
 import { t } from '../i18n.js';
 
 // Puerta de edad: ocupa toda la pantalla y el resto del sitio no se monta hasta aceptar.
@@ -33,6 +34,10 @@ export default function AgeGate({ lang = 'es', path = '/', onConfirm }) {
       <p className="age-foot">
         {a.foot[0]}<a href="https://www.rtalabel.org/" target="_blank" rel="noopener noreferrer">RTA</a>{a.foot[1]}
       </p>
+      <nav className="age-guides" aria-label={ui.guides.nav}>
+        <a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>
+        {guidesIn(lang).map((g) => <a key={g.key} href={g.path}>{g.title}</a>)}
+      </nav>
       <p className="age-partner">TubeProfit · <PartnerLink /></p>
     </div>
   </div>;

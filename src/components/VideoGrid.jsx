@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { videosFor } from '../config/videos.js';
 import { VIDEO_SITES, offerView, slotMode } from '../config/affiliates.js';
 import { AUTH } from '../config/firebase.js';
 import { useAuth } from '../lib/auth.js';
@@ -20,9 +21,12 @@ export default function VideoGrid({ lang = 'es' }) {
   const view = offerView(site, lang);
   const { frame, sandboxed } = slotMode(site);
 
+  const videos = videosFor(site.id);
+  const [current, setCurrent] = useState(null);
+  const playing = videos.find((x) => x.id === current) || videos[0];
   const pick = (id) => {
     if (locked) { openAuth('signup', ui.auth.videosReason); return; }
-    setActive(id);
+    setActive(id); setCurrent(null);
   };
 
   return <div className="offers offers-videos" data-reveal>
@@ -49,15 +53,37 @@ export default function VideoGrid({ lang = 'es' }) {
           <button type="button" className="button button-primary" disabled={!ready} onClick={() => openAuth('signup', ui.auth.videosReason)}>{v.unlock}</button>
           <button type="button" className="link-plain" onClick={() => openAuth('login', ui.auth.videosReason)}>{ui.auth.toLogin} {ui.auth.toLoginLink}</button>
         </div>
-        : frame
-          ? <iframe key={site.id} src={frame} title={v.frameTitle(view.name)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
-            sandbox={sandboxed ? 'allow-scripts allow-popups allow-popups-to-escape-sandbox'
-              : 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms'} />
-          : <div className="video-lock">
-            <Play />
-            <p>{v.playerSoon(view.name)}</p>
-            {view.href && <a className="button button-quiet" href={view.href} target="_blank" rel="sponsored nofollow noopener">{v.openSite(view.name)}</a>}
-          </div>}
+        : playing
+          ? <div className="video-feed">
+            <div className="video-main">
+              <video key={playing.id} src={playing.trailer} poster={playing.thumb} autoPlay muted loop playsInline preload="metadata" />
+              <div className="video-main-bar">
+                <span>{view.name} · {playing.length}</span>
+                <a className="button button-primary" href={playing.url} target="_blank" rel="sponsored nofollow noopener">{v.watchFull(view.name)}</a>
+              </div>
+            </div>
+            <ul className="video-thumbs">
+              {videos.map((x) => <li key={x.id}>
+                <button type="button" className={x.id === playing.id ? 'is-on' : ''} onClick={() => setCurrent(x.id)}
+                  aria-label={`${v.preview} ${x.length}`}
+                  onPointerEnter={(e) => { const el = e.currentTarget.querySelector('video'); el?.play?.().catch(() => {}); }}
+                  onPointerLeave={(e) => { const el = e.currentTarget.querySelector('video'); if (el) { el.pause(); el.currentTime = 0; } }}>
+                  <img src={x.thumb} alt="" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+                  <video src={x.trailer} muted loop playsInline preload="none" aria-hidden="true" />
+                  <span className="video-len">{x.length}</span>
+                </button>
+              </li>)}
+            </ul>
+          </div>
+          : frame
+            ? <iframe key={site.id} src={frame} title={v.frameTitle(view.name)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+              sandbox={sandboxed ? 'allow-scripts allow-popups allow-popups-to-escape-sandbox'
+                : 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms'} />
+            : <div className="video-lock">
+              <Play />
+              <p>{v.playerSoon(view.name)}</p>
+              {view.href && <a className="button button-quiet" href={view.href} target="_blank" rel="sponsored nofollow noopener">{v.openSite(view.name)}</a>}
+            </div>}
     </div>
     <p className="offers-note">{ui.offersNote}</p>
   </div>;

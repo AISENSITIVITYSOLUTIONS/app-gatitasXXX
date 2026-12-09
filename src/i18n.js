@@ -63,7 +63,7 @@ export const UI = {
     videos: {
       locked: 'Con registro', unlock: 'Regístrate para ver',
       playerSoon: (n) => `Muy pronto verás aquí los videos de ${n}.`, openSite: (n) => `Abrir ${n} ↗`,
-      frameTitle: (n) => `Videos de ${n}`,
+      frameTitle: (n) => `Videos de ${n}`, watchFull: (n) => `Ver completo en ${n} ↗`, preview: 'Ver avance del video,',
     },
     age: {
       title: ['Solo para', 'adultos.'],
@@ -146,7 +146,7 @@ export const UI = {
     videos: {
       locked: 'Members only', unlock: 'Sign up to watch',
       playerSoon: (n) => `${n} videos will appear here very soon.`, openSite: (n) => `Open ${n} ↗`,
-      frameTitle: (n) => `${n} videos`,
+      frameTitle: (n) => `${n} videos`, watchFull: (n) => `Watch full video on ${n} ↗`, preview: 'Preview video,',
     },
     age: {
       title: ['Adults', 'only.'],

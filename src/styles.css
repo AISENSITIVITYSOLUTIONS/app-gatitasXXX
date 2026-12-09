@@ -176,6 +176,7 @@ a.offer:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 2
 .offer-tag{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
 .offer-line{font-size:12px;line-height:1.5;color:var(--muted)}
 .offers-note{margin:18px 0 0;font-size:11px;letter-spacing:.04em;color:var(--muted)}
+@media (min-width:641px){.offers-videos .offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1000px){.offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.main-nav{display:none}}
 

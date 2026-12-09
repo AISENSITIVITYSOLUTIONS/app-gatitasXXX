@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AFFILIATES, OFFERS, offerView, loginTargets, signupTarget, slotMode } from '../src/config/affiliates.js';
+import { AFFILIATES, OFFERS, VIDEO_SITES, offerView, loginTargets, signupTarget, slotMode } from '../src/config/affiliates.js';
 import { ALL_PATHS, langFromPath, legalPageFor, normalizePath, translatePath } from '../src/routes.js';
 import { UI } from '../src/i18n.js';
 import { readAgeConfirmation, saveAgeConfirmation } from '../src/lib/age.js';
@@ -72,7 +72,7 @@ test('ofertas: exactamente 10, ids únicos, textos en los dos idiomas, solo http
     const v = offerView(o, lang);
     assert.ok(v.name && v.tag && v.line, `${o.id} ${lang}`);
   }
-  const v = offerView({ ...OFFERS[0], link: 'javascript:alert(1)', image: 'http://x.test/a.png' });
+  const v = offerView({ ...OFFERS[0], loginUrl: '', link: 'javascript:alert(1)', image: 'http://x.test/a.png' });
   assert.equal(v.href, '');
   assert.equal(v.image, '');
   assert.equal(offerView({ ...OFFERS[0], link: 'https://aff.test/x' }).href, 'https://aff.test/x');
@@ -88,4 +88,16 @@ test('registro e inicio de sesión: sin enlaces baja a ofertas; los menús usan 
   const s = signupTarget();
   if (!OFFERS.some((o) => o.link)) assert.deepEqual(s, { href: '#ofertas', external: false });
   for (const l of loginTargets()) assert.match(l.href, /^https:\/\//);
+});
+
+test('sección de videos: sitios de TubeProfit con enlace https y textos en los dos idiomas', () => {
+  assert.ok(VIDEO_SITES.length >= 3);
+  for (const o of VIDEO_SITES) for (const lang of ['es', 'en']) {
+    const v = offerView(o, lang);
+    assert.match(v.href, /^https:\/\//);
+    assert.ok(v.tag && v.line);
+  }
+  assert.equal(offerView({ ...VIDEO_SITES[0], link: 'https://aff.test/v' }).href, 'https://aff.test/v');
+  assert.equal(offerView({ ...VIDEO_SITES[0], link: 'https://aff.test/v' }).affiliate, true);
+  assert.equal(offerView(VIDEO_SITES[0]).affiliate, false);
 });

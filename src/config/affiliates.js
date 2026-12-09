@@ -142,29 +142,22 @@ export const OFFERS = [
     link: '', image: '' },
 ];
 
-// Sitios de videos de la red TubeProfit (sección «Videos»). Mismos campos que OFFERS.
-// En TubeProfit › Tools crea un enlace de tráfico por sitio y pégalo en `link`.
+// Sitios de videos de la red TubeProfit (sección «Videos»). Mismos campos que OFFERS, más:
+//   widgetUrl  Dirección (src) del widget de videos de ese sitio que da TubeProfit.
+//   adCode     O el código completo del widget (<script>...), que se aísla en /zonas/<id>.html.
+// Los videos solo se ven con sesión iniciada (ver config/firebase.js). Sin widget, el
+// reproductor dice «Muy pronto» y ofrece abrir el sitio con `link` o `loginUrl`.
 export const VIDEO_SITES = [
   { id: 'winporn', name: 'Winporn', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.winporn.com/',
     es: { tag: 'Videos gratis', line: 'Miles de videos para adultos' }, en: { tag: 'Free videos', line: 'Thousands of adult videos' },
-    link: '', image: '' },
+    link: '', image: '', widgetUrl: '', adCode: '' },
   { id: 'hd21', name: 'HD21', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.hd21.com/',
     es: { tag: 'Videos en HD', line: 'Alta definición, sin pagar' }, en: { tag: 'HD videos', line: 'High definition, free' },
-    link: '', image: '' },
+    link: '', image: '', widgetUrl: '', adCode: '' },
   { id: 'yeptube', name: 'YepTube', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.yeptube.com/',
     es: { tag: 'Videos amateur', line: 'Videos subidos por adultos' }, en: { tag: 'Amateur videos', line: 'Videos uploaded by adults' },
-    link: '', image: '' },
+    link: '', image: '', widgetUrl: '', adCode: '' },
 ];
-
-// Botones de la barra superior. GatitasXXX no tiene cuentas propias: mirar es gratis.
-//   signupLink  «Regístrate»: enlace de afiliado al registro gratuito de un socio
-//               (p. ej. el de Stripchat que da Stripcash). Vacío = primera oferta con
-//               enlace; si no hay ninguna, baja a la sección de ofertas.
-//   «Iniciar sesión» abre un menú con los sitios de OFFERS que tienen `link` o `loginUrl`.
-export const ACCOUNT = {
-  signupNetwork: 'Stripchat',
-  signupLink: '',
-};
 
 const isHttps = (value) => {
   try { return new URL(value).protocol === 'https:'; } catch { return false; }
@@ -187,18 +180,4 @@ export function offerView(offer, lang = 'es') {
     affiliate: isHttps(offer.link),
     image: isHttps(offer.image) ? offer.image : '',
   };
-}
-
-// Sitios para el menú «Iniciar sesión»: prefiere el enlace de afiliado.
-export const loginTargets = () => OFFERS
-  .filter((o) => o.kind === 'cams')
-  .map((o) => ({ id: o.id, name: o.name, href: isHttps(o.link) ? o.link : (isHttps(o.loginUrl) ? o.loginUrl : '') }))
-  .filter((o) => o.href);
-
-// Destino del botón «Regístrate».
-export function signupTarget() {
-  if (isHttps(ACCOUNT.signupLink)) return { href: ACCOUNT.signupLink, external: true };
-  const first = OFFERS.find((o) => isHttps(o.link));
-  if (first) return { href: first.link, external: true };
-  return { href: '#ofertas', external: false };
 }

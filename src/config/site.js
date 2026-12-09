@@ -1,12 +1,12 @@
-// Datos generales del sitio. Lo que va entre corchetes falta confirmarlo con Felipe.
+// Datos generales del sitio.
 export const SITE = {
   name: 'GatitasXXX',
   // Dirección pública: canónicos, sitemap y vistas previas. Cámbiala si el ID del
   // proyecto Firebase es otro (ver docs/publicacion.md) o al conectar un dominio.
   url: 'https://gatitasxxx-18.web.app',
   // Responsable del sitio y contacto para avisos legales, DMCA y reportes.
-  operator: '[Nombre o razón social del responsable]',
-  contactEmail: '[correo de contacto, p. ej. contacto@dominio]',
+  operator: 'Felipe de Jesús de Alba Murrieta',
+  contactEmail: 'murrieta.filipo@gmail.com',
   country: { es: 'México', en: 'Mexico' },
   // Fecha de la última revisión de las páginas legales.
   legalUpdated: { es: '9 de diciembre de 2026', en: 'December 9, 2026' },

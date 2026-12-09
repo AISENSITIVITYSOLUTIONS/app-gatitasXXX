@@ -6,6 +6,7 @@ import { t } from './i18n.js';
 import { Brand, RtaBadge, SparkIcon } from './components/Icons.jsx';
 import AgeGate from './components/AgeGate.jsx';
 import AccountButtons from './components/AccountButtons.jsx';
+import AuthHost from './components/AuthModal.jsx';
 import LangSwitch from './components/LangSwitch.jsx';
 import { readAgeConfirmation } from './lib/age.js';
 import AffiliateSlot from './components/AffiliateSlot.jsx';
@@ -49,6 +50,7 @@ function Shell({ children, lang, path, home = false }) {
         </div>
       </header>
       {children}
+      <AuthHost lang={lang} />
       <footer className="footer">
         <div className="footer-top">
           <a href={HOME[lang]} aria-label={`${SITE.name}, ${ui.home}`}><Brand className="footer-brand" /></a>

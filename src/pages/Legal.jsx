@@ -13,14 +13,16 @@ function Terminos() {
     <h2>2. Qué es {SITE.name}</h2>
     <p>{SITE.name} es un directorio que muestra widgets, banners y enlaces de afiliado proporcionados por programas de terceros (como Stripcash/Stripchat, CrakRevenue y TubeProfit). {SITE.name} no produce, aloja, transmite ni almacena videos, imágenes ni transmisiones en vivo: todo ese contenido se sirve desde los servidores de cada proveedor, bajo sus propios términos, políticas y verificaciones.</p>
     <h2>3. Enlaces de afiliado</h2>
-    <p>Algunos enlaces y widgets son de afiliado: si te registras o compras en un sitio de terceros, {SITE.name} puede recibir una comisión, sin costo adicional para ti. {SITE.name} no tiene cuentas de usuario propias; los botones «Iniciar sesión» y «Regístrate» llevan a esos sitios de terceros. Cualquier pago, suscripción o reembolso se gestiona directamente con ese tercero.</p>
-    <h2>4. Uso aceptable</h2>
+    <p>Algunos enlaces y widgets son de afiliado: si te registras o compras en un sitio de terceros, {SITE.name} puede recibir una comisión, sin costo adicional para ti. Cualquier pago, suscripción o reembolso se gestiona directamente con ese tercero.</p>
+    <h2>4. Tu cuenta</h2>
+    <p>Algunas secciones, como «Videos», piden una cuenta gratuita de {SITE.name}. Al crearla confirmas de nuevo que eres mayor de edad. Eres responsable de mantener tu contraseña en secreto y de no compartir la cuenta. Podemos suspender o borrar cuentas que incumplan estos términos. Puedes eliminar tu cuenta cuando quieras desde «Mi cuenta». La cuenta de {SITE.name} es distinta de las cuentas que abras en los sitios de terceros.</p>
+    <h2>5. Uso aceptable</h2>
     <p>No puedes usar el sitio para fines ilegales, intentar vulnerar su seguridad, extraer su contenido de forma automatizada ni facilitar el acceso a menores. {SITE.name} tiene tolerancia cero con el material de abuso sexual infantil y con el contenido no consentido; reporta cualquier caso en <a href="/reportar/">Reportar contenido</a>.</p>
-    <h2>5. Sin garantías y limitación de responsabilidad</h2>
+    <h2>6. Sin garantías y limitación de responsabilidad</h2>
     <p>El sitio se ofrece «tal cual». {SITE.name} no controla ni garantiza el contenido, la disponibilidad o las prácticas de los sitios de terceros y no responde por daños derivados de su uso, en la medida que lo permita la ley aplicable.</p>
-    <h2>6. Cambios</h2>
+    <h2>7. Cambios</h2>
     <p>Podemos modificar estos términos; la versión vigente es la publicada en esta página.</p>
-    <h2>7. Contacto</h2>
+    <h2>8. Contacto</h2>
     <p>Dudas sobre estos términos: <Mail />.</p>
   </>;
 }
@@ -29,12 +31,15 @@ function Privacidad() {
   return <>
     <p>{SITE.operator} es responsable del tratamiento de los datos que se generan al usar {SITE.name}. Contacto: <Mail />.</p>
     <h2>Lo que guardamos nosotros</h2>
-    <p>{SITE.name} no tiene registro de usuarios, formularios ni herramientas de analítica propias. Solo guarda en tu navegador (almacenamiento local) la fecha en que confirmaste ser mayor de edad, para no preguntarte de nuevo durante {SITE.ageGateDays} días. Puedes borrarla limpiando los datos del sitio en tu navegador.</p>
+    <p>{SITE.name} no usa herramientas de analítica propias. Guarda en tu navegador (almacenamiento local) la fecha en que confirmaste ser mayor de edad, para no preguntarte de nuevo durante {SITE.ageGateDays} días. Puedes borrarla limpiando los datos del sitio en tu navegador.</p>
+    <h2>Tu cuenta</h2>
+    <p>Para ver la sección de videos te pedimos una cuenta gratuita. Si te registras guardamos tu correo electrónico, la fecha de alta y del último acceso y, si entras con Google, el nombre y la foto de tu perfil de Google. Tu contraseña no la vemos: la gestiona Firebase Authentication, un servicio de Google LLC que guarda los datos en servidores de Estados Unidos y de otros países. Usamos estos datos solo para darte acceso, enviarte el enlace para recuperar la contraseña y, si es necesario, contactarte sobre tu cuenta. No los vendemos ni los compartimos con los programas de afiliados.</p>
+    <p>Los guardamos mientras tengas la cuenta. Puedes eliminarla tú mismo en cualquier momento desde «Mi cuenta» › «Eliminar mi cuenta», o pedirlo por correo.</p>
     <p>El servicio de alojamiento registra de forma técnica datos como la dirección IP y el navegador para entregar las páginas y protegerlas contra abusos, conforme a sus propias políticas.</p>
     <h2>Lo que guardan terceros</h2>
     <p>Los widgets, banners y enlaces de afiliado se cargan desde los servidores de cada programa (Stripchat/Stripcash, CrakRevenue, TubeProfit u otros). Esos terceros pueden usar cookies y tecnologías similares para medir visitas, atribuir comisiones y mostrar contenido. Lo que hagan con tus datos se rige por sus propios avisos de privacidad, que te recomendamos leer antes de registrarte con ellos.</p>
     <h2>Tus derechos</h2>
-    <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), o los equivalentes de tu país, escribiendo a <Mail />. Como no recabamos datos que te identifiquen, en la mayoría de los casos no tendremos información asociada a ti.</p>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), o los equivalentes de tu país, escribiendo a <Mail />. Si no tienes cuenta, no tendremos información asociada a ti.</p>
     <h2>Menores de edad</h2>
     <p>El sitio no está dirigido a menores y no recaba a sabiendas datos de menores.</p>
   </>;

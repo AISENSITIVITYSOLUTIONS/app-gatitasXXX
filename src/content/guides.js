@@ -1,0 +1,157 @@
+// Guías de texto (sin material explícito) para que los buscadores entiendan el sitio.
+// Se leen sin pasar la puerta de edad, igual que las páginas legales.
+// Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
+export const GUIDES_UPDATED = '2026-12-09';
+
+export const GUIDES_INDEX = {
+  es: { path: '/guias/', title: 'Guías para adultos: cámaras en vivo, privacidad y sitios seguros',
+    description: 'Guías claras para adultos: cómo funcionan las cámaras en vivo, cómo cuidar tu privacidad y cómo reconocer un sitio para adultos seguro.',
+    lead: 'Información práctica, sin rodeos, para disfrutar del entretenimiento para adultos con cabeza: qué esperar, cómo proteger tus datos y qué señales indican que un sitio es serio.' },
+  en: { path: '/en/guides/', title: 'Adult guides: live cams, privacy and safe sites',
+    description: 'Clear guides for adults: how live cam sites work, how to protect your privacy and how to spot a safe adult website.',
+    lead: 'Practical, no-nonsense information for enjoying adult entertainment wisely: what to expect, how to protect your data and which signs show a site is legitimate.' },
+};
+
+export const GUIDES = [
+  {
+    key: 'camaras',
+    es: {
+      path: '/guias/camaras-en-vivo/',
+      title: 'Cámaras en vivo para adultos: cómo funcionan y cómo empezar',
+      description: 'Qué son los sitios de cámaras en vivo para adultos, cómo funcionan los tokens y los shows privados, y consejos para empezar sin gastar de más.',
+      sections: [
+        { p: ['Los sitios de cámaras en vivo (webcams) transmiten en tiempo real a personas adultas que deciden mostrarse frente a la cámara desde su casa o un estudio. A diferencia de un video grabado, puedes conversar por chat con quien transmite y ver la reacción al momento. Es uno de los formatos de entretenimiento para adultos que más ha crecido porque es interactivo y, en la mayoría de los casos, se puede mirar gratis.'] },
+        { h: 'Cómo funcionan', p: [
+          'Casi todas las plataformas tienen salas públicas abiertas a cualquiera. Ahí puedes mirar y leer el chat sin pagar y, muchas veces, sin registrarte. Si quieres escribir o pedir algo, normalmente necesitas una cuenta gratuita.',
+          'El dinero se mueve con tokens, una moneda interna que compras por paquetes. Con ellos dejas propinas en la sala pública o pagas un show privado por minuto. Cada sala muestra antes sus precios y metas, así que siempre sabes cuánto cuesta algo antes de hacerlo.',
+        ] },
+        { h: 'Consejos para empezar', p: [
+          'Mira primero sin registrarte para conocer la dinámica. Si te creas cuenta, usa un correo aparte y un apodo que no revele tu identidad.',
+          'Fija un presupuesto antes de comprar tokens y compra el paquete más pequeño la primera vez. Revisa el precio por minuto antes de entrar a un privado.',
+          'Trata a quien transmite con respeto: son personas adultas trabajando y ponen sus propias reglas en la sala. Nunca pidas datos personales ni contacto fuera de la plataforma.',
+        ] },
+        { h: 'Señales de una plataforma seria', p: [
+          'Las plataformas confiables verifican la edad y la identidad de todas las personas que transmiten, publican su aviso 2257, usan HTTPS, procesan pagos con empresas conocidas y tienen un botón claro para reportar abusos. Si un sitio no cumple estas condiciones, mejor sigue de largo.',
+          'En GatitasXXX solo enlazamos programas oficiales de plataformas reconocidas. Entra a la portada para ver las cámaras en vivo disponibles.',
+        ] },
+      ],
+    },
+    en: {
+      path: '/en/guides/live-cams/',
+      title: 'Adult live cams: how they work and how to get started',
+      description: 'What adult live cam sites are, how tokens and private shows work, and tips to get started without overspending.',
+      sections: [
+        { p: ['Live cam sites stream adults in real time who choose to perform on camera from home or a studio. Unlike a recorded video, you can chat with the performer and see their reaction right away. It is one of the fastest-growing kinds of adult entertainment because it is interactive and, in most cases, free to watch.'] },
+        { h: 'How it works', p: [
+          'Almost every platform has public rooms open to anyone. There you can watch and read the chat without paying and often without signing up. If you want to type or make requests, you usually need a free account.',
+          'Money moves through tokens, an in-site currency you buy in packs. You use them to tip in public rooms or to pay for a private show by the minute. Each room shows its prices and goals up front, so you always know what something costs before you do it.',
+        ] },
+        { h: 'Tips to get started', p: [
+          'Watch without an account first to learn how it works. If you sign up, use a separate email and a username that does not reveal who you are.',
+          'Set a budget before buying tokens and buy the smallest pack the first time. Check the per-minute price before you go private.',
+          'Treat performers with respect: they are adults at work and they set the rules of their room. Never ask for personal details or contact outside the platform.',
+        ] },
+        { h: 'Signs of a legitimate platform', p: [
+          'Trustworthy platforms verify the age and identity of every performer, publish a 2257 statement, use HTTPS, take payments through well-known processors and have a clear button to report abuse. If a site fails these checks, move on.',
+          'GatitasXXX only links to official programs from well-known platforms. Go to the home page to see the live cams available.',
+        ] },
+      ],
+    },
+  },
+  {
+    key: 'privacidad',
+    es: {
+      path: '/guias/privacidad/',
+      title: 'Cómo ver contenido para adultos con privacidad',
+      description: 'Consejos prácticos para cuidar tu privacidad al ver contenido para adultos: navegación privada, correo aparte, pagos discretos y control parental.',
+      sections: [
+        { p: ['Ver contenido para adultos es legal para personas mayores de edad en la mayoría de los países, pero es normal querer discreción. Estos hábitos sencillos protegen tus datos y evitan sorpresas en tu computadora o tu celular.'] },
+        { h: 'En tu dispositivo', p: [
+          'Usa la ventana privada o de incógnito del navegador: no guarda historial, cookies ni búsquedas al cerrarla. Ten en cuenta que no te hace anónimo ante tu proveedor de internet ni ante los sitios que visitas.',
+          'Pon contraseña o bloqueo de pantalla a tu dispositivo y no dejes sesiones abiertas en equipos compartidos.',
+          'Si en tu casa hay menores, activa el control parental. Los sitios serios, como GatitasXXX, llevan la etiqueta RTA para que esos filtros los bloqueen automáticamente.',
+        ] },
+        { h: 'En tus cuentas', p: [
+          'Crea un correo exclusivo para sitios de entretenimiento y usa una contraseña distinta para cada uno; un gestor de contraseñas te ayuda a recordarlas.',
+          'Elige un apodo que no tenga tu nombre real ni el que usas en redes sociales. No subas fotos tuyas ni compartas datos personales en chats.',
+        ] },
+        { h: 'Al pagar', p: [
+          'Paga solo dentro de plataformas con HTTPS y procesadores conocidos. Revisa cómo aparece el cargo en tu estado de cuenta: la mayoría usa un nombre discreto. Desconfía de quien te pida pagos por transferencia directa o tarjetas de regalo fuera de la plataforma.',
+        ] },
+        { h: 'Cuidado con las descargas', p: [
+          'Ningún sitio legítimo te pide instalar programas, «códecs» o extensiones para ver un video. Esas descargas suelen traer malware. Mira siempre desde el navegador.',
+        ] },
+      ],
+    },
+    en: {
+      path: '/en/guides/privacy/',
+      title: 'How to watch adult content privately',
+      description: 'Practical tips to protect your privacy when watching adult content: private browsing, a separate email, discreet payments and parental controls.',
+      sections: [
+        { p: ['Watching adult content is legal for adults in most countries, but wanting discretion is normal. These simple habits protect your data and avoid surprises on your computer or phone.'] },
+        { h: 'On your device', p: [
+          'Use your browser’s private or incognito window: it keeps no history, cookies or searches once closed. Keep in mind it does not make you anonymous to your internet provider or to the sites you visit.',
+          'Lock your device with a password or screen lock and never leave sessions open on shared computers.',
+          'If there are minors at home, turn on parental controls. Responsible sites, like GatitasXXX, carry the RTA label so those filters block them automatically.',
+        ] },
+        { h: 'In your accounts', p: [
+          'Create an email just for entertainment sites and use a different password for each one; a password manager helps you remember them.',
+          'Pick a username that does not include your real name or the one you use on social media. Do not upload photos of yourself or share personal details in chats.',
+        ] },
+        { h: 'When paying', p: [
+          'Pay only inside platforms that use HTTPS and well-known processors. Check how the charge appears on your statement: most use a discreet name. Be wary of anyone asking for direct transfers or gift cards outside the platform.',
+        ] },
+        { h: 'Watch out for downloads', p: [
+          'No legitimate site will ask you to install programs, “codecs” or extensions to watch a video. Those downloads often carry malware. Always watch in your browser.',
+        ] },
+      ],
+    },
+  },
+  {
+    key: 'seguros',
+    es: {
+      path: '/guias/sitios-seguros/',
+      title: 'Cómo reconocer un sitio para adultos seguro y legal',
+      description: 'Lista de verificación para saber si un sitio para adultos es seguro y legal: verificación de edad, aviso 2257, HTTPS, pagos y reportes.',
+      sections: [
+        { p: ['Internet está lleno de sitios para adultos, y no todos son iguales. Algunos difunden material robado o sin consentimiento, o esconden malware y cobros engañosos. Con esta lista puedes revisar cualquier sitio en un par de minutos.'] },
+        { h: 'Lista de verificación', list: true, p: [
+          'Verificación de edad: la plataforma confirma la edad y la identidad de todas las personas que aparecen. Busca menciones a verificación de modelos o creadores.',
+          'Aviso 2257 y páginas legales: un sitio serio publica términos de uso, aviso de privacidad, aviso 2257 y una forma de reportar contenido o pedir que se retire (DMCA).',
+          'Conexión segura: la dirección empieza con https y el navegador no muestra advertencias.',
+          'Pagos claros: precios visibles antes de pagar y procesadores conocidos. Nada de cargos ocultos ni suscripciones que no aceptaste.',
+          'Sin ventanas ni descargas sospechosas: si al dar clic se abren ventanas sin parar o te piden instalar algo, sal de ahí.',
+          'Etiqueta RTA: indica que el sitio se identifica como solo para adultos y deja que los controles parentales lo bloqueen.',
+        ] },
+        { h: 'Contenido con consentimiento', p: [
+          'Ver contenido de plataformas oficiales, donde las personas adultas eligen publicar y cobran por ello, es la forma responsable de disfrutar del entretenimiento para adultos. Evita sitios de copias piratas: además de dañar a quienes crean el contenido, suelen ser los que tienen más malware.',
+        ] },
+        { h: 'Si ves algo ilegal', p: [
+          'Si encuentras material que pueda involucrar a una persona menor de edad o contenido difundido sin consentimiento, no lo compartas: repórtalo de inmediato a la plataforma y a las autoridades. En México puedes llamar al 088; en otros países, al CyberTipline del NCMEC o a la línea de la red INHOPE de tu país. En GatitasXXX tienes la página «Reportar contenido».',
+        ] },
+      ],
+    },
+    en: {
+      path: '/en/guides/safe-sites/',
+      title: 'How to spot a safe and legal adult website',
+      description: 'A checklist to tell whether an adult website is safe and legal: age verification, 2257 statement, HTTPS, payments and reporting.',
+      sections: [
+        { p: ['The internet is full of adult websites, and they are not all the same. Some spread stolen or non-consensual material, or hide malware and misleading charges. With this checklist you can review any site in a couple of minutes.'] },
+        { h: 'Checklist', list: true, p: [
+          'Age verification: the platform confirms the age and identity of everyone who appears. Look for mentions of model or creator verification.',
+          '2257 statement and legal pages: a legitimate site publishes terms of use, a privacy notice, a 2257 statement and a way to report content or request removal (DMCA).',
+          'Secure connection: the address starts with https and your browser shows no warnings.',
+          'Clear payments: prices shown before you pay and well-known processors. No hidden charges or subscriptions you did not agree to.',
+          'No suspicious pop-ups or downloads: if clicking opens endless windows or asks you to install something, leave.',
+          'RTA label: it shows the site identifies itself as adults-only and lets parental controls block it.',
+        ] },
+        { h: 'Consensual content', p: [
+          'Watching content from official platforms, where adults choose to publish and get paid for it, is the responsible way to enjoy adult entertainment. Avoid pirate copy sites: besides hurting the people who create the content, they are usually the ones with the most malware.',
+        ] },
+        { h: 'If you see something illegal', p: [
+          'If you find material that may involve a minor or content shared without consent, do not share it: report it right away to the platform and to the authorities, such as the NCMEC CyberTipline or your country’s INHOPE hotline. On GatitasXXX you can use the “Report content” page.',
+        ] },
+      ],
+    },
+  },
+];

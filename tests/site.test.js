@@ -55,8 +55,8 @@ test('versión en inglés: rutas, traducción de rutas y textos completos', () =
   assert.equal(translatePath('/terminos/', 'en'), '/en/terms/');
   assert.equal(translatePath('/en/report/', 'es'), '/reportar/');
   assert.equal(translatePath('/', 'en'), '/en/');
-  assert.equal(ALL_PATHS.length, 10);
-  assert.equal(new Set(ALL_PATHS).size, 10);
+  assert.equal(ALL_PATHS.length, 18);
+  assert.equal(new Set(ALL_PATHS).size, 18);
   // Toda clave de la interfaz existe en los dos idiomas.
   assert.deepEqual(Object.keys(UI.en).sort(), Object.keys(UI.es).sort());
   assert.deepEqual(Object.keys(UI.en.age).sort(), Object.keys(UI.es.age).sort());
@@ -116,4 +116,20 @@ test('videos de TubeProfit: código corto en base 62 y enlaces https de cada sit
       assert.match(v.thumb, /^https:\/\/pics\./);
     }
   }
+});
+
+test('guías: rutas en los dos idiomas, traducción y sin palabras que sugieran menores', async () => {
+  const { GUIDES, GUIDES_INDEX } = await import('../src/content/guides.js');
+  const { guidePageFor } = await import('../src/routes.js');
+  assert.equal(guidePageFor('/guias').key, 'index');
+  assert.equal(guidePageFor('/en/guides/privacy').key, 'privacidad');
+  assert.equal(guidePageFor('/'), null);
+  assert.equal(translatePath('/guias/camaras-en-vivo/', 'en'), '/en/guides/live-cams/');
+  assert.equal(translatePath('/en/guides/', 'es'), '/guias/');
+  for (const g of GUIDES) for (const lang of ['es', 'en']) {
+    assert.ok(g[lang].title && g[lang].description && g[lang].sections.length, `${g.key} ${lang}`);
+    assert.ok(g[lang].description.length <= 160, `${g.key} ${lang} descripción larga`);
+  }
+  const banned = /\b(teen|teens|colegiala|jovencita|schoolgirl|barely|lolita|underage|young girl|niña|menorcita)\b/i;
+  assert.equal(banned.test(JSON.stringify([GUIDES, GUIDES_INDEX])), false);
 });

@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, '.ssr');
-const { render, AFFILIATES, VIDEO_SITES, ALL_PATHS, LANGS, langFromPath, legalPageFor, translatePath, UI, SITE, RTA_LABEL } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, AFFILIATES, VIDEO_SITES, ALL_PATHS, LANGS, langFromPath, legalPageFor, guidePageFor, translatePath, UI, SITE, RTA_LABEL, GUIDES_UPDATED } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,9 +17,17 @@ function page(path) {
   const lang = langFromPath(path);
   const ui = UI[lang];
   const legal = legalPageFor(path);
-  const title = legal ? `${legal.title} · ${SITE.name}` : ui.meta.homeTitle(SITE.name);
-  const description = legal ? ui.meta.legalDesc(legal.title, SITE.name) : ui.meta.homeDesc;
+  const guide = guidePageFor(path);
+  const title = legal || guide ? `${(legal || guide).title} · ${SITE.name}` : ui.meta.homeTitle(SITE.name);
+  const description = legal ? ui.meta.legalDesc(legal.title, SITE.name) : guide ? guide.description : ui.meta.homeDesc;
   const url = SITE.url + path;
+  const image = `${SITE.url}/og.png`;
+  // Datos estructurados (schema.org) para que Google entienda qué es cada página.
+  const ld = guide && guide.key !== 'index'
+    ? { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description, inLanguage: ui.htmlLang, url, image,
+        datePublished: GUIDES_UPDATED, dateModified: GUIDES_UPDATED, isFamilyFriendly: false,
+        author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' } }
+    : { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + translatePath('/', lang), inLanguage: ui.htmlLang, description, isFamilyFriendly: false };
   const head = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
@@ -32,6 +40,14 @@ function page(path) {
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+    `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ');
   const html = template
     .replace('<html lang="es">', `<html lang="${ui.htmlLang}">`)
@@ -59,7 +75,8 @@ for (const slot of [...AFFILIATES, ...VIDEO_SITES]) {
   console.log('zona:', `/zonas/${slot.id}.html`);
 }
 
-writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ALL_PATHS.map((p) => `  <url><loc>${SITE.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${ALL_PATHS.map((p) => `  <url><loc>${SITE.url}${p}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE.url}${translatePath(p, l)}"/>`).join('')}<lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /zonas/\nSitemap: ${SITE.url}/sitemap.xml\n`);
 rmSync(ssrDir, { recursive: true, force: true });
 console.log('sitemap.xml y robots.txt listos');

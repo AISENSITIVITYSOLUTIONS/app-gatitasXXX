@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AFFILIATES, slotMode, slotText } from './config/affiliates.js';
 import { RTA_LABEL, SITE } from './config/site.js';
-import { HOME, langFromPath, legalPageFor, legalPagesIn, normalizePath } from './routes.js';
+import { HOME, guidePageFor, langFromPath, legalPageFor, legalPagesIn, normalizePath } from './routes.js';
+import { GUIDES_INDEX } from './content/guides.js';
 import { t } from './i18n.js';
 import { Brand, PartnerLink, RtaBadge, SparkIcon } from './components/Icons.jsx';
 import AgeGate from './components/AgeGate.jsx';
@@ -11,6 +12,7 @@ import LangSwitch from './components/LangSwitch.jsx';
 import { readAgeConfirmation } from './lib/age.js';
 import AffiliateSlot from './components/AffiliateSlot.jsx';
 import Legal from './pages/Legal.jsx';
+import Guide from './pages/Guide.jsx';
 import { CursorAura, HeroParticles, Marquee, RotatingTagline, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
 import './effects/effects.css';
 
@@ -19,13 +21,15 @@ export default function App({ path }) {
   const current = normalizePath(path ?? (typeof location !== 'undefined' ? location.pathname : '/'));
   const lang = langFromPath(current);
   const legal = legalPageFor(current);
+  const guide = guidePageFor(current);
   // Siempre empieza cerrado (igual que el HTML prerenderizado) y se abre tras leer el navegador.
   const [adult, setAdult] = useState(false);
   const [checked, setChecked] = useState(false);
   useEffect(() => { setAdult(readAgeConfirmation(SITE.ageGateDays)); setChecked(true); }, []);
-  useEffect(() => { document.body.classList.toggle('is-gated', !legal && !adult); }, [legal, adult]);
+  useEffect(() => { document.body.classList.toggle('is-gated', !legal && !guide && !adult); }, [legal, guide, adult]);
 
   if (legal) return <Shell lang={lang} path={current}><Legal page={legal} lang={lang} /></Shell>;
+  if (guide) return <Shell lang={lang} path={current}><Guide page={guide} lang={lang} /></Shell>;
   if (!adult) return <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
   return <Shell lang={lang} path={current} home><Home lang={lang} /></Shell>;
 }
@@ -59,7 +63,7 @@ function Shell({ children, lang, path, home = false }) {
             <RtaBadge title={ui.rtaTitle} />
           </div>
         </div>
-        <nav className="footer-legal" aria-label={ui.legalNav}>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
+        <nav className="footer-legal" aria-label={ui.legalNav}><a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
         <p className="footer-fine">{ui.footerFine(SITE.name, RTA_LABEL)}</p>
       </footer>
     </div>

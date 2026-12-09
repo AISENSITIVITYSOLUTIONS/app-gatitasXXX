@@ -1,6 +1,8 @@
 // Rutas del sitio en los dos idiomas. Español en la raíz y su gemelo en inglés bajo /en/.
 // Las páginas legales se pueden leer sin pasar la puerta de edad
 // (no contienen material para adultos) para que cualquiera revise las condiciones.
+import { GUIDES, GUIDES_INDEX } from './content/guides.js';
+
 export const LANGS = ['es', 'en'];
 export const HOME = { es: '/', en: '/en/' };
 
@@ -43,12 +45,25 @@ export function legalPageFor(pathname) {
 // Lista de páginas legales en un idioma: [{ key, path, label, title }].
 export const legalPagesIn = (lang) => LEGAL_PAGES.map((p) => ({ key: p.key, ...p[lang] }));
 
+// Guía (o índice de guías, key 'index') en el idioma de la ruta, o null.
+export function guidePageFor(pathname) {
+  const path = normalizePath(pathname);
+  for (const lang of LANGS) if (GUIDES_INDEX[lang].path === path) return { key: 'index', lang, ...GUIDES_INDEX[lang] };
+  for (const g of GUIDES) for (const lang of LANGS) if (g[lang].path === path) return { key: g.key, lang, ...g[lang] };
+  return null;
+}
+
+export const guidesIn = (lang) => GUIDES.map((g) => ({ key: g.key, ...g[lang] }));
+
 // La misma página en el otro idioma (para el selector de idioma y hreflang).
 export function translatePath(pathname, lang) {
   const legal = legalPageFor(pathname);
   if (legal) return LEGAL_PAGES.find((p) => p.key === legal.key)[lang].path;
+  const guide = guidePageFor(pathname);
+  if (guide) return guide.key === 'index' ? GUIDES_INDEX[lang].path : GUIDES.find((g) => g.key === guide.key)[lang].path;
   return HOME[lang];
 }
 
 // Todas las rutas que hay que generar al compilar.
-export const ALL_PATHS = [...LANGS.map((l) => HOME[l]), ...LEGAL_PAGES.flatMap((p) => LANGS.map((l) => p[l].path))];
+export const GUIDE_PATHS = [...LANGS.map((l) => GUIDES_INDEX[l].path), ...GUIDES.flatMap((g) => LANGS.map((l) => g[l].path))];
+export const ALL_PATHS = [...LANGS.map((l) => HOME[l]), ...LEGAL_PAGES.flatMap((p) => LANGS.map((l) => p[l].path)), ...GUIDE_PATHS];

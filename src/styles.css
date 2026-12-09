@@ -267,3 +267,14 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 .offers-videos .offer-cover{aspect-ratio:3/1}
 .age-partner{margin:10px 0 0;font-size:11px!important;color:var(--muted)!important}
 .age-card .age-partner a{color:var(--muted);text-decoration:none}
+
+/* Guías (texto, sin puerta de edad) */
+.guide-list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:18px}
+.guide-list li{display:grid;gap:6px;padding:20px 22px;border:1px solid var(--line);border-radius:18px}
+.guide-list li a{font:600 19px/1.3 var(--sans);text-decoration:none}
+.guide-list li span{font-size:14px;color:var(--soft)}
+.guide-cta{margin:40px 0 0}
+.guide-cta .button{text-decoration:none}
+.age-guides{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:11px}
+.age-card .age-guides a{color:var(--muted);text-decoration:none}
+.age-card .age-guides a:hover{color:var(--gold-2)}

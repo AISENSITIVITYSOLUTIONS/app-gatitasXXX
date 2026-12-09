@@ -1,4 +1,4 @@
-import { OFFERS, offerView } from '../config/affiliates.js';
+import { OFFERS, VIDEO_SITES, offerView } from '../config/affiliates.js';
 import { t } from '../i18n.js';
 
 // Glifos propios por tipo de oferta (sin logotipos ni imágenes de terceros).
@@ -10,12 +10,15 @@ const GLYPH = {
   videos: <path d="M4 5h16v14H4zM10 9.5v5l4.5-2.5z" />,
 };
 
-// Las 10 etiquetas pequeñas de la sección «Más para adultos».
-export default function OfferGrid({ lang = 'es' }) {
+const LISTS = { offers: OFFERS, videos: VIDEO_SITES };
+
+// Etiquetas pequeñas: las 10 ofertas de «Más para adultos» o los sitios de «Videos».
+export default function OfferGrid({ lang = 'es', list = 'offers' }) {
   const ui = t(lang);
-  return <div className="offers" data-reveal>
-    <ul className="offer-grid" aria-label={ui.offersLabel}>
-      {OFFERS.map((offer) => {
+  const items = LISTS[list] || OFFERS;
+  return <div className={`offers offers-${list}`} data-reveal>
+    <ul className="offer-grid" aria-label={list === 'videos' ? ui.videosLabel : ui.offersLabel}>
+      {items.map((offer) => {
         const o = offerView(offer, lang);
         const body = <>
           <span className={`offer-cover kind-${o.kind}`}>
@@ -32,7 +35,7 @@ export default function OfferGrid({ lang = 'es' }) {
         </>;
         return <li key={o.id}>
           {o.href
-            ? <a className="offer" href={o.href} target="_blank" rel="sponsored nofollow noopener" title={`${o.name} · ${ui.offerAd}`}>{body}</a>
+            ? <a className="offer" href={o.href} target="_blank" rel="sponsored nofollow noopener" title={o.affiliate ? `${o.name} · ${ui.offerAd}` : o.name}>{body}</a>
             : <div className="offer is-disabled" aria-disabled="true">{body}</div>}
         </li>;
       })}

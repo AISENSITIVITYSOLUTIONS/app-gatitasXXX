@@ -21,6 +21,8 @@ Después de pegar: `npm run build` y `firebase deploy --only hosting`.
 2. Crea una zona/campaña para tu sitio y copia su código: si es un iframe, su `src` va en `widgetUrl`; si es `<script>`, todo el bloque en `adCode`.
 3. Si te da un enlace de tráfico, pégalo en `link`.
 
+Mientras no pegues enlaces, la sección «Videos» ya muestra Winporn, HD21 y YepTube (lista `VIDEO_SITES` en `src/config/affiliates.js`) con su página pública, que no paga. Cuando tengas cuenta en TubeProfit, pega el enlace de tráfico de cada sitio en su `link` para cobrar por esas visitas.
+
 ## 3. CrakRevenue — sección «Más para adultos»
 
 1. Regístrate en https://www.crakrevenue.com/ (pago neto 30, mínimo US$100 por Paxum/cheque o US$500 por transferencia).

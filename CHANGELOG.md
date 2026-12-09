@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-09 — sección de videos
+
+- «Videos» muestra los sitios de la red TubeProfit (Winporn, HD21, YepTube) en lugar de «Muy pronto». Las etiquetas sin enlace de afiliado abren la página pública del sitio.
+
 ## 2026-12-09 — acceso, inglés y ofertas
 
 - Botones «Iniciar sesión» (menú con los sitios socios) y «Regístrate» (registro gratuito de un socio con enlace de afiliado) en la barra superior. El sitio sigue sin cuentas propias.

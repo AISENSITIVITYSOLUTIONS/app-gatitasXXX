@@ -47,16 +47,18 @@ export const AFFILIATES = [
       eyebrow: '02 — Videos',
       nav: 'Videos',
       title: ['Videos', 'para adultos.'],
-      description: 'Una selección de videos de los socios de TubeProfit. Cada video se reproduce en el sitio de su productor.',
+      description: 'Los sitios de videos de la red TubeProfit. Cada video se reproduce en su propio sitio.',
       cta: 'Ver videos',
     },
     en: {
       eyebrow: '02 — Videos',
       nav: 'Videos',
       title: ['Adult', 'videos.'],
-      description: 'A selection of videos from TubeProfit partners. Every video plays on its producer’s own site.',
+      description: 'The video sites of the TubeProfit network. Every video plays on its own site.',
       cta: 'Watch videos',
     },
+    // Muestra las etiquetas de VIDEO_SITES en esta sección.
+    offers: 'videos',
     signup: 'https://www.tubeprofit.com/',
     link: '',
     widgetUrl: '',
@@ -83,7 +85,7 @@ export const AFFILIATES = [
       cta: 'Discover offers',
     },
     // Muestra las 10 etiquetas de OFFERS en esta sección.
-    offers: true,
+    offers: 'offers',
     signup: 'https://www.crakrevenue.com/',
     link: '',
     widgetUrl: '',
@@ -97,13 +99,14 @@ export const slotText = (slot, lang = 'es') => slot[lang] || slot.es;
 
 // ---------------------------------------------------------------------------
 // Las 10 etiquetas de la sección «Más para adultos».
-//   link      Tu enlace de afiliado para esa oferta (https://...). Sin enlace, la
-//             etiqueta se ve pero dice «Pronto» y no se puede abrir.
+//   link      Tu enlace de afiliado para esa oferta (https://...). Sin enlace ni
+//             loginUrl, la etiqueta se ve pero dice «Pronto» y no se puede abrir.
 //   image     Opcional: dirección https de un banner o logotipo OFICIAL sacado de las
 //             herramientas promocionales del programa (Promo Tools / Banners). Sin
 //             imagen se muestra una portada de diseño propio con el nombre.
-//   loginUrl  Página pública del sitio, para el menú «Iniciar sesión» cuando aún no
-//             hay enlace de afiliado. Si hay `link`, se usa el enlace de afiliado.
+//   loginUrl  Página pública del sitio. Mientras no haya `link`, la etiqueta y el menú
+//             «Iniciar sesión» abren esta página (no paga comisión). Con `link`, se usa
+//             siempre el enlace de afiliado.
 //   program   Programa de afiliados donde se consigue el enlace (ver docs/afiliados.md).
 // Nunca uses imágenes copiadas de otros sitios ni palabras que sugieran menores.
 export const OFFERS = [
@@ -139,6 +142,20 @@ export const OFFERS = [
     link: '', image: '' },
 ];
 
+// Sitios de videos de la red TubeProfit (sección «Videos»). Mismos campos que OFFERS.
+// En TubeProfit › Tools crea un enlace de tráfico por sitio y pégalo en `link`.
+export const VIDEO_SITES = [
+  { id: 'winporn', name: 'Winporn', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.winporn.com/',
+    es: { tag: 'Videos gratis', line: 'Miles de videos para adultos' }, en: { tag: 'Free videos', line: 'Thousands of adult videos' },
+    link: '', image: '' },
+  { id: 'hd21', name: 'HD21', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.hd21.com/',
+    es: { tag: 'Videos en HD', line: 'Alta definición, sin pagar' }, en: { tag: 'HD videos', line: 'High definition, free' },
+    link: '', image: '' },
+  { id: 'yeptube', name: 'YepTube', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.yeptube.com/',
+    es: { tag: 'Videos amateur', line: 'Videos subidos por adultos' }, en: { tag: 'Amateur videos', line: 'Videos uploaded by adults' },
+    link: '', image: '' },
+];
+
 // Botones de la barra superior. GatitasXXX no tiene cuentas propias: mirar es gratis.
 //   signupLink  «Regístrate»: enlace de afiliado al registro gratuito de un socio
 //               (p. ej. el de Stripchat que da Stripcash). Vacío = primera oferta con
@@ -166,13 +183,15 @@ export function offerView(offer, lang = 'es') {
   return {
     id: offer.id, kind: offer.kind,
     name: t.name || offer.name, tag: t.tag, line: t.line,
-    href: isHttps(offer.link) ? offer.link : '',
+    href: isHttps(offer.link) ? offer.link : (isHttps(offer.loginUrl) ? offer.loginUrl : ''),
+    affiliate: isHttps(offer.link),
     image: isHttps(offer.image) ? offer.image : '',
   };
 }
 
 // Sitios para el menú «Iniciar sesión»: prefiere el enlace de afiliado.
 export const loginTargets = () => OFFERS
+  .filter((o) => o.kind === 'cams')
   .map((o) => ({ id: o.id, name: o.name, href: isHttps(o.link) ? o.link : (isHttps(o.loginUrl) ? o.loginUrl : '') }))
   .filter((o) => o.href);
 

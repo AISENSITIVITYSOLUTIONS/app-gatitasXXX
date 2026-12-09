@@ -17,7 +17,7 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
       </div>
       <p>{text.description}</p>
     </div>
-    {slot.offers && <OfferGrid lang={lang} />}
+    {slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
     {frame && <div className="slot-frame" data-reveal style={{ '--slot-h': `${slot.height}px` }}>
       <iframe
         src={frame}

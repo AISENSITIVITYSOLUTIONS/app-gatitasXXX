@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Brand } from './Icons.jsx';
+import { Brand, PartnerLink } from './Icons.jsx';
 import LangSwitch from './LangSwitch.jsx';
 import { saveAgeConfirmation } from '../lib/age.js';
 import { legalPagesIn } from '../routes.js';
@@ -33,6 +33,7 @@ export default function AgeGate({ lang = 'es', path = '/', onConfirm }) {
       <p className="age-foot">
         {a.foot[0]}<a href="https://www.rtalabel.org/" target="_blank" rel="noopener noreferrer">RTA</a>{a.foot[1]}
       </p>
+      <p className="age-partner">TubeProfit · <PartnerLink /></p>
     </div>
   </div>;
 }

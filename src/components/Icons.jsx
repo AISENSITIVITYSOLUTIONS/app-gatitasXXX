@@ -19,3 +19,9 @@ export function RtaBadge({ title = 'Sitio etiquetado RTA: los controles parental
     <b>RTA</b><span>Restricted<br/>To Adults</span>
   </a>;
 }
+
+// Enlace de socio que pide TubeProfit (Domains › Get bonus) en la portada. No cambies el
+// texto ni la dirección: TubeProfit los comprueba tal cual.
+export function PartnerLink() {
+  return <span className="partner-link"><a href="http://www.tubeprofit.com">Porn Movies</a></span>;
+}

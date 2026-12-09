@@ -265,3 +265,5 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 .slot-empty.is-tilting{transform:perspective(1200px) rotateX(calc(var(--rx,0deg) * .3)) rotateY(calc(var(--ry,0deg) * .3));transition:transform .12s linear}
 .button{white-space:nowrap}
 .offers-videos .offer-cover{aspect-ratio:3/1}
+.age-partner{margin:10px 0 0;font-size:11px!important;color:var(--muted)!important}
+.age-card .age-partner a{color:var(--muted);text-decoration:none}

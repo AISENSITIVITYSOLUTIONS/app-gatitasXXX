@@ -3,7 +3,7 @@ import { AFFILIATES, slotMode, slotText } from './config/affiliates.js';
 import { RTA_LABEL, SITE } from './config/site.js';
 import { HOME, langFromPath, legalPageFor, legalPagesIn, normalizePath } from './routes.js';
 import { t } from './i18n.js';
-import { Brand, RtaBadge, SparkIcon } from './components/Icons.jsx';
+import { Brand, PartnerLink, RtaBadge, SparkIcon } from './components/Icons.jsx';
 import AgeGate from './components/AgeGate.jsx';
 import AccountButtons from './components/AccountButtons.jsx';
 import AuthHost from './components/AuthModal.jsx';
@@ -59,7 +59,7 @@ function Shell({ children, lang, path, home = false }) {
             <RtaBadge title={ui.rtaTitle} />
           </div>
         </div>
-        <nav className="footer-legal" aria-label={ui.legalNav}>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}</nav>
+        <nav className="footer-legal" aria-label={ui.legalNav}>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
         <p className="footer-fine">{ui.footerFine(SITE.name, RTA_LABEL)}</p>
       </footer>
     </div>

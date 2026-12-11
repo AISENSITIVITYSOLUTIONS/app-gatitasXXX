@@ -334,3 +334,5 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 .cookie-notice a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
 .cookie-actions{display:flex;gap:8px}
 .cookie-actions .button{min-height:42px;justify-content:center}
+.panel-mail textarea{width:100%;max-width:520px;padding:12px 16px;border:1px solid var(--line-2);border-radius:14px;background:rgba(0,0,0,.35);color:var(--paper);font:14px/1.6 var(--sans)}
+.panel-mail .button{min-height:42px;justify-content:center}

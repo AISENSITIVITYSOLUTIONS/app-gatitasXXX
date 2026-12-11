@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-11 — visitas diarias en el panel y por correo
+
+- Pestaña «Visitas» en el panel: visitantes de ayer, 7 y 30 días, gráfica por día, de dónde llegan, páginas, países y dispositivos, y editor de destinatarios del correo diario.
+- Script gratuito de Google Apps Script (`scripts/apps-script/`) que cada mañana lee GA4, guarda los conteos en Firestore `stats/ga` y manda el correo. Instalación en `docs/reporte-diario.md`.
+
 ## 2026-12-11 — Google Analytics con consentimiento
 
 - GA4 (`G-LPQNWFN2T1`, ligado al proyecto Firebase) para contar visitas, origen y páginas. Solo se carga si la persona pulsa «Aceptar» en el aviso de cookies; sin señales de Google ni personalización de anuncios. No se mide /panel/ ni /baja/.

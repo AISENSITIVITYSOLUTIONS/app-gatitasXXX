@@ -41,3 +41,25 @@ export function memberStats(members, now = new Date()) {
     google: members.filter((m) => m.provider === 'google').length,
   };
 }
+
+// Visitas de Google Analytics guardadas cada mañana por el script diario (stats/ga).
+export async function loadVisits() {
+  if (!authConfigured()) return null;
+  const [app, fs] = await Promise.all([firebaseApp(), import('firebase/firestore/lite')]);
+  const db = fs.getFirestore(app);
+  const [ga, cfg] = await Promise.all([fs.getDoc(fs.doc(db, 'stats', 'ga')), fs.getDoc(fs.doc(db, 'stats', 'config'))]);
+  let data = null;
+  try { data = ga.exists() ? JSON.parse(ga.data().json) : null; } catch { data = null; }
+  return { data, recipients: cfg.exists() ? cfg.data().recipients || [] : null };
+}
+
+// Destinatarios del correo diario (máximo 10).
+export async function saveRecipients(list) {
+  const [app, fs] = await Promise.all([firebaseApp(), import('firebase/firestore/lite')]);
+  await fs.setDoc(fs.doc(fs.getFirestore(app), 'stats', 'config'), { recipients: cleanRecipients(list) });
+}
+export const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com'];
+export function cleanRecipients(list) {
+  const ok = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+  return [...new Set(list.map((e) => String(e).trim().toLowerCase()).filter(ok))].slice(0, 10);
+}

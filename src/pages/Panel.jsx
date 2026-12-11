@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { t } from '../i18n.js';
 import { signInGoogle, signOutUser, useAuth } from '../lib/auth.js';
 import { isAdmin, loadList, removeSubscriber, summarize, toCsv } from '../lib/subscribe.js';
-import { affiliateStatus, guideList, loadMembers, memberStats } from '../lib/admin.js';
+import { DEFAULT_RECIPIENTS, affiliateStatus, guideList, loadMembers, loadVisits, memberStats, saveRecipients } from '../lib/admin.js';
 import { SITE } from '../config/site.js';
 
-const TABS = ['resumen', 'subs', 'users', 'guides', 'aff'];
+const TABS = ['resumen', 'visitas', 'subs', 'users', 'guides', 'aff'];
 const PROJECT = 'gatitasxxx-18-76d1d';
 
 // Panel de admin (app instalable en /panel/): suscriptores, usuarios, guías y afiliados.
@@ -19,6 +19,9 @@ export default function Panel({ page, lang }) {
   const [members, setMembers] = useState(null);
   const [error, setError] = useState(false);
   const [installEvt, setInstallEvt] = useState(null);
+  const [visits, setVisits] = useState(null);
+  const [mailList, setMailList] = useState('');
+  const [mailNote, setMailNote] = useState('');
 
   useEffect(() => {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/panel/sw.js', { scope: '/panel/' }).catch(() => {});
@@ -34,6 +37,7 @@ export default function Panel({ page, lang }) {
     setError(false);
     loadList().then(setData).catch(() => setError(true));
     loadMembers().then(setMembers).catch(() => setMembers([]));
+    loadVisits().then((v) => { setVisits(v || { data: null }); setMailList((v?.recipients || DEFAULT_RECIPIENTS).join('\n')); }).catch(() => setVisits({ data: null }));
   }, []);
   useEffect(() => { if (admin) load(); }, [admin, load]);
   const m = useMemo(() => (data ? summarize(data.subscribers, data.unsubscribes) : null), [data]);
@@ -52,6 +56,10 @@ export default function Panel({ page, lang }) {
     await removeSubscriber(row.id).catch(() => {});
     load();
   };
+  const saveMail = async (e) => {
+    e.preventDefault(); setMailNote('');
+    try { await saveRecipients(mailList.split(/[\s,;]+/)); setMailNote(p.v.saved); } catch { setMailNote(p.error); }
+  };
   const kpis = (list) => <div className="panel-kpis">{list.map(([label, v]) => <div key={label} className="panel-kpi"><b>{v ?? '…'}</b><span>{label}</span></div>)}</div>;
 
   let body;
@@ -63,7 +71,7 @@ export default function Panel({ page, lang }) {
   else {
     const sections = {
       resumen: <>
-        {kpis([[p.total, m.total], [p.last7, m.last7], [p.users, u?.total], [p.usersNew7, u?.new7], [p.guidesCount, guides.items.length], [p.affActive, `${aff.active}/${aff.total}`]])}
+        {kpis([[p.v.yUsers, visits?.data?.yesterday?.users ?? '—'], [p.v.w, visits?.data?.week?.users ?? '—'], [p.total, m.total], [p.last7, m.last7], [p.users, u?.total], [p.usersNew7, u?.new7], [p.guidesCount, guides.items.length], [p.affActive, `${aff.active}/${aff.total}`]])}
         <Bars title={p.perDay} days={m.byDay} />
         <h2>{p.quick}</h2>
         <div className="panel-links">
@@ -74,6 +82,32 @@ export default function Panel({ page, lang }) {
           <a href={`https://search.google.com/search-console?resource_id=${encodeURIComponent(SITE.url + '/')}`} target="_blank" rel="noopener noreferrer">{p.search} ↗</a>
         </div>
       </>,
+      visitas: (() => {
+        const g = visits?.data;
+        const v = p.v;
+        return <>
+          {!visits ? <p>{p.loading}</p> : !g ? <p className="panel-note">{v.none}</p> : <>
+            {kpis([[v.yUsers, g.yesterday.users], [v.yViews, g.yesterday.views], [v.w, g.week.users], [v.m, g.month.users]])}
+            <p className="panel-note">{v.updated}: {fmt.format(new Date(g.updatedAt))}</p>
+            <Bars title={v.perDay} days={g.days.map((d) => ({ day: d.date, subs: d.users }))} />
+            <Table head={v.cols} rows={[...g.days].reverse().slice(0, 14).map((d) => [d.date, d.users, d.newUsers, d.sessions, d.views])} />
+            <div className="panel-split">
+              <div><h2>{v.sources}</h2><Table rows={g.sources} /></div>
+              <div><h2>{v.devices}</h2><Table rows={g.devices || []} /></div>
+            </div>
+            <div className="panel-split">
+              <div><h2>{v.pages}</h2><Table rows={g.pages} /></div>
+              <div><h2>{v.countries}</h2><Table rows={g.countries} /></div>
+            </div>
+          </>}
+          <h2>{v.mail}</h2>
+          <form className="panel-mail" onSubmit={saveMail}>
+            <textarea rows={4} value={mailList} onChange={(e) => setMailList(e.target.value)} aria-label={v.mail} />
+            <p className="panel-note">{v.mailHint}</p>
+            <button className="button button-primary" type="submit">{v.save}</button> {mailNote && <span className="panel-note">{mailNote}</span>}
+          </form>
+        </>;
+      })(),
       subs: <>
         <div className="panel-actions">
           <button className="button button-primary" type="button" onClick={download} disabled={!m.total}>{p.csv}</button>

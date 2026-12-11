@@ -40,8 +40,8 @@ test('acceso Premium según la fecha y el estado', () => {
   assert.equal(accessState({ activeUntil: new Date(now - 1000), status: 'active' }, now).active, false);
 });
 
-test('rutas de planes en los dos idiomas', () => {
-  assert.equal(utilityPageFor('/planes/').key, 'planes');
-  assert.equal(translatePath('/planes/', 'en'), '/en/plans/');
-  assert.equal(translatePath('/en/plans/', 'es'), '/planes/');
+test('planes ocultos: sin ruta', () => {
+  assert.equal(utilityPageFor('/planes/'), null);
+
+
 });

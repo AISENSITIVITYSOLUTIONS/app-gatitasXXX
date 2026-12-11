@@ -6,9 +6,9 @@ import { DEFAULT_RECIPIENTS, affiliateStatus, guideList, loadMembers, loadVisits
 import { SITE } from '../config/site.js';
 import { isOwn, markInternal } from '../lib/analytics.js';
 import { loadSubscriptions } from '../lib/premium.js';
-import { PLANS, accessState, paymentsOn } from '../config/plans.js';
+import { PLANS, PLANS_ENABLED, accessState, paymentsOn } from '../config/plans.js';
 
-const TABS = ['resumen', 'visitas', 'subs', 'users', 'pagos', 'guides', 'aff'];
+const TABS = ['resumen', 'visitas', 'subs', 'users', ...(PLANS_ENABLED ? ['pagos'] : []), 'guides', 'aff'];
 const PROJECT = 'gatitasxxx-18-76d1d';
 
 // Panel de admin (app instalable en /panel/): suscriptores, usuarios, guías y afiliados.

@@ -11,6 +11,12 @@ export const FIREBASE = {
   appId: '1:647554021639:web:126b2033a8c845817eeda2',
 };
 
+// Google Analytics 4 (ID de medición G-XXXXXXX de Firebase › Configuración › Integraciones).
+// Vacío = sin Analytics. Solo se carga si la persona acepta en el aviso de cookies.
+export const ANALYTICS = {
+  measurementId: 'G-LPQNWFN2T1',
+};
+
 export const AUTH = {
   // Botón «Continuar con Google» (actívalo también en Authentication › Sign-in method).
   google: true,

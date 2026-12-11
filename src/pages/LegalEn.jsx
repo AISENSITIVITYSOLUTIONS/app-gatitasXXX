@@ -1,3 +1,4 @@
+import { CookieSettingsButton } from '../components/CookieNotice.jsx';
 // English versions of the legal pages. Keep them in step with the Spanish ones in Legal.jsx.
 import { SITE } from '../config/site.js';
 
@@ -30,7 +31,10 @@ function Privacy() {
   return <>
     <p>{SITE.operator} is responsible for the data generated when you use {SITE.name}. Contact: <Mail />.</p>
     <h2>What we store</h2>
-    <p>{SITE.name} does not use analytics tools or tracking cookies of its own. It stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days. You can delete it by clearing this site’s data in your browser.</p>
+    <p>{SITE.name} stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days, and your choice about analytics cookies. You can delete them by clearing this site’s data in your browser.</p>
+    <h2>Visit measurement (Google Analytics)</h2>
+    <p>Only if you click “Accept” in the cookie notice, we use Google Analytics 4, by Google LLC, to count visits in aggregate: how many people visit, which site or search engine they come from, which pages they see, approximate country or city, device type and whether they subscribe to the newsletter. Google Analytics uses cookies (such as _ga) and does not store your full IP address. We turn off Google signals and ad personalization, and we never send your email or any data that identifies you. If you do not accept, nothing from Google Analytics is loaded. Data is kept according to Google Analytics retention settings (14 months at most) and Google handles it under its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
+    <p><CookieSettingsButton lang="en" /></p>
     <h2>Your account</h2>
     <p>To watch the videos section we ask you for a free account. If you sign up we store your email address, the dates you signed up and last logged in and, if you use Google, your Google profile name and photo. We never see your password: it is handled by Firebase Authentication, a Google LLC service that stores data on servers in the United States and other countries. We use this data only to give you access, send you the password-reset link and, if needed, contact you about your account. We do not sell it or share it with the affiliate programs.</p>
     <p>We keep it while you have the account. You can delete it yourself at any time from “My account” › “Delete my account”, or ask us by email.</p>

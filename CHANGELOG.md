@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-12-11 — Google Analytics con consentimiento
+
+- GA4 (`G-LPQNWFN2T1`, ligado al proyecto Firebase) para contar visitas, origen y páginas. Solo se carga si la persona pulsa «Aceptar» en el aviso de cookies; sin señales de Google ni personalización de anuncios. No se mide /panel/ ni /baja/.
+- Evento `generate_lead` al suscribirse al boletín. Enlace a Google Analytics en el panel de admin.
+- Aviso de privacidad (ES/EN) con la sección de medición y botón para cambiar la decisión.
+
 ## 2026-12-11 — app de admin
 
 - `/panel/` pasa a ser una app instalable (manifest, íconos y service worker solo en /panel/) con pestañas Resumen, Suscriptores, Usuarios, Guías y Afiliados.

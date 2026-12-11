@@ -16,6 +16,7 @@ import Guide from './pages/Guide.jsx';
 import Unsubscribe from './pages/Unsubscribe.jsx';
 import Panel from './pages/Panel.jsx';
 import Subscribe from './components/Subscribe.jsx';
+import CookieNotice from './components/CookieNotice.jsx';
 import { CursorAura, HeroParticles, Marquee, RotatingTagline, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
 import './effects/effects.css';
 
@@ -34,12 +35,12 @@ export default function App({ path }) {
 
   if (legal) return <Shell lang={lang} path={current}><Legal page={legal} lang={lang} /></Shell>;
   if (guide) return <Shell lang={lang} path={current}><Guide page={guide} lang={lang} /><Subscribe lang={lang} source={current} /></Shell>;
-  if (util) return <Shell lang={lang} path={current}>{util.key === 'panel' ? <Panel page={util} lang={lang} /> : <Unsubscribe page={util} lang={lang} />}</Shell>;
+  if (util) return <Shell lang={lang} path={current} track={false}>{util.key === 'panel' ? <Panel page={util} lang={lang} /> : <Unsubscribe page={util} lang={lang} />}</Shell>;
   if (!adult) return <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
   return <Shell lang={lang} path={current} home><Home lang={lang} /></Shell>;
 }
 
-function Shell({ children, lang, path, home = false }) {
+function Shell({ children, lang, path, home = false, track = true }) {
   useGlobalEffects();
   const ui = t(lang);
   const nav = AFFILIATES.filter((slot) => slot.offers || !slotMode(slot).empty || home);
@@ -60,6 +61,7 @@ function Shell({ children, lang, path, home = false }) {
       </header>
       {children}
       <AuthHost lang={lang} />
+      {track && <CookieNotice lang={lang} />}
       <footer className="footer">
         <div className="footer-top">
           <a href={HOME[lang]} aria-label={`${SITE.name}, ${ui.home}`}><Brand className="footer-brand" /></a>

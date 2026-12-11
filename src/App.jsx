@@ -16,6 +16,7 @@ import Guide from './pages/Guide.jsx';
 import Unsubscribe from './pages/Unsubscribe.jsx';
 import Panel from './pages/Panel.jsx';
 import Plans from './pages/Plans.jsx';
+import { PLANS_ENABLED } from './config/plans.js';
 import Subscribe from './components/Subscribe.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
 import { CursorAura, HeroParticles, Marquee, RotatingTagline, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
@@ -75,7 +76,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
             <RtaBadge title={ui.rtaTitle} />
           </div>
         </div>
-        <nav className="footer-legal" aria-label={ui.legalNav}><a href={plansPath(lang)}>{ui.plans.nav}</a><a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
+        <nav className="footer-legal" aria-label={ui.legalNav}>{PLANS_ENABLED && <a href={plansPath(lang)}>{ui.plans.nav}</a>}<a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
         <p className="footer-fine">{ui.footerFine(SITE.name, RTA_LABEL)}</p>
       </footer>
     </div>

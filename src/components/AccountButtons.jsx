@@ -4,6 +4,7 @@ import { t } from '../i18n.js';
 import { UserIcon } from './Icons.jsx';
 import { openAuth } from './AuthModal.jsx';
 import { plansPath } from '../routes.js';
+import { PLANS_ENABLED } from '../config/plans.js';
 
 // «Iniciar sesión» y «Regístrate» abren la ventana de cuentas de GatitasXXX.
 // Con la sesión iniciada se ve «Mi cuenta» con cerrar sesión y eliminar la cuenta.
@@ -44,7 +45,7 @@ export default function AccountButtons({ lang }) {
       <div className="login-head"><b>{a.account}</b>
         <button type="button" className="login-close" aria-label={ui.close} onClick={() => setOpen(false)}>×</button></div>
       <p className="account-email">{user.email || user.name}</p>
-      <p><a className="link-plain" href={plansPath(lang)}>{ui.plans.eyebrow} →</a></p>
+      {PLANS_ENABLED && <p><a className="link-plain" href={plansPath(lang)}>{ui.plans.eyebrow} →</a></p>}
       <div className="account-actions">
         <button type="button" className="button button-quiet" onClick={() => { signOutUser(); setOpen(false); }}>{a.signOut}</button>
         {!confirm

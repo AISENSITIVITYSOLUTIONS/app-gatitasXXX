@@ -14,17 +14,15 @@ function Terms() {
     <p>{SITE.name} is a directory that shows widgets, banners and affiliate links supplied by third-party programs (such as Stripcash/Stripchat, CrakRevenue and TubeProfit). {SITE.name} does not produce, host, stream or store videos, images or live broadcasts: all of that content is served from each provider’s servers, under its own terms, policies and verification.</p>
     <h2>3. Affiliate links</h2>
     <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. Any payment, subscription or refund is handled directly with that third party.</p>
-    <h2>4. Premium plans and payments</h2>
-    <p>{SITE.name} offers optional Premium plans (1 week, 1 month or 6 months, priced in Mexican pesos) for registered accounts. Payments are processed by Verotel on its own secure page; {SITE.name} never receives or stores your card details. Verotel charges the equivalent in US dollars or another currency it supports, and the charge appears on your statement as Verotel. Each plan is a one-time payment with no automatic renewal and access lasts for the period paid. For questions or refunds write to {SITE.contactEmail} or contact Verotel from your purchase email; a refund or chargeback cancels Premium access.</p>
-    <h2>5. Your account</h2>
+    <h2>4. Your account</h2>
     <p>Some sections, such as “Videos”, require a free {SITE.name} account. By creating it you confirm again that you are an adult. You are responsible for keeping your password secret and not sharing the account. We may suspend or delete accounts that break these terms. You can delete your account whenever you want from “My account”. Your {SITE.name} account is separate from any account you open on third-party sites.</p>
-    <h2>6. Acceptable use</h2>
+    <h2>5. Acceptable use</h2>
     <p>You may not use the site for unlawful purposes, try to breach its security, scrape its content automatically or help minors access it. {SITE.name} has zero tolerance for child sexual abuse material and non-consensual content; report any case at <Report />.</p>
-    <h2>7. No warranties and limitation of liability</h2>
+    <h2>6. No warranties and limitation of liability</h2>
     <p>The site is provided “as is”. {SITE.name} does not control or guarantee the content, availability or practices of third-party sites and is not liable for damages arising from their use, to the extent permitted by applicable law.</p>
-    <h2>8. Changes</h2>
+    <h2>7. Changes</h2>
     <p>We may change these terms; the version in force is the one published on this page. If the Spanish and English versions differ, the Spanish version prevails.</p>
-    <h2>9. Contact</h2>
+    <h2>8. Contact</h2>
     <p>Questions about these terms: <Mail />.</p>
   </>;
 }
@@ -46,7 +44,6 @@ function Privacy() {
     <p>The hosting provider technically logs data such as your IP address and browser in order to deliver the pages and protect them against abuse, under its own policies.</p>
     <h2>What third parties store</h2>
     <p>Widgets, banners and affiliate links load from each program’s servers (Stripchat/Stripcash, CrakRevenue, TubeProfit or others). Those third parties may use cookies and similar technologies to measure visits, attribute commissions and show content. What they do with your data is governed by their own privacy notices, which we recommend you read before signing up with them.</p>
-    <p>If you buy a Premium plan, the payment is processed by Verotel. Verotel sends us the plan, the amount and the transaction IDs so we can turn on your access; we never receive your card details. We keep that record while you have an account and for as long as tax laws require.</p>
     <h2>Your rights</h2>
     <p>You can exercise your rights of access, rectification, cancellation and objection (ARCO under Mexican law), or the equivalent rights in your country, by writing to <Mail />. If you have no account and are not subscribed to the newsletter, we will hold no information linked to you.</p>
     <h2>Minors</h2>

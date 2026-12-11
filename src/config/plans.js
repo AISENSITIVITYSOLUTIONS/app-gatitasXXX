@@ -8,6 +8,10 @@
 // Referencia que viaja en cada pago (custom3 de Verotel) para saber que viene de este sitio.
 export const PAY_REF = 'GatitasXXX';
 
+// 2026-12-11: sin procesador que acepte comercios de México (Verotel y CCBill rechazaron).
+// Planes ocultos: sin enlaces, fuera del sitio y sin sección en los términos. Para reactivar: true.
+export const PLANS_ENABLED = false;
+
 // days = duración del acceso. shown = precio en pesos que ve el cliente.
 // price = lo que cobra Verotel en VEROTEL.currency (no acepta MXN; el banco del cliente convierte).
 export const PLANS = [

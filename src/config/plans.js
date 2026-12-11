@@ -23,7 +23,7 @@ export const VEROTEL = {
   // Website ID numérico de Verotel Control Center › Websites. Vacío = cobros apagados.
   shopID: '138739',
   // URL de la app web de Apps Script (scripts/apps-script/Pagos.gs) que firma cada orden.
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbwMiLRyzwKmJ64WRxoGfF0Nm3LhRU-eASKlXvvuej76AAtUs-8xQL0Xenop4rwwmCs/exec',
   // USD, EUR, GBP, AUD, CAD, CHF, DKK, NOK o SEK.
   currency: 'USD',
 };

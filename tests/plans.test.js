@@ -18,7 +18,7 @@ test('firma de Verotel igual al ejemplo de su documentación', () => {
 });
 
 test('sin configurar Verotel los cobros están apagados', () => {
-  assert.equal(paymentsOn(), false);
+  assert.equal(paymentsOn({ ...VEROTEL, endpoint: '' }), false);
   assert.equal(paymentsOn({ ...VEROTEL, shopID: '123', endpoint: 'https://script.google.com/macros/s/AKfy_x-1/exec' }), true);
   assert.equal(paymentsOn({ ...VEROTEL, shopID: '123', endpoint: 'https://evil.test/exec' }), false);
 });

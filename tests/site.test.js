@@ -198,3 +198,15 @@ test('panel de admin: estado de afiliados, guías y usuarios', async () => {
   assert.deepEqual(s, { total: 2, new7: 1, new30: 1, active7: 1, google: 1 });
   assert.deepEqual(Object.keys(UI.en.panel.tabs).sort(), Object.keys(UI.es.panel.tabs).sort());
 });
+
+test('analytics: ID válido y consentimiento guardado', async () => {
+  const { analyticsConfigured, readConsent, saveConsent } = await import('../src/lib/analytics.js');
+  assert.equal(analyticsConfigured(), true);
+  const s = memory();
+  assert.equal(readConsent(s), null);
+  saveConsent('granted', s);
+  assert.equal(readConsent(s), 'granted');
+  s.setItem('gx-analytics-consent', 'otro');
+  assert.equal(readConsent(s), null);
+  assert.deepEqual(Object.keys(UI.en.cookies).sort(), Object.keys(UI.es.cookies).sort());
+});

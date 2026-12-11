@@ -67,6 +67,7 @@ export default function Panel({ page, lang }) {
         <Bars title={p.perDay} days={m.byDay} />
         <h2>{p.quick}</h2>
         <div className="panel-links">
+          <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">{p.analytics} ↗</a>
           <a href={SITE.url + '/'} target="_blank" rel="noopener noreferrer">{p.site} ↗</a>
           <a href={`https://console.firebase.google.com/project/${PROJECT}/overview`} target="_blank" rel="noopener noreferrer">{p.console} ↗</a>
           <a href={`https://console.firebase.google.com/project/${PROJECT}/firestore`} target="_blank" rel="noopener noreferrer">Firestore ↗</a>

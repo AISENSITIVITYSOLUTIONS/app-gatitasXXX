@@ -327,3 +327,10 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 .panel-table td:last-child:has(.panel-ok),.panel-table td:last-child:has(.panel-pending){text-align:left}
 @media (max-width:600px){.panel-tabs{border-radius:16px}.panel-tabs button{padding:8px 12px}}
 @media (max-width:600px){.panel-bar small{font-size:7px}}
+
+/* Aviso de cookies */
+.cookie-notice{position:fixed;left:16px;right:16px;bottom:16px;z-index:120;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:16px 20px;border:1px solid var(--line-2);border-radius:18px;background:rgba(20,16,15,.96);backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.cookie-notice p{margin:0;flex:1 1 320px;font-size:13px;line-height:1.6;color:var(--soft)}
+.cookie-notice a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;gap:8px}
+.cookie-actions .button{min-height:42px;justify-content:center}

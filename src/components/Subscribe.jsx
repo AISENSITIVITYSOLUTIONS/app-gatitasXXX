@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { legalPagesIn } from '../routes.js';
 import { t } from '../i18n.js';
+import { track } from '../lib/analytics.js';
 import { savedSubscription, subscribe, unsubscribePath, validEmail } from '../lib/subscribe.js';
 
 // Caja de suscripción al boletín. `source` = página donde se registró (para las métricas).
@@ -24,6 +25,7 @@ export default function Subscribe({ lang, source }) {
     setBusy(true); setMsg(null);
     try {
       setSaved(await subscribe({ email, lang, source }));
+      track('generate_lead', { method: 'newsletter', page: source });
       setMsg({ error: false, text: s.done });
       setEmail(''); setOk(false);
     } catch { setMsg({ error: true, text: s.error }); } finally { setBusy(false); }

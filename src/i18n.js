@@ -91,6 +91,11 @@ export const UI = {
       leave: 'Darme de baja',
       error: 'No se pudo guardar. Intenta de nuevo en un momento.',
     },
+    cookies: {
+      label: 'Aviso de cookies',
+      text: 'Usamos Google Analytics para contar visitas de forma anónima (cuántas personas entran, de dónde llegan y qué páginas ven). Solo se activa si aceptas.',
+      more: 'Más información', accept: 'Aceptar', deny: 'Rechazar', change: 'Cambiar mi decisión sobre cookies de analítica',
+    },
     unsub: {
       title: 'Darte de baja', working: 'Dando de baja…',
       ok: 'Listo: borramos tu correo de la lista. Ya no te escribiremos.',
@@ -116,7 +121,7 @@ export const UI = {
       guidesCount: 'Guías publicadas', guidesUpdated: 'Última actualización', open: 'Abrir',
       affActive: 'Enlaces activos', affPending: 'Pendiente', affOk: 'Activo', affNote: 'Los pendientes aún no pagan comisión: pega el enlace de afiliado en src/config/affiliates.js.',
       affCols: ['Sección', 'Nombre', 'Programa', 'Estado'],
-      quick: 'Accesos rápidos', site: 'Ver sitio', console: 'Consola de Firebase', search: 'Search Console',
+      quick: 'Accesos rápidos', analytics: 'Google Analytics (visitas)', site: 'Ver sitio', console: 'Consola de Firebase', search: 'Search Console',
     },
     guides: { nav: 'Guías', eyebrow: 'Guía', more: 'Más guías', all: 'Todas las guías', cta: (n) => `Entrar a ${n} (solo +18) →` },
     meta: {
@@ -215,6 +220,11 @@ export const UI = {
       leave: 'Unsubscribe',
       error: 'We could not save it. Try again in a moment.',
     },
+    cookies: {
+      label: 'Cookie notice',
+      text: 'We use Google Analytics to count visits anonymously (how many people visit, where they come from and which pages they see). It only runs if you accept.',
+      more: 'Learn more', accept: 'Accept', deny: 'Decline', change: 'Change my analytics cookie choice',
+    },
     unsub: {
       title: 'Unsubscribe', working: 'Unsubscribing…',
       ok: 'Done: we removed your email from the list. We won’t write to you again.',
@@ -240,7 +250,7 @@ export const UI = {
       guidesCount: 'Published guides', guidesUpdated: 'Last updated', open: 'Open',
       affActive: 'Active links', affPending: 'Pending', affOk: 'Active', affNote: 'Pending links do not earn commission yet: paste the affiliate link in src/config/affiliates.js.',
       affCols: ['Section', 'Name', 'Program', 'Status'],
-      quick: 'Shortcuts', site: 'View site', console: 'Firebase console', search: 'Search Console',
+      quick: 'Shortcuts', analytics: 'Google Analytics (visits)', site: 'View site', console: 'Firebase console', search: 'Search Console',
     },
     guides: { nav: 'Guides', eyebrow: 'Guide', more: 'More guides', all: 'All guides', cta: (n) => `Enter ${n} (18+ only) →` },
     meta: {

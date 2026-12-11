@@ -2,6 +2,7 @@ import { SITE } from '../config/site.js';
 import { legalPagesIn, HOME } from '../routes.js';
 import { t } from '../i18n.js';
 import { BODIES_EN } from './LegalEn.jsx';
+import { CookieSettingsButton } from '../components/CookieNotice.jsx';
 
 const Mail = () => <b>{SITE.contactEmail}</b>;
 
@@ -31,7 +32,10 @@ function Privacidad() {
   return <>
     <p>{SITE.operator} es responsable del tratamiento de los datos que se generan al usar {SITE.name}. Contacto: <Mail />.</p>
     <h2>Lo que guardamos nosotros</h2>
-    <p>{SITE.name} no usa herramientas de analítica ni cookies de seguimiento propias. Guarda en tu navegador (almacenamiento local) la fecha en que confirmaste ser mayor de edad, para no preguntarte de nuevo durante {SITE.ageGateDays} días. Puedes borrarla limpiando los datos del sitio en tu navegador.</p>
+    <p>{SITE.name} guarda en tu navegador (almacenamiento local) la fecha en que confirmaste ser mayor de edad, para no preguntarte de nuevo durante {SITE.ageGateDays} días, y tu decisión sobre las cookies de analítica. Puedes borrarlas limpiando los datos del sitio en tu navegador.</p>
+    <h2>Medición de visitas (Google Analytics)</h2>
+    <p>Solo si pulsas «Aceptar» en el aviso de cookies, usamos Google Analytics 4, de Google LLC, para contar visitas de forma agregada: cuántas personas entran, desde qué sitio o buscador llegan, qué páginas ven, el país o ciudad aproximados, el tipo de dispositivo y si se suscriben al boletín. Google Analytics usa cookies (como _ga) y no guarda tu dirección IP completa. Desactivamos las señales de Google y la personalización de anuncios, y no enviamos tu correo ni ningún dato que te identifique. Si no aceptas, no se carga nada de Google Analytics. Los datos se conservan según la configuración de retención de Google Analytics (máximo 14 meses) y Google los trata conforme a su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</p>
+    <p><CookieSettingsButton lang="es" /></p>
     <h2>Tu cuenta</h2>
     <p>Para ver la sección de videos te pedimos una cuenta gratuita. Si te registras guardamos tu correo electrónico, la fecha de alta y del último acceso y, si entras con Google, el nombre y la foto de tu perfil de Google. Tu contraseña no la vemos: la gestiona Firebase Authentication, un servicio de Google LLC que guarda los datos en servidores de Estados Unidos y de otros países. Usamos estos datos solo para darte acceso, enviarte el enlace para recuperar la contraseña y, si es necesario, contactarte sobre tu cuenta. No los vendemos ni los compartimos con los programas de afiliados.</p>
     <p>Los guardamos mientras tengas la cuenta. Puedes eliminarla tú mismo en cualquier momento desde «Mi cuenta» › «Eliminar mi cuenta», o pedirlo por correo.</p>

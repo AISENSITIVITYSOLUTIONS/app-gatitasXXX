@@ -9,7 +9,7 @@ export const SITE = {
   contactEmail: 'murrieta.filipo@gmail.com',
   country: { es: 'México', en: 'Mexico' },
   // Fecha de la última revisión de las páginas legales.
-  legalUpdated: { es: '10 de diciembre de 2026', en: 'December 10, 2026' },
+  legalUpdated: { es: '11 de diciembre de 2026', en: 'December 11, 2026' },
   // Días que se recuerda la confirmación de edad en este navegador.
   ageGateDays: 30,
 };

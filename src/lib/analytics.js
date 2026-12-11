@@ -3,6 +3,19 @@
 import { ANALYTICS } from '../config/firebase.js';
 
 const KEY = 'gx-analytics-consent';
+const INTERNAL = 'gx-internal';
+// Cuentas del equipo: sus visitas no se cuentan en Analytics ni en el panel.
+export const OWN_EMAILS = ['murrieta.filipo@gmail.com', 'fdealbam@gmail.com'];
+export const isOwn = (email) => OWN_EMAILS.includes(String(email || '').trim().toLowerCase());
+
+// Marca este navegador como del equipo (al iniciar sesión con una cuenta propia o abrir el panel).
+export function markInternal(storage = globalThis.localStorage) {
+  try { storage?.setItem(INTERNAL, '1'); } catch { /* nada */ }
+  if (typeof window !== 'undefined' && analyticsConfigured()) window[`ga-disable-${ANALYTICS.measurementId}`] = true;
+}
+export function isInternal(storage = globalThis.localStorage) {
+  try { return storage?.getItem(INTERNAL) === '1'; } catch { return false; }
+}
 export const analyticsConfigured = () => /^G-[A-Z0-9]+$/.test(ANALYTICS.measurementId || '');
 
 export function readConsent(storage = globalThis.localStorage) {
@@ -14,7 +27,7 @@ export function saveConsent(value, storage = globalThis.localStorage) {
 
 let started = false;
 export function startAnalytics() {
-  if (started || !analyticsConfigured() || typeof window === 'undefined' || readConsent() !== 'granted') return;
+  if (started || !analyticsConfigured() || typeof window === 'undefined' || readConsent() !== 'granted' || isInternal()) return;
   started = true;
   const id = ANALYTICS.measurementId;
   window.dataLayer = window.dataLayer || [];

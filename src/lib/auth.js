@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { authConfigured } from '../config/firebase.js';
 import { firebaseApp } from './firebaseApp.js';
+import { isOwn, markInternal } from './analytics.js';
 
 let loading = null;
 let state = { ready: false, user: null };
@@ -18,6 +19,7 @@ function load() {
       fa.onAuthStateChanged(auth, (user) => {
         state = { ready: true, user: user ? { uid: user.uid, email: user.email, name: user.displayName } : null };
         emit();
+        if (user && isOwn(user.email)) markInternal();
         if (user) recordMember(user).catch(() => {});
       });
       return { auth, fa };

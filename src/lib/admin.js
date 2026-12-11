@@ -58,7 +58,7 @@ export async function saveRecipients(list) {
   const [app, fs] = await Promise.all([firebaseApp(), import('firebase/firestore/lite')]);
   await fs.setDoc(fs.doc(fs.getFirestore(app), 'stats', 'config'), { recipients: cleanRecipients(list) });
 }
-export const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com'];
+export const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com', 'aeelenmirandagtz@gmail.com'];
 export function cleanRecipients(list) {
   const ok = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
   return [...new Set(list.map((e) => String(e).trim().toLowerCase()).filter(ok))].slice(0, 10);

@@ -36,6 +36,21 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // Cuentas registradas (una por usuario de Firebase Auth), para el panel de admin.
+    match /members/{uid} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'provider', 'createdAt', 'lastLogin'])
+        && request.resource.data.email is string && request.resource.data.email.size() <= 254
+        && request.resource.data.provider in ['google', 'password']
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.lastLogin == request.time;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLogin'])
+        && request.resource.data.lastLogin == request.time;
+      allow delete: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow read: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

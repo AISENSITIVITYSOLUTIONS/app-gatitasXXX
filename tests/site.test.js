@@ -183,3 +183,18 @@ test('páginas de servicio: baja y panel fuera del sitemap', async () => {
   assert.deepEqual(Object.keys(UI.en.panel).sort(), Object.keys(UI.es.panel).sort());
   assert.deepEqual(Object.keys(UI.en.unsub).sort(), Object.keys(UI.es.unsub).sort());
 });
+
+test('panel de admin: estado de afiliados, guías y usuarios', async () => {
+  const { affiliateStatus, guideList, memberStats } = await import('../src/lib/admin.js');
+  const a = affiliateStatus();
+  assert.equal(a.total, AFFILIATES.length + OFFERS.length + VIDEO_SITES.length);
+  assert.ok(a.active >= 0 && a.active <= a.total);
+  assert.ok(guideList().items.length >= 3);
+  const now = new Date(2026, 11, 11, 12);
+  const s = memberStats([
+    { provider: 'google', createdAt: new Date(2026, 11, 10), lastLogin: new Date(2026, 11, 11) },
+    { provider: 'password', createdAt: new Date(2026, 10, 1), lastLogin: new Date(2026, 10, 2) },
+  ], now);
+  assert.deepEqual(s, { total: 2, new7: 1, new30: 1, active7: 1, google: 1 });
+  assert.deepEqual(Object.keys(UI.en.panel.tabs).sort(), Object.keys(UI.es.panel.tabs).sort());
+});

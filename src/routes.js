@@ -59,7 +59,7 @@ export const guidesIn = (lang) => GUIDES.map((g) => ({ key: g.key, ...g[lang] })
 // fuera del sitemap y con noindex.
 export const UTILITY_PAGES = [
   { key: 'baja', es: { path: '/baja/', title: 'Darte de baja' }, en: { path: '/en/unsubscribe/', title: 'Unsubscribe' } },
-  { key: 'panel', es: { path: '/panel/', title: 'Panel de suscriptores' }, en: { path: '/en/panel/', title: 'Subscribers dashboard' } },
+  { key: 'panel', es: { path: '/panel/', title: 'Panel de admin' }, en: { path: '/en/panel/', title: 'Admin panel' } },
 ];
 export function utilityPageFor(pathname) {
   const path = normalizePath(pathname);

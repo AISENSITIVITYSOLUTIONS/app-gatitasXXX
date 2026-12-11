@@ -60,7 +60,10 @@ export const guidesIn = (lang) => GUIDES.map((g) => ({ key: g.key, ...g[lang] })
 export const UTILITY_PAGES = [
   { key: 'baja', es: { path: '/baja/', title: 'Darte de baja' }, en: { path: '/en/unsubscribe/', title: 'Unsubscribe' } },
   { key: 'panel', es: { path: '/panel/', title: 'Panel de admin' }, en: { path: '/en/panel/', title: 'Admin panel' } },
+  // Planes de pago (con puerta de edad; fuera del sitemap hasta que los cobros estén activos).
+  { key: 'planes', es: { path: '/planes/', title: 'Planes GatitasXXX Premium' }, en: { path: '/en/plans/', title: 'GatitasXXX Premium plans' } },
 ];
+export const plansPath = (lang) => UTILITY_PAGES.find((p) => p.key === 'planes')[lang].path;
 export function utilityPageFor(pathname) {
   const path = normalizePath(pathname);
   for (const p of UTILITY_PAGES) for (const lang of LANGS) if (p[lang].path === path) return { key: p.key, lang, ...p[lang] };

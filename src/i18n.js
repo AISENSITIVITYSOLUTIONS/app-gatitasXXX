@@ -105,6 +105,20 @@ export const UI = {
       confirm: 'Confirmar baja',
       ask: '¿Quieres dejar de recibir correos de GatitasXXX?',
     },
+    plans: {
+      eyebrow: 'GatitasXXX Premium',
+      lead: 'Elige cuánto tiempo quieres. Pagas una vez con tarjeta en la página segura de CCBill, el procesador de pagos para sitios de adultos.',
+      perks: ['Insignia Premium en tu cuenta', 'Acceso anticipado a las secciones nuevas', 'Ayudas a que GatitasXXX siga siendo gratis'],
+      best: 'Más elegido', buy: 'Comprar', extend: 'Agregar tiempo', signupFirst: 'Crea tu cuenta para comprar',
+      soon: 'Los pagos se activan en unos días. Déjanos tu correo y te avisamos.',
+      active: (d) => `Tu Premium está activo hasta el ${d}.`,
+      thanks: '¡Gracias! Tu pago se está confirmando; tu acceso se activa en unos minutos.',
+      declined: 'El pago no se completó. No se te cobró nada; puedes intentar de nuevo.',
+      fine: (rec) => rec
+        ? 'Se renueva automáticamente al terminar cada periodo; puedes cancelar cuando quieras en support.ccbill.com. En tu estado de cuenta aparecerá un cargo de CCBill. Solo mayores de 18 años.'
+        : 'Sin renovación automática: al terminar el periodo eliges si vuelves a comprar. En tu estado de cuenta aparecerá un cargo de CCBill. Solo mayores de 18 años.',
+      nav: 'Premium',
+    },
     panel: {
       title: 'Panel de admin', login: 'Entrar con Google', loading: 'Cargando…',
       notAdmin: (e) => `La cuenta ${e} no tiene acceso a este panel.`, signOut: 'Cerrar sesión',
@@ -113,7 +127,8 @@ export const UI = {
       perDay: 'Altas por día (30 días)', bySource: 'De qué página vienen', byLang: 'Idioma', recent: 'Últimos registros',
       csv: 'Descargar CSV', refresh: 'Actualizar', remove: 'Quitar', removeConfirm: (e) => `¿Quitar ${e} de la lista?`,
       cols: ['Correo', 'Idioma', 'Página', 'Fecha', ''], empty: 'Aún no hay suscriptores.',
-      tabs: { resumen: 'Resumen', visitas: 'Visitas', subs: 'Suscriptores', users: 'Usuarios', guides: 'Guías', aff: 'Afiliados' },
+      tabs: { resumen: 'Resumen', visitas: 'Visitas', subs: 'Suscriptores', users: 'Usuarios', guides: 'Guías', aff: 'Afiliados', pagos: 'Pagos' },
+      pay: { active: 'Premium activos', total: 'Compras', revenue: 'Cobrado (MXN)', cols: ['Correo', 'Plan', 'Estado', 'Activo hasta', 'Pagos'], empty: 'Aún no hay pagos.', off: 'Cobros apagados: falta configurar CCBill (docs/cobros-ccbill.md).', on: 'Cobros con CCBill activos.' },
       install: 'Instalar app', installHint: 'En el celular: menú del navegador › «Agregar a la pantalla principal».',
       users: 'Usuarios registrados', usersNew7: 'Nuevos (7 días)', usersNew30: 'Nuevos (30 días)', usersActive7: 'Entraron (7 días)', usersGoogle: 'Con Google',
       usersCols: ['Correo', 'Acceso', 'Alta', 'Último acceso', ''], usersEmpty: 'Aún no hay usuarios registrados.',
@@ -238,6 +253,20 @@ export const UI = {
       confirm: 'Confirm',
       ask: 'Do you want to stop receiving emails from GatitasXXX?',
     },
+    plans: {
+      eyebrow: 'GatitasXXX Premium',
+      lead: 'Choose how long you want. You pay once by card on the secure CCBill page, the payment processor for adult sites.',
+      perks: ['Premium badge on your account', 'Early access to new sections', 'Helps keep GatitasXXX free'],
+      best: 'Most popular', buy: 'Buy', extend: 'Add time', signupFirst: 'Create your account to buy',
+      soon: 'Payments open in a few days. Leave your email and we will let you know.',
+      active: (d) => `Your Premium is active until ${d}.`,
+      thanks: 'Thank you! Your payment is being confirmed; your access turns on in a few minutes.',
+      declined: 'The payment was not completed. You were not charged; you can try again.',
+      fine: (rec) => rec
+        ? 'Renews automatically at the end of each period; cancel anytime at support.ccbill.com. The charge shows as CCBill on your statement. Adults 18+ only.'
+        : 'No automatic renewal: when the period ends you decide whether to buy again. The charge shows as CCBill on your statement. Adults 18+ only.',
+      nav: 'Premium',
+    },
     panel: {
       title: 'Admin panel', login: 'Sign in with Google', loading: 'Loading…',
       notAdmin: (e) => `The account ${e} has no access to this dashboard.`, signOut: 'Log out',
@@ -246,7 +275,8 @@ export const UI = {
       perDay: 'Sign-ups per day (30 days)', bySource: 'Source page', byLang: 'Language', recent: 'Latest sign-ups',
       csv: 'Download CSV', refresh: 'Refresh', remove: 'Remove', removeConfirm: (e) => `Remove ${e} from the list?`,
       cols: ['Email', 'Language', 'Page', 'Date', ''], empty: 'No subscribers yet.',
-      tabs: { resumen: 'Overview', visitas: 'Visits', subs: 'Subscribers', users: 'Users', guides: 'Guides', aff: 'Affiliates' },
+      tabs: { resumen: 'Overview', visitas: 'Visits', subs: 'Subscribers', users: 'Users', guides: 'Guides', aff: 'Affiliates', pagos: 'Payments' },
+      pay: { active: 'Active Premium', total: 'Purchases', revenue: 'Collected (MXN)', cols: ['Email', 'Plan', 'Status', 'Active until', 'Payments'], empty: 'No payments yet.', off: 'Payments off: CCBill is not configured yet (docs/cobros-ccbill.md).', on: 'CCBill payments are on.' },
       install: 'Install app', installHint: 'On your phone: browser menu › “Add to Home screen”.',
       users: 'Registered users', usersNew7: 'New (7 days)', usersNew30: 'New (30 days)', usersActive7: 'Logged in (7 days)', usersGoogle: 'With Google',
       usersCols: ['Email', 'Sign-in', 'Joined', 'Last login', ''], usersEmpty: 'No registered users yet.',

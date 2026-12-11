@@ -1,0 +1,50 @@
+import { CCBILL, PLANS, checkoutUrl, paymentsOn } from '../config/plans.js';
+import { t } from '../i18n.js';
+import { track } from '../lib/analytics.js';
+import { usePremium } from '../lib/premium.js';
+import { openAuth } from '../components/AuthModal.jsx';
+import Subscribe from '../components/Subscribe.jsx';
+
+// /planes/ y /en/plans/: tres planes en pesos. El cobro lo hace CCBill en su propia página;
+// el acceso se activa cuando llega su aviso (webhook) y queda en subscriptions/{uid}.
+export default function Plans({ page, lang }) {
+  const ui = t(lang);
+  const p = ui.plans;
+  const { ready, user, access } = usePremium();
+  const on = paymentsOn();
+  const fmtDate = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es-MX', { dateStyle: 'long' });
+  const back = typeof location !== 'undefined' && new URLSearchParams(location.search).get('pago');
+
+  return <main id="inicio" className="plans section-wrap" tabIndex={-1}>
+    <span className="eyebrow"><span className="eyebrow-dot" /> {p.eyebrow}</span>
+    <h1>{page.title}</h1>
+    <p className="plans-lead">{p.lead}</p>
+    <ul className="plans-perks">{p.perks.map((x) => <li key={x}>{x}</li>)}</ul>
+
+    {back === 'ok' && <p className="auth-msg is-ok" role="status">{p.thanks}</p>}
+    {back === 'no' && <p className="auth-msg is-error" role="status">{p.declined}</p>}
+    {access.active && <p className="plans-active" role="status">{p.active(fmtDate.format(access.until))}</p>}
+    {!on && <p className="plans-soon"><b>{ui.soonKicker}.</b> {p.soon}</p>}
+
+    <div className="plans-grid">
+      {PLANS.map((plan) => {
+        const url = checkoutUrl(plan, user);
+        const go = () => track('begin_checkout', { currency: 'MXN', value: plan.shown, items: [{ item_id: plan.id, item_name: plan[lang].name }] });
+        return <article key={plan.id} className={`plan-card${plan.best ? ' is-best' : ''}`}>
+          {plan.best && <span className="plan-badge">{p.best}</span>}
+          <h2>{plan[lang].name}</h2>
+          <p className="plan-price"><b>${plan.shown}</b> <span>MXN</span></p>
+          <p className="plan-per">{plan[lang].per}</p>
+          {!on
+            ? <button type="button" className="button button-quiet" disabled>{ui.soonKicker}</button>
+            : !ready ? <button type="button" className="button button-quiet" disabled>…</button>
+            : !user ? <button type="button" className="button button-primary" onClick={() => openAuth('signup')}>{p.signupFirst}</button>
+            : <a className="button button-primary" href={url} onClick={go} rel="noopener">{access.active ? p.extend : p.buy}</a>}
+        </article>;
+      })}
+    </div>
+
+    <p className="plans-fine">{p.fine(CCBILL.recurring)}</p>
+    {!on && <Subscribe lang={lang} source={page.path} />}
+  </main>;
+}

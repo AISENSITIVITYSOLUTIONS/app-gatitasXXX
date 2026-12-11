@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AFFILIATES, slotMode, slotText } from './config/affiliates.js';
 import { RTA_LABEL, SITE } from './config/site.js';
-import { HOME, guidePageFor, langFromPath, legalPageFor, legalPagesIn, normalizePath, utilityPageFor } from './routes.js';
+import { HOME, plansPath, guidePageFor, langFromPath, legalPageFor, legalPagesIn, normalizePath, utilityPageFor } from './routes.js';
 import { GUIDES_INDEX } from './content/guides.js';
 import { t } from './i18n.js';
 import { Brand, PartnerLink, RtaBadge, SparkIcon } from './components/Icons.jsx';
@@ -15,6 +15,7 @@ import Legal from './pages/Legal.jsx';
 import Guide from './pages/Guide.jsx';
 import Unsubscribe from './pages/Unsubscribe.jsx';
 import Panel from './pages/Panel.jsx';
+import Plans from './pages/Plans.jsx';
 import Subscribe from './components/Subscribe.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
 import { CursorAura, HeroParticles, Marquee, RotatingTagline, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
@@ -31,10 +32,14 @@ export default function App({ path }) {
   const [adult, setAdult] = useState(false);
   const [checked, setChecked] = useState(false);
   useEffect(() => { setAdult(readAgeConfirmation(SITE.ageGateDays)); setChecked(true); }, []);
-  useEffect(() => { document.body.classList.toggle('is-gated', !legal && !guide && !util && !adult); }, [legal, guide, util, adult]);
+  const plans = util?.key === 'planes';
+  useEffect(() => { document.body.classList.toggle('is-gated', !legal && !guide && (!util || plans) && !adult); }, [legal, guide, util, plans, adult]);
 
   if (legal) return <Shell lang={lang} path={current}><Legal page={legal} lang={lang} /></Shell>;
   if (guide) return <Shell lang={lang} path={current}><Guide page={guide} lang={lang} /><Subscribe lang={lang} source={current} /></Shell>;
+  if (plans) return adult
+    ? <Shell lang={lang} path={current}><Plans page={util} lang={lang} /></Shell>
+    : <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
   if (util) return <Shell lang={lang} path={current} track={false}>{util.key === 'panel' ? <Panel page={util} lang={lang} /> : <Unsubscribe page={util} lang={lang} />}</Shell>;
   if (!adult) return <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
   return <Shell lang={lang} path={current} home><Home lang={lang} /></Shell>;
@@ -70,7 +75,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
             <RtaBadge title={ui.rtaTitle} />
           </div>
         </div>
-        <nav className="footer-legal" aria-label={ui.legalNav}><a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
+        <nav className="footer-legal" aria-label={ui.legalNav}><a href={plansPath(lang)}>{ui.plans.nav}</a><a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
         <p className="footer-fine">{ui.footerFine(SITE.name, RTA_LABEL)}</p>
       </footer>
     </div>

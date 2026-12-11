@@ -1,5 +1,5 @@
 // Acceso Premium de la cuenta con sesión: lee subscriptions/{uid}, que solo escribe el
-// webhook de CCBill (Apps Script con la cuenta dueña del proyecto; ver docs/cobros-ccbill.md).
+// postback de Verotel (Apps Script con la cuenta dueña del proyecto; ver docs/cobros-verotel.md).
 import { useEffect, useState } from 'react';
 import { authConfigured } from '../config/firebase.js';
 import { accessState } from '../config/plans.js';

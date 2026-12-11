@@ -1,0 +1,43 @@
+rules_version = '2';
+// Reglas de Firestore de GatitasXXX (proyecto gatitasxxx-18-76d1d).
+// - Cualquiera puede SUSCRIBIRSE (crear un documento con forma exacta) pero nadie puede leer la lista,
+//   salvo las cuentas admin (mismo correo que ADMINS en src/lib/subscribe.js).
+// - Quien tiene el enlace de baja (el id aleatorio del documento) puede borrarlo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['murrieta.filipo@gmail.com'];
+    }
+
+    match /subscribers/{token} {
+      allow create: if token.matches('^[a-f0-9]{32}$')
+        && request.resource.data.keys().hasOnly(['email', 'lang', 'source', 'consent', 'createdAt'])
+        && request.resource.data.keys().hasAll(['email', 'lang', 'source', 'consent', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && request.resource.data.lang in ['es', 'en']
+        && request.resource.data.source is string
+        && request.resource.data.source.size() <= 120
+        && request.resource.data.consent == true
+        && request.resource.data.createdAt == request.time;
+      allow delete: if resource != null && (token.matches('^[a-f0-9]{32}$') || isAdmin());
+      allow read: if isAdmin();
+      allow update: if false;
+    }
+
+    // Conteo anónimo de bajas (sin correo), para las métricas del panel.
+    match /unsubscribes/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['lang', 'createdAt'])
+        && request.resource.data.lang in ['es', 'en']
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

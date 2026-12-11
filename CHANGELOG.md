@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-10 — boletín por correo y panel de suscriptores
+
+- Caja «Lo nuevo, en tu correo» en la portada y en cada guía (ES y EN): correo + casilla obligatoria de mayoría de edad y consentimiento. Se guarda en Firestore (`subscribers`), con la página de origen.
+- Baja con un clic en `/baja/?t=…` (`/en/unsubscribe/`); el enlace aparece al suscribirse y va en el CSV para incluirlo en cada correo.
+- Panel privado en `/panel/` (solo murrieta.filipo@gmail.com con Google): totales, altas por día, por página y por idioma, bajas, lista y descarga CSV.
+- `firestore.rules`: nadie puede leer la lista salvo el admin; validación estricta de cada alta. Aviso de privacidad actualizado.
+
 ## 2026-12-09 — sección de videos
 
 - «Videos» muestra los sitios de la red TubeProfit (Winporn, HD21, YepTube) en lugar de «Muy pronto». Las etiquetas sin enlace de afiliado abren la página pública del sitio.

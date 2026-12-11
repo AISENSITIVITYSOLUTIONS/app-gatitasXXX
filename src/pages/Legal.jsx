@@ -31,15 +31,18 @@ function Privacidad() {
   return <>
     <p>{SITE.operator} es responsable del tratamiento de los datos que se generan al usar {SITE.name}. Contacto: <Mail />.</p>
     <h2>Lo que guardamos nosotros</h2>
-    <p>{SITE.name} no usa herramientas de analítica propias. Guarda en tu navegador (almacenamiento local) la fecha en que confirmaste ser mayor de edad, para no preguntarte de nuevo durante {SITE.ageGateDays} días. Puedes borrarla limpiando los datos del sitio en tu navegador.</p>
+    <p>{SITE.name} no usa herramientas de analítica ni cookies de seguimiento propias. Guarda en tu navegador (almacenamiento local) la fecha en que confirmaste ser mayor de edad, para no preguntarte de nuevo durante {SITE.ageGateDays} días. Puedes borrarla limpiando los datos del sitio en tu navegador.</p>
     <h2>Tu cuenta</h2>
     <p>Para ver la sección de videos te pedimos una cuenta gratuita. Si te registras guardamos tu correo electrónico, la fecha de alta y del último acceso y, si entras con Google, el nombre y la foto de tu perfil de Google. Tu contraseña no la vemos: la gestiona Firebase Authentication, un servicio de Google LLC que guarda los datos en servidores de Estados Unidos y de otros países. Usamos estos datos solo para darte acceso, enviarte el enlace para recuperar la contraseña y, si es necesario, contactarte sobre tu cuenta. No los vendemos ni los compartimos con los programas de afiliados.</p>
     <p>Los guardamos mientras tengas la cuenta. Puedes eliminarla tú mismo en cualquier momento desde «Mi cuenta» › «Eliminar mi cuenta», o pedirlo por correo.</p>
+    <h2>Boletín por correo</h2>
+    <p>Si te suscribes al boletín guardamos tu correo electrónico, el idioma, la página desde la que te suscribiste y la fecha. Solo lo hacemos si marcas la casilla en la que confirmas que eres mayor de edad y aceptas recibir correos (tu consentimiento expreso). Lo usamos únicamente para enviarte novedades de {SITE.name}, como máximo un correo por semana, y para contar cuántas personas se suscriben. No lo vendemos ni lo compartimos con los programas de afiliados. Se guarda en Cloud Firestore, un servicio de Google LLC con servidores en Estados Unidos y otros países.</p>
+    <p>Puedes darte de baja cuando quieras con el enlace «Darme de baja» que aparece al suscribirte y en cada correo, o escribiendo a <Mail />. Al darte de baja borramos tu correo de la lista; solo conservamos un conteo anónimo de bajas, sin ningún dato tuyo.</p>
     <p>El servicio de alojamiento registra de forma técnica datos como la dirección IP y el navegador para entregar las páginas y protegerlas contra abusos, conforme a sus propias políticas.</p>
     <h2>Lo que guardan terceros</h2>
     <p>Los widgets, banners y enlaces de afiliado se cargan desde los servidores de cada programa (Stripchat/Stripcash, CrakRevenue, TubeProfit u otros). Esos terceros pueden usar cookies y tecnologías similares para medir visitas, atribuir comisiones y mostrar contenido. Lo que hagan con tus datos se rige por sus propios avisos de privacidad, que te recomendamos leer antes de registrarte con ellos.</p>
     <h2>Tus derechos</h2>
-    <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), o los equivalentes de tu país, escribiendo a <Mail />. Si no tienes cuenta, no tendremos información asociada a ti.</p>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), o los equivalentes de tu país, escribiendo a <Mail />. Si no tienes cuenta ni estás suscrito al boletín, no tendremos información asociada a ti.</p>
     <h2>Menores de edad</h2>
     <p>El sitio no está dirigido a menores y no recaba a sabiendas datos de menores.</p>
   </>;

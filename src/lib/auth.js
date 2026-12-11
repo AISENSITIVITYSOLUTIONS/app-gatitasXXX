@@ -1,7 +1,8 @@
 // Cuentas de GatitasXXX con Firebase Authentication (correo y contraseña, o Google).
 // El SDK se carga bajo demanda en el navegador para que la portada siga siendo ligera.
 import { useEffect, useState } from 'react';
-import { FIREBASE, authConfigured } from '../config/firebase.js';
+import { authConfigured } from '../config/firebase.js';
+import { firebaseApp } from './firebaseApp.js';
 
 let loading = null;
 let state = { ready: false, user: null };
@@ -11,8 +12,8 @@ const emit = () => listeners.forEach((fn) => fn(state));
 function load() {
   if (!authConfigured() || typeof window === 'undefined') return Promise.resolve(null);
   if (!loading) {
-    loading = Promise.all([import('firebase/app'), import('firebase/auth')]).then(([app, fa]) => {
-      const auth = fa.getAuth(app.initializeApp(FIREBASE));
+    loading = Promise.all([firebaseApp(), import('firebase/auth')]).then(([app, fa]) => {
+      const auth = fa.getAuth(app);
       auth.useDeviceLanguage();
       fa.onAuthStateChanged(auth, (user) => {
         state = { ready: true, user: user ? { uid: user.uid, email: user.email, name: user.displayName } : null };

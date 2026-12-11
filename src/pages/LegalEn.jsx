@@ -30,15 +30,18 @@ function Privacy() {
   return <>
     <p>{SITE.operator} is responsible for the data generated when you use {SITE.name}. Contact: <Mail />.</p>
     <h2>What we store</h2>
-    <p>{SITE.name} does not use analytics tools of its own. It stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days. You can delete it by clearing this site’s data in your browser.</p>
+    <p>{SITE.name} does not use analytics tools or tracking cookies of its own. It stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days. You can delete it by clearing this site’s data in your browser.</p>
     <h2>Your account</h2>
     <p>To watch the videos section we ask you for a free account. If you sign up we store your email address, the dates you signed up and last logged in and, if you use Google, your Google profile name and photo. We never see your password: it is handled by Firebase Authentication, a Google LLC service that stores data on servers in the United States and other countries. We use this data only to give you access, send you the password-reset link and, if needed, contact you about your account. We do not sell it or share it with the affiliate programs.</p>
     <p>We keep it while you have the account. You can delete it yourself at any time from “My account” › “Delete my account”, or ask us by email.</p>
+    <h2>Email newsletter</h2>
+    <p>If you subscribe to the newsletter we store your email address, language, the page you subscribed from and the date. We only do so if you tick the box confirming you are an adult and agreeing to receive emails (your express consent). We use it only to send you {SITE.name} news, at most one email a week, and to count how many people subscribe. We do not sell it or share it with the affiliate programs. It is stored in Cloud Firestore, a Google LLC service with servers in the United States and other countries.</p>
+    <p>You can unsubscribe at any time with the “Unsubscribe” link shown when you subscribe and in every email, or by writing to <Mail />. When you unsubscribe we delete your email from the list; we only keep an anonymous count of unsubscribes, with no data about you.</p>
     <p>The hosting provider technically logs data such as your IP address and browser in order to deliver the pages and protect them against abuse, under its own policies.</p>
     <h2>What third parties store</h2>
     <p>Widgets, banners and affiliate links load from each program’s servers (Stripchat/Stripcash, CrakRevenue, TubeProfit or others). Those third parties may use cookies and similar technologies to measure visits, attribute commissions and show content. What they do with your data is governed by their own privacy notices, which we recommend you read before signing up with them.</p>
     <h2>Your rights</h2>
-    <p>You can exercise your rights of access, rectification, cancellation and objection (ARCO under Mexican law), or the equivalent rights in your country, by writing to <Mail />. If you have no account, we will hold no information linked to you.</p>
+    <p>You can exercise your rights of access, rectification, cancellation and objection (ARCO under Mexican law), or the equivalent rights in your country, by writing to <Mail />. If you have no account and are not subscribed to the newsletter, we will hold no information linked to you.</p>
     <h2>Minors</h2>
     <p>The site is not aimed at minors and does not knowingly collect data from minors.</p>
   </>;

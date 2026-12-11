@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-11 — app de admin
+
+- `/panel/` pasa a ser una app instalable (manifest, íconos y service worker solo en /panel/) con pestañas Resumen, Suscriptores, Usuarios, Guías y Afiliados.
+- Las cuentas se registran en Firestore `members/{uid}` (correo, acceso, alta, último acceso) para contarlas en el panel; al eliminar la cuenta se borra su registro.
+
 ## 2026-12-10 — boletín por correo y panel de suscriptores
 
 - Caja «Lo nuevo, en tu correo» en la portada y en cada guía (ES y EN): correo + casilla obligatoria de mayoría de edad y consentimiento. Se guarda en Firestore (`subscribers`), con la página de origen.

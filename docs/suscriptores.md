@@ -1,4 +1,6 @@
-# Boletín y panel de suscriptores
+# Boletín y panel de admin
+
+**App de admin:** https://gatitasxxx-18.web.app/panel/ (solo murrieta.filipo con Google). Pestañas: Resumen, Suscriptores, Usuarios, Guías y Afiliados. Se instala como app: en el celular, menú del navegador › «Agregar a la pantalla principal»; en la PC, botón «Instalar app» o el ícono de instalar en la barra de direcciones. Los usuarios registrados se guardan en Firestore `members/{uid}` al iniciar sesión (las cuentas anteriores aparecen cuando vuelven a entrar).
 
 - **Dónde se registran:** caja «Lo nuevo, en tu correo» al final de la portada y de cada guía (ES y EN). Piden correo y una casilla obligatoria (18+ y acepto recibir correos).
 - **Dónde se guardan:** Firestore del proyecto `gatitasxxx-18-76d1d`, colección `subscribers` (correo, idioma, página, fecha). Capa gratuita (Spark): 20 000 escrituras y 50 000 lecturas al día.

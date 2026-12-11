@@ -33,6 +33,8 @@ function page(path) {
   const head = [
     `<title>${esc(title)}</title>`,
     ...(util ? ['<meta name="robots" content="noindex, nofollow" />'] : []),
+    ...(util?.key === 'panel' ? ['<link rel="manifest" href="/panel/manifest.webmanifest" />', '<link rel="apple-touch-icon" href="/panel/apple-touch-icon.png" />',
+      '<meta name="apple-mobile-web-app-capable" content="yes" />', '<meta name="mobile-web-app-capable" content="yes" />', '<meta name="apple-mobile-web-app-title" content="GX Admin" />'] : []),
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE.url}${translatePath(path, l)}" />`),

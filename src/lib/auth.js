@@ -18,6 +18,7 @@ function load() {
       fa.onAuthStateChanged(auth, (user) => {
         state = { ready: true, user: user ? { uid: user.uid, email: user.email, name: user.displayName } : null };
         emit();
+        if (user) recordMember(user).catch(() => {});
       });
       return { auth, fa };
     }).catch((error) => { loading = null; state = { ready: true, user: null }; emit(); throw error; });
@@ -65,7 +66,32 @@ export async function signOutUser() {
 }
 export async function deleteAccount() {
   const { auth, fa } = await sdk();
-  if (auth.currentUser) await fa.deleteUser(auth.currentUser);
+  if (!auth.currentUser) return;
+  // Primero el registro en members (las reglas exigen la sesión de esa cuenta); si borrar la
+  // cuenta falla, se vuelve a crear en el siguiente inicio de sesión.
+  await forgetMember(auth.currentUser.uid).catch(() => {});
+  try { sessionStorage.removeItem(`gx-member-${auth.currentUser.uid}`); } catch { /* nada */ }
+  await fa.deleteUser(auth.currentUser);
+}
+
+// Registro de la cuenta en Firestore (members/{uid}) para que el panel de admin pueda
+// contar y listar usuarios. Se escribe una vez por sesión del navegador.
+async function recordMember(user) {
+  const flag = `gx-member-${user.uid}`;
+  try { if (sessionStorage.getItem(flag)) return; } catch { /* sin sessionStorage */ }
+  const [app, fs] = await Promise.all([firebaseApp(), import('firebase/firestore/lite')]);
+  const ref = fs.doc(fs.getFirestore(app), 'members', user.uid);
+  const provider = user.providerData?.[0]?.providerId === 'google.com' ? 'google' : 'password';
+  try {
+    await fs.updateDoc(ref, { lastLogin: fs.serverTimestamp() });
+  } catch {
+    await fs.setDoc(ref, { email: (user.email || '').toLowerCase(), provider, createdAt: fs.serverTimestamp(), lastLogin: fs.serverTimestamp() });
+  }
+  try { sessionStorage.setItem(flag, '1'); } catch { /* nada */ }
+}
+async function forgetMember(uid) {
+  const [app, fs] = await Promise.all([firebaseApp(), import('firebase/firestore/lite')]);
+  await fs.deleteDoc(fs.doc(fs.getFirestore(app), 'members', uid));
 }
 
 // Código de error de Firebase → clave de texto en i18n (authErrors).

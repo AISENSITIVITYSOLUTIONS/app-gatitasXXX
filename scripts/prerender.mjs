@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, '.ssr');
-const { render, AFFILIATES, VIDEO_SITES, ALL_PATHS, LANGS, langFromPath, legalPageFor, guidePageFor, translatePath, UI, SITE, RTA_LABEL, GUIDES_UPDATED } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, AFFILIATES, VIDEO_SITES, ALL_PATHS, UTILITY_PATHS, LANGS, langFromPath, legalPageFor, guidePageFor, utilityPageFor, translatePath, UI, SITE, RTA_LABEL, GUIDES_UPDATED } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,7 +18,9 @@ function page(path) {
   const ui = UI[lang];
   const legal = legalPageFor(path);
   const guide = guidePageFor(path);
-  const title = legal || guide ? `${(legal || guide).title} · ${SITE.name}` : ui.meta.homeTitle(SITE.name);
+  const util = utilityPageFor(path);
+  const named = legal || guide || util;
+  const title = named ? `${named.title} · ${SITE.name}` : ui.meta.homeTitle(SITE.name);
   const description = legal ? ui.meta.legalDesc(legal.title, SITE.name) : guide ? guide.description : ui.meta.homeDesc;
   const url = SITE.url + path;
   const image = `${SITE.url}/og.png`;
@@ -30,6 +32,7 @@ function page(path) {
     : { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + translatePath('/', lang), inLanguage: ui.htmlLang, description, isFamilyFriendly: false };
   const head = [
     `<title>${esc(title)}</title>`,
+    ...(util ? ['<meta name="robots" content="noindex, nofollow" />'] : []),
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE.url}${translatePath(path, l)}" />`),
@@ -63,7 +66,7 @@ function page(path) {
   console.log('página:', path);
 }
 
-for (const p of ALL_PATHS) page(p);
+for (const p of [...ALL_PATHS, ...UTILITY_PATHS]) page(p);
 
 // Zonas aisladas: el código pegado en adCode se sirve en su propia página, con su propia CSP
 // (firebase.json) y dentro de un iframe con sandbox sin allow-same-origin.
@@ -77,6 +80,6 @@ for (const slot of [...AFFILIATES, ...VIDEO_SITES]) {
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${ALL_PATHS.map((p) => `  <url><loc>${SITE.url}${p}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE.url}${translatePath(p, l)}"/>`).join('')}<lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /zonas/\nSitemap: ${SITE.url}/sitemap.xml\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /zonas/\nDisallow: /panel/\nDisallow: /en/panel/\nSitemap: ${SITE.url}/sitemap.xml\n`);
 rmSync(ssrDir, { recursive: true, force: true });
 console.log('sitemap.xml y robots.txt listos');

@@ -133,3 +133,53 @@ test('guías: rutas en los dos idiomas, traducción y sin palabras que sugieran 
   const banned = /\b(teen|teens|colegiala|jovencita|schoolgirl|barely|lolita|underage|young girl|niña|menorcita)\b/i;
   assert.equal(banned.test(JSON.stringify([GUIDES, GUIDES_INDEX])), false);
 });
+
+test('boletín: correos, tokens, métricas y CSV', async () => {
+  const { validEmail, cleanEmail, newToken, validToken, summarize, toCsv, unsubscribeUrl, isAdmin } = await import('../src/lib/subscribe.js');
+  assert.equal(validEmail(' Ana@Correo.MX '), true);
+  assert.equal(cleanEmail(' Ana@Correo.MX '), 'ana@correo.mx');
+  assert.equal(validEmail('sin-arroba.com'), false);
+  assert.equal(validEmail('a@b'), false);
+  const tok = newToken();
+  assert.equal(validToken(tok), true);
+  assert.notEqual(newToken(), tok);
+  assert.equal(validToken('abc'), false);
+  assert.match(unsubscribeUrl(tok, 'en'), /\/en\/unsubscribe\/\?t=[a-f0-9]{32}$/);
+  assert.equal(isAdmin({ email: 'Murrieta.Filipo@gmail.com' }), true);
+  assert.equal(isAdmin({ email: 'otra@gmail.com' }), false);
+  assert.equal(isAdmin(null), false);
+  const now = new Date(2026, 11, 10, 20, 0);
+  const at = (d, h = 12) => new Date(2026, 11, d, h);
+  const subs = [
+    { id: 'a'.repeat(32), email: 'x@y.mx', lang: 'es', source: '/', createdAt: at(10) },
+    { id: 'b'.repeat(32), email: 'x@y.mx', lang: 'es', source: '/guias/', createdAt: at(9) },
+    { id: 'c'.repeat(32), email: 'z@y.com', lang: 'en', source: '/en/', createdAt: at(1) },
+    { id: 'd'.repeat(32), email: 'w@y.com', lang: 'en', source: '/en/', createdAt: new Date(2026, 9, 1) },
+  ];
+  const m = summarize(subs, [{ lang: 'es', createdAt: at(10, 9) }], now);
+  assert.equal(m.total, 4);
+  assert.equal(m.unique, 3);
+  assert.equal(m.today, 1);
+  assert.equal(m.last7, 2);
+  assert.equal(m.last30, 3);
+  assert.equal(m.bajas30, 1);
+  assert.equal(m.byDay.length, 30);
+  assert.equal(m.byDay.at(-1).subs, 1);
+  assert.deepEqual(m.bySource[0], ['/en/', 2]);
+  const csv = toCsv(subs).split('\n');
+  assert.equal(csv[0], 'email,idioma,pagina,fecha,enlace_baja');
+  assert.equal(csv.length, 5);
+  assert.ok(csv[1].includes('/en/unsubscribe/?t='));
+});
+
+test('páginas de servicio: baja y panel fuera del sitemap', async () => {
+  const { utilityPageFor, UTILITY_PATHS, translatePath } = await import('../src/routes.js');
+  assert.equal(utilityPageFor('/baja').key, 'baja');
+  assert.equal(utilityPageFor('/en/unsubscribe/').lang, 'en');
+  assert.equal(utilityPageFor('/panel/').key, 'panel');
+  assert.equal(translatePath('/baja/', 'en'), '/en/unsubscribe/');
+  for (const p of UTILITY_PATHS) assert.equal(ALL_PATHS.includes(p), false);
+  assert.deepEqual(Object.keys(UI.en.sub).sort(), Object.keys(UI.es.sub).sort());
+  assert.deepEqual(Object.keys(UI.en.panel).sort(), Object.keys(UI.es.panel).sort());
+  assert.deepEqual(Object.keys(UI.en.unsub).sort(), Object.keys(UI.es.unsub).sort());
+});

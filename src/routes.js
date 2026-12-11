@@ -55,15 +55,31 @@ export function guidePageFor(pathname) {
 
 export const guidesIn = (lang) => GUIDES.map((g) => ({ key: g.key, ...g[lang] }));
 
+// Páginas de servicio: baja del boletín y panel de suscriptores. Sin puerta de edad,
+// fuera del sitemap y con noindex.
+export const UTILITY_PAGES = [
+  { key: 'baja', es: { path: '/baja/', title: 'Darte de baja' }, en: { path: '/en/unsubscribe/', title: 'Unsubscribe' } },
+  { key: 'panel', es: { path: '/panel/', title: 'Panel de suscriptores' }, en: { path: '/en/panel/', title: 'Subscribers dashboard' } },
+];
+export function utilityPageFor(pathname) {
+  const path = normalizePath(pathname);
+  for (const p of UTILITY_PAGES) for (const lang of LANGS) if (p[lang].path === path) return { key: p.key, lang, ...p[lang] };
+  return null;
+}
+
 // La misma página en el otro idioma (para el selector de idioma y hreflang).
 export function translatePath(pathname, lang) {
   const legal = legalPageFor(pathname);
   if (legal) return LEGAL_PAGES.find((p) => p.key === legal.key)[lang].path;
   const guide = guidePageFor(pathname);
   if (guide) return guide.key === 'index' ? GUIDES_INDEX[lang].path : GUIDES.find((g) => g.key === guide.key)[lang].path;
+  const util = utilityPageFor(pathname);
+  if (util) return UTILITY_PAGES.find((p) => p.key === util.key)[lang].path;
   return HOME[lang];
 }
 
 // Todas las rutas que hay que generar al compilar.
 export const GUIDE_PATHS = [...LANGS.map((l) => GUIDES_INDEX[l].path), ...GUIDES.flatMap((g) => LANGS.map((l) => g[l].path))];
 export const ALL_PATHS = [...LANGS.map((l) => HOME[l]), ...LEGAL_PAGES.flatMap((p) => LANGS.map((l) => p[l].path)), ...GUIDE_PATHS];
+// Lo que se prerenderiza: las rutas públicas (sitemap) más las de servicio.
+export const UTILITY_PATHS = UTILITY_PAGES.flatMap((p) => LANGS.map((l) => p[l].path));

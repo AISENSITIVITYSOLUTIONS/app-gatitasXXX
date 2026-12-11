@@ -10,11 +10,12 @@
  *     Cada aviso queda en payments/{id} y no se aplica dos veces. Responde "OK" (Verotel lo exige).
  *
  * Secretos en Configuración del proyecto › Propiedades de la secuencia de comandos:
- *   VEROTEL_SHOP_ID, VEROTEL_SIGNATURE_KEY. Instalación: docs/cobros-verotel.md.
+ *   VEROTEL_SIGNATURE_KEY (y VEROTEL_SHOP_ID si cambia el sitio). Instalación: docs/cobros-verotel.md.
  */
 const PAY_REF = 'GatitasXXX';
 const FIREBASE_API_KEY = 'AIzaSyDWZcN9csXHJiNM6lTEq13JZz6fy4MKmGI'; // pública (la misma del sitio)
 const CURRENCY = 'USD';
+const SHOP_ID = '138739'; // Website ID de Verotel (público). La Signature Key sí va en las propiedades.
 const PLANS = {
   semana: { days: 7, price: '1.60', mxn: 29, name: '1 semana' },
   mes: { days: 30, price: '2.70', mxn: 49, name: '1 mes' },
@@ -24,7 +25,7 @@ const PLANS = {
 /** Ejecuta una vez desde el editor para comprobar que las propiedades están puestas. */
 function revisarPagos() {
   const p = PropertiesService.getScriptProperties();
-  Logger.log('VEROTEL_SHOP_ID: ' + (p.getProperty('VEROTEL_SHOP_ID') || 'FALTA'));
+  Logger.log('VEROTEL_SHOP_ID: ' + (p.getProperty('VEROTEL_SHOP_ID') || SHOP_ID));
   Logger.log('VEROTEL_SIGNATURE_KEY: ' + (p.getProperty('VEROTEL_SIGNATURE_KEY') ? 'ok' : 'FALTA'));
   Logger.log('Postback URL para Verotel: ' + ScriptApp.getService().getUrl());
 }
@@ -44,7 +45,7 @@ function doGet(e) {
 // ---------- 1. Orden firmada ----------
 function checkout_(q) {
   const props = PropertiesService.getScriptProperties();
-  const shopID = props.getProperty('VEROTEL_SHOP_ID');
+  const shopID = props.getProperty('VEROTEL_SHOP_ID') || SHOP_ID;
   const key = props.getProperty('VEROTEL_SIGNATURE_KEY');
   const plan = PLANS[q.plan];
   if (!shopID || !key) return { error: 'not-configured' };
@@ -91,7 +92,7 @@ function sign_(key, params) {
 function postback_(q) {
   const props = PropertiesService.getScriptProperties();
   const key = props.getProperty('VEROTEL_SIGNATURE_KEY');
-  if (!key || String(q.shopID) !== String(props.getProperty('VEROTEL_SHOP_ID'))) return 'ERROR';
+  if (!key || String(q.shopID) !== String(props.getProperty('VEROTEL_SHOP_ID') || SHOP_ID)) return 'ERROR';
   if (String(q.signature).toLowerCase() !== sign_(key, q)) return 'ERROR';
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);

@@ -1,7 +1,7 @@
 // Guías de texto (sin material explícito) para que los buscadores entiendan el sitio.
 // Se leen sin pasar la puerta de edad, igual que las páginas legales.
 // Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
-export const GUIDES_UPDATED = '2026-12-09';
+export const GUIDES_UPDATED = '2026-12-11';
 
 export const GUIDES_INDEX = {
   es: { path: '/guias/', title: 'Guías para adultos: cámaras en vivo, privacidad y sitios seguros',
@@ -150,6 +150,61 @@ export const GUIDES = [
         ] },
         { h: 'If you see something illegal', p: [
           'If you find material that may involve a minor or content shared without consent, do not share it: report it right away to the platform and to the authorities, such as the NCMEC CyberTipline or your country’s INHOPE hotline. On GatitasXXX you can use the “Report content” page.',
+        ] },
+      ],
+    },
+  },
+  {
+    key: 'etiqueta',
+    es: {
+      path: '/guias/etiqueta-chat-camaras/',
+      title: 'Etiqueta en el chat de cámaras en vivo: qué hacer y qué no',
+      description: 'Reglas básicas para comportarte en el chat de un sitio de cámaras en vivo para adultos: saludo, propinas, peticiones, privados y respeto.',
+      sections: [
+        { p: ['Una sala de cámaras en vivo se parece más a un bar con anfitrión que a un video: hay una persona adulta que dirige la conversación y decenas de usuarios mirando al mismo tiempo. Saber moverte en el chat hace la experiencia más divertida para todos y te evita que te silencien o te saquen de la sala.'] },
+        { h: 'Al entrar a una sala', p: [
+          'Lee el tema de la sala y el menú de propinas antes de escribir. Ahí quien transmite explica sus reglas, sus metas y qué hace con cada cantidad de tokens.',
+          'Saluda de forma breve y en el idioma de la sala. Si no lo hablas, un mensaje corto y amable en inglés suele funcionar.',
+          'No escribas en mayúsculas ni repitas el mismo mensaje: el chat es compartido y el spam es la forma más rápida de que te silencien.',
+        ] },
+        { h: 'Propinas y peticiones', p: [
+          'Las peticiones van con propina y dentro del menú. Pedir cosas gratis o insistir cuando te dicen que no se considera de mala educación.',
+          'Las metas de la sala se logran entre todos; sumar una propina pequeña cuenta más que exigir.',
+          'Fija tu presupuesto antes de entrar y respétalo: nadie espera que gastes de más y la sala pública sigue siendo gratis para mirar.',
+        ] },
+        { h: 'Shows privados', p: [
+          'Revisa el precio por minuto antes de pedir un privado y pregunta qué incluye si no está claro. Una vez dentro, aplica la misma regla: respeto y nada fuera del acuerdo.',
+          'Nunca pidas datos personales, redes sociales o encuentros fuera de la plataforma. Además de ser una falta de respeto, sacar la relación del sitio te deja sin protección ante fraudes.',
+        ] },
+        { h: 'Moderadores y reportes', p: [
+          'Muchas salas tienen moderadores que borran mensajes y silencian a quien rompe las reglas. Si ves algo que te parece ilegal o sin consentimiento, usa el botón de reporte de la plataforma en lugar de discutir en el chat.',
+          'En GatitasXXX solo enlazamos plataformas que verifican la edad de todas las personas que transmiten. Entra a la portada para ver las cámaras en vivo disponibles.',
+        ] },
+      ],
+    },
+    en: {
+      path: '/en/guides/cam-chat-etiquette/',
+      title: 'Live cam chat etiquette: dos and don\'ts',
+      description: 'Basic rules for behaving in an adult live cam chat room: greeting, tipping, requests, private shows and respect.',
+      sections: [
+        { p: ['A live cam room is more like a bar with a host than a video: an adult performer leads the conversation while dozens of users watch at the same time. Knowing how to act in chat makes the experience better for everyone and keeps you from being muted or kicked out.'] },
+        { h: 'When you enter a room', p: [
+          'Read the room topic and the tip menu before you type. That is where the performer explains their rules, goals and what each token amount gets.',
+          'Say hello briefly and in the language of the room. If you do not speak it, a short, friendly message in English usually works.',
+          'Do not type in all caps or repeat the same message: the chat is shared and spamming is the fastest way to get muted.',
+        ] },
+        { h: 'Tips and requests', p: [
+          'Requests come with a tip and stay within the menu. Asking for free things or pushing after a no is considered rude.',
+          'Room goals are reached together; adding a small tip counts more than making demands.',
+          'Set your budget before you go in and stick to it: nobody expects you to overspend, and the public room is still free to watch.',
+        ] },
+        { h: 'Private shows', p: [
+          'Check the per-minute price before you ask for a private show and ask what it includes if it is not clear. Once inside, the same rule applies: respect and nothing outside the agreement.',
+          'Never ask for personal details, social media or meetings outside the platform. Besides being disrespectful, taking things off the site leaves you with no protection against scams.',
+        ] },
+        { h: 'Moderators and reports', p: [
+          'Many rooms have moderators who delete messages and mute rule breakers. If you see something that looks illegal or non-consensual, use the platform\'s report button instead of arguing in chat.',
+          'GatitasXXX only links to platforms that verify the age of every performer. Go to the home page to see the live cams available.',
         ] },
       ],
     },

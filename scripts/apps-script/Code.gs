@@ -9,7 +9,7 @@
 const PROJECT = 'gatitasxxx-18-76d1d';
 const MEASUREMENT_ID = 'G-LPQNWFN2T1';
 const SITE = 'https://gatitasxxx-18.web.app';
-const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com'];
+const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com', 'aeelenmirandagtz@gmail.com'];
 const HOUR = 8; // hora del envío (zona horaria de appsscript.json)
 
 /** Ejecuta esto una vez: crea el disparador diario y manda el primer reporte. */

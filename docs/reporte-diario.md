@@ -4,7 +4,7 @@ Un script de Google (Apps Script) en la cuenta **murrieta.filipo@gmail.com** cor
 
 1. Lee Google Analytics 4 (propiedad con `G-LPQNWFN2T1`): visitantes, sesiones y páginas por día (30 días), de dónde llegan, páginas, países y dispositivos (7 días).
 2. Guarda el resultado en Firestore `stats/ga`, que el panel muestra en la pestaña **Visitas** de https://gatitasxxx-18.web.app/panel/.
-3. Manda un correo con el resumen a los destinatarios de la pestaña **Visitas** (se guardan en `stats/config`; si no hay, va a fdealbam@gmail.com).
+3. Manda un correo con el resumen a los destinatarios de la pestaña **Visitas** (se guardan en `stats/config`; si no hay, va a fdealbam@gmail.com y aeelenmirandagtz@gmail.com).
 
 ## Instalación (una sola vez, ~3 minutos)
 

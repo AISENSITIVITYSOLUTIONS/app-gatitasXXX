@@ -5,8 +5,10 @@ import { isAdmin, loadList, removeSubscriber, summarize, toCsv } from '../lib/su
 import { DEFAULT_RECIPIENTS, affiliateStatus, guideList, loadMembers, loadVisits, memberStats, saveRecipients } from '../lib/admin.js';
 import { SITE } from '../config/site.js';
 import { isOwn, markInternal } from '../lib/analytics.js';
+import { loadSubscriptions } from '../lib/premium.js';
+import { PLANS, accessState, paymentsOn } from '../config/plans.js';
 
-const TABS = ['resumen', 'visitas', 'subs', 'users', 'guides', 'aff'];
+const TABS = ['resumen', 'visitas', 'subs', 'users', 'pagos', 'guides', 'aff'];
 const PROJECT = 'gatitasxxx-18-76d1d';
 
 // Panel de admin (app instalable en /panel/): suscriptores, usuarios, guías y afiliados.
@@ -21,6 +23,7 @@ export default function Panel({ page, lang }) {
   const [error, setError] = useState(false);
   const [installEvt, setInstallEvt] = useState(null);
   const [visits, setVisits] = useState(null);
+  const [subs, setSubs] = useState(null);
   const [mailList, setMailList] = useState('');
   const [mailNote, setMailNote] = useState('');
 
@@ -39,6 +42,7 @@ export default function Panel({ page, lang }) {
     // Sin las cuentas del equipo (OWN_EMAILS) en los conteos.
     loadList().then((d) => setData({ ...d, subscribers: d.subscribers.filter((r) => !isOwn(r.email)) })).catch(() => setError(true));
     loadMembers().then((list) => setMembers(list.filter((r) => !isOwn(r.email)))).catch(() => setMembers([]));
+    loadSubscriptions().then(setSubs).catch(() => setSubs([]));
     loadVisits().then((v) => { setVisits(v || { data: null }); setMailList((v?.recipients || DEFAULT_RECIPIENTS).join('\n')); }).catch(() => setVisits({ data: null }));
   }, []);
   useEffect(() => { if (admin) { markInternal(); load(); } }, [admin, load]);
@@ -130,6 +134,20 @@ export default function Panel({ page, lang }) {
         {members?.length ? <Table head={p.usersCols.slice(0, 4)} rows={[...members].sort((a, b) => b.createdAt - a.createdAt).map((r) =>
           [r.email, r.provider === 'google' ? 'Google' : (lang === 'en' ? 'Email' : 'Correo'), fmt.format(r.createdAt), fmt.format(r.lastLogin)])} /> : <p>{members ? p.usersEmpty : p.loading}</p>}
       </>,
+      pagos: (() => {
+        const y = p.pay;
+        const list = subs || [];
+        const active = list.filter((r) => accessState(r).active).length;
+        const total = list.reduce((a, r) => a + (r.payments || 0), 0);
+        const revenue = list.reduce((a, r) => a + (r.paidMxn || 0), 0);
+        const name = (id) => PLANS.find((x) => x.id === id)?.[lang]?.name || id || '—';
+        return <>
+          <p className={paymentsOn() ? 'panel-ok' : 'panel-pending'}>{paymentsOn() ? y.on : y.off}</p>
+          {kpis([[y.active, subs ? active : null], [y.total, subs ? total : null], [y.revenue, subs ? revenue : null]])}
+          {!subs ? <p>{p.loading}</p> : list.length ? <Table head={y.cols} rows={[...list].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).map((r) =>
+            [r.email || r.id, name(r.plan), r.status || '—', r.activeUntil ? fmt.format(r.activeUntil) : '—', r.payments || 0])} /> : <p>{y.empty}</p>}
+        </>;
+      })(),
       guides: <>
         {kpis([[p.guidesCount, guides.items.length], [p.guidesUpdated, guides.updated]])}
         <Table head={['ES', 'EN']} rows={guides.items.map((g) => [

@@ -62,6 +62,11 @@ export async function resetPassword(email) {
   const { auth, fa } = await sdk();
   await fa.sendPasswordResetEmail(auth, email.trim());
 }
+export async function idToken() {
+  const { auth } = await sdk();
+  if (!auth.currentUser) throw Object.assign(new Error('no-user'), { code: 'gx/no-user' });
+  return auth.currentUser.getIdToken();
+}
 export async function signOutUser() {
   const { auth, fa } = await sdk();
   await fa.signOut(auth);

@@ -217,3 +217,14 @@ test('reporte diario: destinatarios limpios y sin repetir', async () => {
   assert.equal(cleanRecipients(Array.from({ length: 15 }, (_, i) => `a${i}@b.mx`)).length, 10);
   assert.ok(UI.es.panel.tabs.visitas && UI.en.panel.tabs.visitas);
 });
+
+test('cuentas del equipo fuera de los conteos y de Analytics', async () => {
+  const { isOwn, markInternal, isInternal } = await import('../src/lib/analytics.js');
+  assert.equal(isOwn(' Murrieta.Filipo@gmail.com'), true);
+  assert.equal(isOwn('fdealbam@gmail.com'), true);
+  assert.equal(isOwn('otra@gmail.com'), false);
+  const s = memory();
+  assert.equal(isInternal(s), false);
+  markInternal(s);
+  assert.equal(isInternal(s), true);
+});

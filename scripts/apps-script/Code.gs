@@ -10,6 +10,8 @@ const PROJECT = 'gatitasxxx-18-76d1d';
 const MEASUREMENT_ID = 'G-LPQNWFN2T1';
 const SITE = 'https://gatitasxxx-18.web.app';
 const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com', 'aeelenmirandagtz@gmail.com'];
+// Cuentas del equipo: no cuentan como suscriptores.
+const OWN_EMAILS = ['murrieta.filipo@gmail.com', 'fdealbam@gmail.com'];
 const HOUR = 8; // hora del envío (zona horaria de appsscript.json)
 
 /** Ejecuta esto una vez: crea el disparador diario y manda el primer reporte. */
@@ -118,19 +120,18 @@ function readRecipients_() {
   return list.length ? list : DEFAULT_RECIPIENTS;
 }
 function countSubscribers_() {
-  const count = (body) => {
-    const res = UrlFetchApp.fetch(`${FS}:runAggregationQuery`, {
-      method: 'post', contentType: 'application/json', headers: headers_(), muteHttpExceptions: true, payload: JSON.stringify(body),
-    });
-    if (res.getResponseCode() >= 300) return null;
-    const r = JSON.parse(res.getContentText())[0];
-    return Number(r && r.result && r.result.aggregateFields && r.result.aggregateFields.n && r.result.aggregateFields.n.integerValue) || 0;
-  };
-  const query = (where) => ({ structuredAggregationQuery: { aggregations: [{ alias: 'n', count: {} }], structuredQuery: Object.assign({ from: [{ collectionId: 'subscribers' }] }, where ? { where } : {}) } });
-  const since = new Date(Date.now() - 864e5).toISOString();
+  // Lee correo y fecha de cada suscripción y cuenta sin las cuentas del equipo.
+  const res = UrlFetchApp.fetch(`${FS}:runQuery`, {
+    method: 'post', contentType: 'application/json', headers: headers_(), muteHttpExceptions: true,
+    payload: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'subscribers' }], select: { fields: [{ fieldPath: 'email' }, { fieldPath: 'createdAt' }] } } }),
+  });
+  if (res.getResponseCode() >= 300) return { total: null, last24h: null };
+  const since = Date.now() - 864e5;
+  const rows = JSON.parse(res.getContentText()).filter((r) => r.document).map((r) => r.document.fields || {})
+    .filter((f) => !OWN_EMAILS.includes(String((f.email || {}).stringValue || '').toLowerCase()));
   return {
-    total: count(query()),
-    last24h: count(query({ fieldFilter: { field: { fieldPath: 'createdAt' }, op: 'GREATER_THAN_OR_EQUAL', value: { timestampValue: since } } })),
+    total: rows.length,
+    last24h: rows.filter((f) => f.createdAt && Date.parse(f.createdAt.timestampValue) >= since).length,
   };
 }
 

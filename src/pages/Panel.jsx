@@ -4,6 +4,7 @@ import { signInGoogle, signOutUser, useAuth } from '../lib/auth.js';
 import { isAdmin, loadList, removeSubscriber, summarize, toCsv } from '../lib/subscribe.js';
 import { DEFAULT_RECIPIENTS, affiliateStatus, guideList, loadMembers, loadVisits, memberStats, saveRecipients } from '../lib/admin.js';
 import { SITE } from '../config/site.js';
+import { isOwn, markInternal } from '../lib/analytics.js';
 
 const TABS = ['resumen', 'visitas', 'subs', 'users', 'guides', 'aff'];
 const PROJECT = 'gatitasxxx-18-76d1d';
@@ -35,11 +36,12 @@ export default function Panel({ page, lang }) {
 
   const load = useCallback(() => {
     setError(false);
-    loadList().then(setData).catch(() => setError(true));
-    loadMembers().then(setMembers).catch(() => setMembers([]));
+    // Sin las cuentas del equipo (OWN_EMAILS) en los conteos.
+    loadList().then((d) => setData({ ...d, subscribers: d.subscribers.filter((r) => !isOwn(r.email)) })).catch(() => setError(true));
+    loadMembers().then((list) => setMembers(list.filter((r) => !isOwn(r.email)))).catch(() => setMembers([]));
     loadVisits().then((v) => { setVisits(v || { data: null }); setMailList((v?.recipients || DEFAULT_RECIPIENTS).join('\n')); }).catch(() => setVisits({ data: null }));
   }, []);
-  useEffect(() => { if (admin) load(); }, [admin, load]);
+  useEffect(() => { if (admin) { markInternal(); load(); } }, [admin, load]);
   const m = useMemo(() => (data ? summarize(data.subscribers, data.unsubscribes) : null), [data]);
   const u = useMemo(() => (members ? memberStats(members) : null), [members]);
   const aff = useMemo(() => affiliateStatus(), []);

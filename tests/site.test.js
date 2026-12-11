@@ -210,3 +210,10 @@ test('analytics: ID válido y consentimiento guardado', async () => {
   assert.equal(readConsent(s), null);
   assert.deepEqual(Object.keys(UI.en.cookies).sort(), Object.keys(UI.es.cookies).sort());
 });
+
+test('reporte diario: destinatarios limpios y sin repetir', async () => {
+  const { cleanRecipients } = await import('../src/lib/admin.js');
+  assert.deepEqual(cleanRecipients([' FDealbam@gmail.com ', 'fdealbam@gmail.com', 'malo', '', 'otra@correo.mx']), ['fdealbam@gmail.com', 'otra@correo.mx']);
+  assert.equal(cleanRecipients(Array.from({ length: 15 }, (_, i) => `a${i}@b.mx`)).length, 10);
+  assert.ok(UI.es.panel.tabs.visitas && UI.en.panel.tabs.visitas);
+});

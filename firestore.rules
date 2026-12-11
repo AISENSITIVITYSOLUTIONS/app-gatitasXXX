@@ -51,6 +51,16 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // Visitas de Google Analytics (las escribe el script diario con la cuenta dueña del
+    // proyecto, que no pasa por estas reglas) y destinatarios del correo diario.
+    match /stats/{id} {
+      allow read: if isAdmin();
+      allow write: if isAdmin() && id == 'config'
+        && request.resource.data.keys().hasOnly(['recipients'])
+        && request.resource.data.recipients is list
+        && request.resource.data.recipients.size() <= 10;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

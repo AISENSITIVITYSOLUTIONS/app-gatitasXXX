@@ -5,6 +5,7 @@ import { UserIcon } from './Icons.jsx';
 import { openAuth } from './AuthModal.jsx';
 import { plansPath } from '../routes.js';
 import { PLANS_ENABLED } from '../config/plans.js';
+import { usePremium } from '../lib/premium.js';
 
 // «Iniciar sesión» y «Regístrate» abren la ventana de cuentas de GatitasXXX.
 // Con la sesión iniciada se ve «Mi cuenta» con cerrar sesión y eliminar la cuenta.
@@ -12,6 +13,7 @@ export default function AccountButtons({ lang }) {
   const ui = t(lang);
   const a = ui.auth;
   const { user } = useAuth();
+  const { access } = usePremium();
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [note, setNote] = useState('');
@@ -40,6 +42,7 @@ export default function AccountButtons({ lang }) {
   return <div className="account" ref={box}>
     <button type="button" className="login-btn is-in" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
       <UserIcon /><span className="login-label">{a.account}</span>
+      {access.active && <span className="premium-badge">{ui.plans.badge}</span>}
     </button>
     {open && <div className="login-panel" id={panelId} role="dialog" aria-label={a.account}>
       <div className="login-head"><b>{a.account}</b>

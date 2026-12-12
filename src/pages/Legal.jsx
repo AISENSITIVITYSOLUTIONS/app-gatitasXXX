@@ -1,10 +1,13 @@
 import { SITE } from '../config/site.js';
+import { PLANS_ENABLED } from '../config/plans.js';
 import { legalPagesIn, HOME } from '../routes.js';
 import { t } from '../i18n.js';
 import { BODIES_EN } from './LegalEn.jsx';
 import { CookieSettingsButton } from '../components/CookieNotice.jsx';
 
 const Mail = () => <b>{SITE.contactEmail}</b>;
+// Con los planes Premium activos se agrega la sección 4 y las siguientes se recorren.
+const n = (k) => k + (PLANS_ENABLED ? 1 : 0);
 
 function Terminos() {
   return <>
@@ -15,15 +18,19 @@ function Terminos() {
     <p>{SITE.name} es un directorio que muestra widgets, banners y enlaces de afiliado proporcionados por programas de terceros (como Stripcash/Stripchat, CrakRevenue y TubeProfit). {SITE.name} no produce, aloja, transmite ni almacena videos, imágenes ni transmisiones en vivo: todo ese contenido se sirve desde los servidores de cada proveedor, bajo sus propios términos, políticas y verificaciones.</p>
     <h2>3. Enlaces de afiliado</h2>
     <p>Algunos enlaces y widgets son de afiliado: si te registras o compras en un sitio de terceros, {SITE.name} puede recibir una comisión, sin costo adicional para ti. Cualquier pago, suscripción o reembolso se gestiona directamente con ese tercero.</p>
-    <h2>4. Tu cuenta</h2>
+    {PLANS_ENABLED && <>
+      <h2>4. Planes Premium y pagos</h2>
+      <p>{SITE.name} ofrece planes Premium opcionales (1 semana por 29 MXN, 1 mes por 49 MXN o 6 meses por 200 MXN) para cuentas registradas. Se pagan por transferencia SPEI o depósito en efectivo en OXXO a la cuenta que se muestra en la página de planes, escribiendo el concepto indicado. {SITE.name} no pide ni guarda datos de tarjetas. El acceso se activa cuando confirmamos el depósito, normalmente el mismo día. Cada plan es un pago único sin renovación automática y el acceso dura el periodo pagado. Si no podemos identificar o confirmar un pago, lo devolvemos a la cuenta de origen. Para aclaraciones o reembolsos escríbenos a <Mail />.</p>
+    </>}
+    <h2>{n(4)}. Tu cuenta</h2>
     <p>Algunas secciones, como «Videos», piden una cuenta gratuita de {SITE.name}. Al crearla confirmas de nuevo que eres mayor de edad. Eres responsable de mantener tu contraseña en secreto y de no compartir la cuenta. Podemos suspender o borrar cuentas que incumplan estos términos. Puedes eliminar tu cuenta cuando quieras desde «Mi cuenta». La cuenta de {SITE.name} es distinta de las cuentas que abras en los sitios de terceros.</p>
-    <h2>5. Uso aceptable</h2>
+    <h2>{n(5)}. Uso aceptable</h2>
     <p>No puedes usar el sitio para fines ilegales, intentar vulnerar su seguridad, extraer su contenido de forma automatizada ni facilitar el acceso a menores. {SITE.name} tiene tolerancia cero con el material de abuso sexual infantil y con el contenido no consentido; reporta cualquier caso en <a href="/reportar/">Reportar contenido</a>.</p>
-    <h2>6. Sin garantías y limitación de responsabilidad</h2>
+    <h2>{n(6)}. Sin garantías y limitación de responsabilidad</h2>
     <p>El sitio se ofrece «tal cual». {SITE.name} no controla ni garantiza el contenido, la disponibilidad o las prácticas de los sitios de terceros y no responde por daños derivados de su uso, en la medida que lo permita la ley aplicable.</p>
-    <h2>7. Cambios</h2>
+    <h2>{n(7)}. Cambios</h2>
     <p>Podemos modificar estos términos; la versión vigente es la publicada en esta página.</p>
-    <h2>8. Contacto</h2>
+    <h2>{n(8)}. Contacto</h2>
     <p>Dudas sobre estos términos: <Mail />.</p>
   </>;
 }
@@ -43,6 +50,7 @@ function Privacidad() {
     <p>Si te suscribes al boletín guardamos tu correo electrónico, el idioma, la página desde la que te suscribiste y la fecha. Solo lo hacemos si marcas la casilla en la que confirmas que eres mayor de edad y aceptas recibir correos (tu consentimiento expreso). Lo usamos únicamente para enviarte novedades de {SITE.name}, como máximo un correo por semana, y para contar cuántas personas se suscriben. No lo vendemos ni lo compartimos con los programas de afiliados. Se guarda en Cloud Firestore, un servicio de Google LLC con servidores en Estados Unidos y otros países.</p>
     <p>Puedes darte de baja cuando quieras con el enlace «Darme de baja» que aparece al suscribirte y en cada correo, o escribiendo a <Mail />. Al darte de baja borramos tu correo de la lista; solo conservamos un conteo anónimo de bajas, sin ningún dato tuyo.</p>
     <p>El servicio de alojamiento registra de forma técnica datos como la dirección IP y el navegador para entregar las páginas y protegerlas contra abusos, conforme a sus propias políticas.</p>
+    {PLANS_ENABLED && <p>Si compras un plan Premium guardamos tu orden (plan, monto, concepto, método de pago, la clave de rastreo o folio y la foto del comprobante que subas) para confirmar el depósito y activar tu acceso. Solo el administrador la ve. La guardamos mientras tengas cuenta y el tiempo que exijan las leyes fiscales.</p>}
     <h2>Lo que guardan terceros</h2>
     <p>Los widgets, banners y enlaces de afiliado se cargan desde los servidores de cada programa (Stripchat/Stripcash, CrakRevenue, TubeProfit u otros). Esos terceros pueden usar cookies y tecnologías similares para medir visitas, atribuir comisiones y mostrar contenido. Lo que hagan con tus datos se rige por sus propios avisos de privacidad, que te recomendamos leer antes de registrarte con ellos.</p>
     <h2>Tus derechos</h2>

@@ -25,14 +25,14 @@ export const UI = {
     intro: {
       eyebrow: 'Solo adultos · 18+',
       title: ['Lo que se te antoje,', 'cuando se te antoje.'],
-      stats: (n) => [[n, 'videos nuevos'], ['3', 'sitios de videos'], ['6', 'sitios de cámaras'], ['Gratis', 'para mirar']],
+      stats: (n, sites) => [[n, 'videos nuevos'], [sites, 'sitios de videos'], ['+30', 'modelos en vivo'], ['Gratis', 'para mirar']],
       jump: [['videos', 'Videos'], ['en-vivo', 'En vivo'], ['ofertas', 'Citas, IA y juegos']],
     },
     wall: {
       filter: 'Filtrar por sitio', all: 'Todos',
       lockedHint: 'Los avances y los videos completos son gratis con tu cuenta.',
       unlock: 'Crear cuenta gratis', tileLocked: 'Gratis con registro',
-      watch: (n) => `Ver en ${n}`, more: 'Miles de videos más en',
+      watch: (n) => `Ver en ${n}`, more: 'Miles de videos más en', showMore: 'Ver más videos',
     },
     cams: { label: 'Sitios de cámaras en vivo', live: 'En vivo', enter: 'Entrar' },
     slotFrameTitle: (n) => `${n}: contenido de afiliado`,
@@ -200,14 +200,14 @@ export const UI = {
     intro: {
       eyebrow: 'Adults only · 18+',
       title: ['Whatever you crave,', 'whenever you want.'],
-      stats: (n) => [[n, 'new videos'], ['3', 'video sites'], ['6', 'cam sites'], ['Free', 'to watch']],
+      stats: (n, sites) => [[n, 'new videos'], [sites, 'video sites'], ['30+', 'live models'], ['Free', 'to watch']],
       jump: [['videos', 'Videos'], ['en-vivo', 'Live'], ['ofertas', 'Dating, AI & games']],
     },
     wall: {
       filter: 'Filter by site', all: 'All',
       lockedHint: 'Previews and full videos are free with your account.',
       unlock: 'Create free account', tileLocked: 'Free with sign-up',
-      watch: (n) => `Watch on ${n}`, more: 'Thousands more videos on',
+      watch: (n) => `Watch on ${n}`, more: 'Thousands more videos on', showMore: 'Show more videos',
     },
     cams: { label: 'Live cam sites', live: 'Live', enter: 'Enter' },
     slotFrameTitle: (n) => `${n}: affiliate content`,

@@ -22,14 +22,14 @@ export const AFFILIATES = [
       eyebrow: '01 — Videos',
       nav: 'Videos',
       title: ['Lo más', 'nuevo.'],
-      description: 'Videos nuevos de Winporn, HD21 y YepTube. Pasa el cursor para ver el avance y toca para verlo completo.',
+      description: 'Videos nuevos de seis sitios. Pasa el cursor para ver el avance y toca para verlo completo.',
       cta: 'Ver videos',
     },
     en: {
       eyebrow: '01 — Videos',
       nav: 'Videos',
       title: ['Just', 'added.'],
-      description: 'New videos from Winporn, HD21 and YepTube. Hover to preview, tap to watch the full video.',
+      description: 'New videos from six sites. Hover to preview, tap to watch the full video.',
       cta: 'Watch videos',
     },
     // Muestra las etiquetas de VIDEO_SITES en esta sección.
@@ -159,6 +159,15 @@ export const VIDEO_SITES = [
     link: '', image: '', widgetUrl: '', adCode: '' },
   { id: 'yeptube', name: 'YepTube', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.yeptube.com/',
     es: { tag: 'Videos amateur', line: 'Videos subidos por adultos' }, en: { tag: 'Amateur videos', line: 'Videos uploaded by adults' },
+    link: '', image: '', widgetUrl: '', adCode: '' },
+  { id: 'proporn', name: 'ProPorn', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.proporn.com/',
+    es: { tag: 'Videos de estudio', line: 'Producciones profesionales en HD' }, en: { tag: 'Studio videos', line: 'Professional HD productions' },
+    link: '', image: '', widgetUrl: '', adCode: '' },
+  { id: 'vivatube', name: 'VivaTube', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.vivatube.com/',
+    es: { tag: 'De todo', line: 'Videos variados cada día' }, en: { tag: 'A bit of everything', line: 'Fresh videos every day' },
+    link: '', image: '', widgetUrl: '', adCode: '' },
+  { id: 'tubeon', name: 'TubeOn', program: 'TubeProfit', kind: 'videos', loginUrl: 'https://www.tubeon.com/',
+    es: { tag: 'Lo más nuevo', line: 'Videos recién subidos' }, en: { tag: 'Newest', line: 'Just-uploaded videos' },
     link: '', image: '', widgetUrl: '', adCode: '' },
 ];
 

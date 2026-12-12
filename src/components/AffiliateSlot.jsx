@@ -27,9 +27,9 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
       <p>{text.description}</p>
     </div>
     {slot.offers === 'videos' ? <VideoWall lang={lang} />
-      : slot.offers === 'cams' ? <CamStrip lang={lang} />
+      : slot.offers === 'cams' ? null
       : slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
-    {frame && <div className="slot-frame" data-reveal style={{ '--slot-h': `${slot.height}px` }}>
+    {frame && <div className={`slot-frame ${compact ? 'is-live' : ''}`} {...(compact ? {} : { 'data-reveal': true })} style={{ '--slot-h': `${slot.height}px` }}>
       <iframe
         src={frame}
         title={ui.slotFrameTitle(slot.network)}
@@ -40,6 +40,7 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
           : 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms'}
       />
     </div>}
+    {slot.offers === 'cams' && <CamStrip lang={lang} />}
     {link && <div className="slot-cta" data-reveal>
       <a className="button button-primary" href={link} target="_blank" rel="sponsored nofollow noopener">{text.cta} <SparkIcon /></a>
       <span className="slot-note">{ui.slotNote(slot.network)}</span>

@@ -63,9 +63,10 @@ export const AFFILIATES = [
     offers: 'cams',
     signup: 'https://stripcash.com/',
     link: 'https://go.whitetrafsa.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540',
-    widgetUrl: '',
+    // Widget oficial «Universal» de Stripcash (Ad Creatives Builder): modelos en vivo.
+    widgetUrl: 'https://creative.whitetrafsa.com/widgets/v4/Universal?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540&tag=girls',
     adCode: '',
-    height: 640,
+    height: 560,
   },
   {
     id: 'crakrevenue',

@@ -10,11 +10,11 @@ export const PAY_REF = 'GatitasXXX';
 
 // Cuenta que recibe los pagos. Se muestra tal cual en /planes/ a quien ya eligió un plan.
 export const BANK = {
-  holder: '',  // Nombre del titular como aparece en el banco.
-  bank: '',    // Banco de la CLABE (p. ej. BBVA).
-  clabe: '',   // CLABE de 18 dígitos para SPEI.
-  card: '',    // Tarjeta de débito de 16 dígitos para depósitos en OXXO (vacío = sin OXXO).
-  cardBank: '', // Banco de la tarjeta, si es otro.
+  holder: 'FELIPE DE JESUS DE ALBA MURRIETA',  // Nombre del titular como aparece en el banco.
+  bank: 'BBVA',    // Banco de la CLABE (p. ej. BBVA).
+  clabe: '012180029908948263',   // CLABE de 18 dígitos para SPEI.
+  card: '4152314622060971',    // Tarjeta de débito de 16 dígitos para depósitos en OXXO (vacío = sin OXXO).
+  cardBank: 'BBVA', // Banco de la tarjeta, si es otro.
 };
 
 // days = duración del acceso. amount = pesos que se depositan.

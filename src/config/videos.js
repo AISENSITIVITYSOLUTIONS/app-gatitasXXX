@@ -41,3 +41,12 @@ export function videosFor(siteId) {
     trailer: `https://${feed.pics}/media/videos/tmb/${id}/${id}.mp4`,
   }));
 }
+
+// Catálogo de la portada: los videos de todos los sitios intercalados (uno de cada sitio
+// por turno), cada uno con el id del sitio. `only` limita a un sitio.
+export function catalog(siteIds, only = '') {
+  const lists = siteIds.filter((s) => !only || s === only).map((s) => videosFor(s).map((v) => ({ ...v, site: s })));
+  const out = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) out.push(l[i]);
+  return out;
+}

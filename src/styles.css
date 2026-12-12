@@ -393,3 +393,93 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 .panel-proof img{max-width:100%;max-height:100%;border-radius:10px}
 @media (max-width:560px){.pay-row{grid-template-columns:1fr}}
 @media (max-width:640px){.login-btn{position:relative}.premium-badge{position:absolute;top:-3px;right:-3px;width:12px;height:12px;margin:0;padding:0;font-size:0;border:2px solid var(--ink)}}
+
+/* Portada directa: franja corta + catálogo de videos + cámaras */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px 40px;padding:clamp(22px,4vh,40px) clamp(16px,6vw,96px) 0}
+.intro h1{font-size:clamp(30px,3.4vw,50px);line-height:1.02;margin-top:12px}
+.intro-stats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.intro-stats li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.02)}
+.intro-stats b{color:var(--paper);font-weight:800}
+.intro-jump{grid-column:1/-1;display:none}
+.slot.is-compact{padding-top:clamp(22px,4vh,40px);padding-bottom:clamp(28px,5vh,56px)}
+.slot.is-compact .section-heading{align-items:center}
+.slot.is-compact .section-heading h2{font-size:clamp(26px,2.6vw,38px);margin-top:8px}
+.slot.is-compact .section-heading h2 br{display:none}
+.slot.is-compact .section-heading h2 em{margin-left:.25em}
+.slot.is-compact .offers-note{margin-top:14px}
+
+.wall{margin-top:22px}
+.wall-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
+.wall-chips{display:flex;gap:8px;flex-wrap:wrap}
+.wall-chips button{min-height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--soft);font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.wall-chips button:hover{border-color:var(--gold-2);color:var(--paper)}
+.wall-chips button.is-on{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.wall-chips small{margin-left:4px;font-size:11px;opacity:.6}
+.wall-unlock{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.wall-unlock>span{display:inline-flex;align-items:center;gap:8px}
+.wall-unlock svg{width:16px;height:16px;fill:none;stroke:var(--gold-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wall-unlock .button{min-height:40px;padding:0 18px}
+.wall-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row dense;gap:10px}
+.wall-grid li{min-width:0}
+.wall-grid li.is-big{grid-column:span 2;grid-row:span 2}
+.wall-tile{position:relative;display:block;width:100%;height:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.is-big .wall-tile{aspect-ratio:auto;min-height:100%}
+.wall-tile:hover,.wall-tile:focus-visible{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 18px 40px -18px rgba(239,95,130,.6)}
+.wall-tile img,.wall-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),opacity .25s}
+.wall-tile video{opacity:0}
+.wall-tile video[autoplay],.wall-tile:hover video,.wall-tile:focus-visible video{opacity:1}
+.wall-tile:hover img{transform:scale(1.05)}
+.wall-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))}
+.wall-site{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:999px;background:rgba(12,10,11,.72);backdrop-filter:blur(6px);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.wall-len{position:absolute;right:8px;bottom:8px;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.75);font-size:11px;font-weight:700}
+.wall-hover{position:absolute;left:50%;top:50%;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(12,10,11,.8);backdrop-filter:blur(8px);font-size:12px;font-weight:800;white-space:nowrap;opacity:0;transform:translate(-50%,-40%);transition:opacity .2s,transform .25s var(--ease)}
+.wall-hover svg{width:15px;height:15px;fill:none;stroke:var(--gold-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wall-hover svg path[d^="M8 5.5"]{fill:var(--gold-2);stroke:none}
+.wall-tile:hover .wall-hover,.wall-tile:focus-visible .wall-hover{opacity:1;transform:translate(-50%,-50%)}
+.is-big .wall-site{font-size:11px;left:12px;bottom:12px}.is-big .wall-len{right:12px;bottom:12px;font-size:12px}
+.wall-more{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
+.wall-more a{color:var(--gold-2);font-weight:700}
+.wall-more a:hover{text-decoration:underline}
+
+.cam-strip{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.cam{position:relative;display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18px 40px -18px rgba(239,95,130,.6)}
+.cam.is-disabled{opacity:.7}
+.cam-cover{position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden}
+.cam-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam-cover b{position:relative;font:italic 400 clamp(20px,1.8vw,28px)/1 var(--serif);letter-spacing:-.02em;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.cam-cover::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.08),transparent 30%);animation:cam-spin 9s linear infinite}
+@keyframes cam-spin{to{transform:rotate(1turn)}}
+.hue-0{background:radial-gradient(90% 90% at 30% 20%,#ff5f8f,transparent 60%),linear-gradient(150deg,#5a0f2c,#14080d)}
+.hue-1{background:radial-gradient(90% 90% at 70% 20%,#ff8a5f,transparent 60%),linear-gradient(150deg,#5a240f,#140b08)}
+.hue-2{background:radial-gradient(90% 90% at 30% 80%,#f2c14e,transparent 60%),linear-gradient(150deg,#4a3410,#120e07)}
+.hue-3{background:radial-gradient(90% 90% at 70% 70%,#c45fff,transparent 60%),linear-gradient(150deg,#33104a,#0e0814)}
+.hue-4{background:radial-gradient(90% 90% at 50% 10%,#5fd0ff,transparent 60%),linear-gradient(150deg,#0f3a4a,#081014)}
+.hue-5{background:radial-gradient(90% 90% at 20% 30%,#ff5fd2,transparent 60%),linear-gradient(150deg,#4a0f3e,#140811)}
+.cam-live{position:absolute;top:8px;left:8px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:rgba(12,10,11,.72);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cam-live i{width:7px;height:7px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 0 rgba(255,59,92,.7);animation:cam-pulse 1.6s infinite}
+@keyframes cam-pulse{70%{box-shadow:0 0 0 7px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+.cam-text{display:grid;gap:3px;padding:10px 12px 34px;font-size:12px;color:var(--muted)}
+.cam-go{position:absolute;left:12px;bottom:10px;font-size:11px;font-weight:800;color:var(--gold-2)}
+
+@media (max-width:1100px){.wall-grid,.cam-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .intro{grid-template-columns:1fr;padding-top:18px}
+  .intro-stats li{padding:6px 10px;font-size:11px}
+  .intro-stats li:last-child{display:none}
+  .wall-grid,.cam-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .wall-grid li.is-big:not(:first-child){grid-column:auto;grid-row:auto}
+  .is-big:not(:first-child) .wall-tile{aspect-ratio:4/3}
+  .wall-hover{display:none}
+  .slot.is-compact .section-heading>p{display:none}
+  .wall-unlock{font-size:12px}
+}
+@media (max-width:640px){.wall-grid li:last-child{display:none}}
+@media (max-width:640px){
+  .wall-grid li.is-big:first-child .wall-tile{aspect-ratio:4/3}
+  .wall-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}
+  .wall-chips button{flex:none;min-height:34px;padding:0 14px}
+  .intro h1{font-size:28px}
+  .intro-stats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .intro-stats li{flex:none}
+}

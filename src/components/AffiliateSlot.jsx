@@ -3,7 +3,7 @@ import { t } from '../i18n.js';
 import { SparkIcon } from './Icons.jsx';
 import OfferGrid from './OfferGrid.jsx';
 import VideoWall from './VideoWall.jsx';
-import CamStrip from './CamStrip.jsx';
+import LiveCams from './LiveCams.jsx';
 import { usePremium } from '../lib/premium.js';
 
 // Un espacio de afiliado: widget (iframe) o código aislado, más un botón de enlace.
@@ -15,7 +15,7 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
   const { link, sandboxed, empty } = mode;
   // Premium = sin banners: se ocultan los widgets y códigos de anuncio (los enlaces y videos se quedan).
   const { access } = usePremium();
-  const frame = access.active ? '' : mode.frame;
+  const frame = access.active || slot.offers === 'cams' ? '' : mode.frame;
   // Videos y cámaras van arriba con un encabezado corto: el contenido manda.
   const compact = slot.offers === 'videos' || slot.offers === 'cams';
   return <section className={`slot section-wrap ${compact ? 'is-compact' : ''}`} id={slot.anchor} aria-labelledby={`${slot.id}-title`}>
@@ -27,7 +27,7 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
       <p>{text.description}</p>
     </div>
     {slot.offers === 'videos' ? <VideoWall lang={lang} />
-      : slot.offers === 'cams' ? null
+      : slot.offers === 'cams' ? <LiveCams slot={slot} lang={lang} />
       : slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
     {frame && <div className={`slot-frame ${compact ? 'is-live' : ''}`} {...(compact ? {} : { 'data-reveal': true })} style={{ '--slot-h': `${slot.height}px` }}>
       <iframe
@@ -40,8 +40,7 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
           : 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms'}
       />
     </div>}
-    {slot.offers === 'cams' && <CamStrip lang={lang} />}
-    {link && <div className="slot-cta" data-reveal>
+    {link && slot.offers !== 'cams' && <div className="slot-cta" data-reveal>
       <a className="button button-primary" href={link} target="_blank" rel="sponsored nofollow noopener">{text.cta} <SparkIcon /></a>
       <span className="slot-note">{ui.slotNote(slot.network)}</span>
     </div>}

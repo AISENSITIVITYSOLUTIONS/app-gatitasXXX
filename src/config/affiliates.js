@@ -59,7 +59,7 @@ export const AFFILIATES = [
       description: 'Adult models streaming right now on the biggest cam sites. Watching is free.',
       cta: 'Watch live cams',
     },
-    // Muestra los sitios de cámaras de OFFERS (kind: 'cams') en esta sección.
+    // Sección de modelos en vivo: el widget Universal con botones de categoría (LIVE_TAGS).
     offers: 'cams',
     signup: 'https://stripcash.com/',
     link: 'https://go.whitetrafsa.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540',
@@ -96,6 +96,34 @@ export const AFFILIATES = [
     height: 300,
   },
 ];
+
+// Categorías de la sección «En vivo». `tag` es la categoría de Stripchat que usan el widget
+// Universal (parámetro tag) y el enlace de afiliado /api/goToTheTag del Links Builder de Stripcash.
+// Nunca agregues categorías de edad joven (Teen 18+, Young 22+).
+export const LIVE_TAGS = [
+  { tag: 'girls', es: 'Todas', en: 'All' },
+  { tag: 'girls/latin', es: 'Latinas', en: 'Latinas' },
+  { tag: 'girls/milfs', es: 'MILF', en: 'MILF' },
+  { tag: 'girls/big-tits', es: 'Pechos grandes', en: 'Big tits' },
+  { tag: 'girls/big-ass', es: 'Traseros', en: 'Big ass' },
+  { tag: 'girls/curvy', es: 'Curvy', en: 'Curvy' },
+  { tag: 'girls/mature', es: 'Maduras', en: 'Mature' },
+  { tag: 'girls/asian', es: 'Asiáticas', en: 'Asian' },
+  { tag: 'girls/ebony', es: 'Ébano', en: 'Ebony' },
+];
+
+// Direcciones del widget y del enlace de afiliado para una categoría.
+export function liveUrls(slot, tag) {
+  const out = { frame: '', link: '' };
+  try {
+    const w = new URL(slot.widgetUrl);
+    w.searchParams.set('tag', tag);
+    out.frame = w.toString();
+    const userId = w.searchParams.get('userId');
+    if (userId) out.link = `https://go.whitetrafsa.com/api/goToTheTag?tag=${encodeURIComponent(tag)}&userId=${userId}`;
+  } catch { /* sin widget */ }
+  return out;
+}
 
 // Textos del espacio en un idioma.
 export const slotText = (slot, lang = 'es') => slot[lang] || slot.es;

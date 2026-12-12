@@ -485,3 +485,4 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 }
 .slot-frame.is-live{margin-top:22px}
 @media (max-width:640px){.slot-frame.is-live iframe{height:min(var(--slot-h,480px),70svh)}}
+.wall-load{display:flex;justify-content:center;margin-top:18px}

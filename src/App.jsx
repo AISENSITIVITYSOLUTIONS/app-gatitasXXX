@@ -95,7 +95,7 @@ function Home({ lang }) {
         <h1>{ui.intro.title[0]} <em>{ui.intro.title[1]}</em></h1>
       </div>
       <ul className="intro-stats">
-        {ui.intro.stats(total).map(([n, label]) => <li key={label}><b>{n}</b> {label}</li>)}
+        {ui.intro.stats(total, String(VIDEO_SITES.length)).map(([n, label]) => <li key={label}><b>{n}</b> {label}</li>)}
       </ul>
       <nav className="intro-jump" aria-label={ui.mainNav}>
         {ui.intro.jump.map(([anchor, label]) => <a key={anchor} href={`#${anchor}`}>{label} <span aria-hidden="true">↓</span></a>)}

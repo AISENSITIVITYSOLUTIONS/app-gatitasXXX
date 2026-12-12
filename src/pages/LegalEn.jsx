@@ -38,6 +38,7 @@ function Privacy() {
     <p>{SITE.operator} is responsible for the data generated when you use {SITE.name}. Contact: <Mail />.</p>
     <h2>What we store</h2>
     <p>{SITE.name} stores in your browser (local storage) the date you confirmed you are an adult, so it does not ask again for {SITE.ageGateDays} days, and your choice about analytics cookies. You can delete them by clearing this site’s data in your browser.</p>
+    <p>If you arrive from an ad, we keep only for the length of your visit (session storage) the campaign name and an anonymous click ID set by the ad network, to learn which ad worked. We load no ad-network pixels or cookies.</p>
     <h2>Visit measurement (Google Analytics)</h2>
     <p>Only if you click “Accept” in the cookie notice, we use Google Analytics 4, by Google LLC, to count visits in aggregate: how many people visit, which site or search engine they come from, which pages they see, approximate country or city, device type and whether they subscribe to the newsletter. Google Analytics uses cookies (such as _ga) and does not store your full IP address. We turn off Google signals and ad personalization, and we never send your email or any data that identifies you. If you do not accept, nothing from Google Analytics is loaded. Data is kept according to Google Analytics retention settings (14 months at most) and Google handles it under its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
     <p><CookieSettingsButton lang="en" /></p>

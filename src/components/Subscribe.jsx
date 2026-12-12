@@ -31,7 +31,7 @@ export default function Subscribe({ lang, source }) {
     } catch { setMsg({ error: true, text: s.error }); } finally { setBusy(false); }
   };
 
-  return <section className="subscribe section-wrap" aria-labelledby={`${id}-t`}>
+  return <section id="boletin" className="subscribe section-wrap" aria-labelledby={`${id}-t`}>
     <div className="subscribe-card">
       <div className="subscribe-copy">
         <span className="eyebrow">{s.eyebrow}</span>

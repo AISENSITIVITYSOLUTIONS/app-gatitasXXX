@@ -486,3 +486,23 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 .slot-frame.is-live{margin-top:22px}
 @media (max-width:640px){.slot-frame.is-live iframe{height:min(var(--slot-h,480px),70svh)}}
 .wall-load{display:flex;justify-content:center;margin-top:18px}
+
+/* Compartir, redes y barra del boletín */
+.share{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:28px}
+.share-title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.share-row{display:flex;gap:8px;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--paper);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.share-btn:hover,.share-btn:focus-visible{border-color:var(--gold-2);color:var(--gold-2)}
+.footer-follow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font-size:13px;color:var(--soft)}
+.footer-follow span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.footer-follow a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.footer-follow a:hover{color:var(--gold-2)}
+.nudge{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;width:min(640px,calc(100% - 24px));padding:12px 14px 12px 20px;border:1px solid var(--line-2);border-radius:18px;background:var(--ink-2);box-shadow:0 20px 50px -20px rgba(0,0,0,.8);animation:nudge-in .35s ease-out}
+.nudge p{margin:0;flex:1;font-size:14px;line-height:1.45;color:var(--soft)}
+.nudge p b{color:var(--paper)}
+.nudge .button{flex:none;text-decoration:none;min-height:40px;padding:0 16px;font-size:13px}
+.nudge-x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.nudge-x:hover{color:var(--paper)}
+@keyframes nudge-in{from{opacity:0;transform:translate(-50%,12px)}}
+@media (max-width:560px){.nudge{flex-wrap:wrap}.nudge p{flex-basis:calc(100% - 46px)}.nudge .button{flex:1;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.nudge{animation:none}}

@@ -1,7 +1,7 @@
 // Guías de texto (sin material explícito) para que los buscadores entiendan el sitio.
 // Se leen sin pasar la puerta de edad, igual que las páginas legales.
 // Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
-export const GUIDES_UPDATED = '2026-12-11';
+export const GUIDES_UPDATED = '2026-12-12';
 
 export const GUIDES_INDEX = {
   es: { path: '/guias/', title: 'Guías para adultos: cámaras en vivo, privacidad y sitios seguros',
@@ -205,6 +205,124 @@ export const GUIDES = [
         { h: 'Moderators and reports', p: [
           'Many rooms have moderators who delete messages and mute rule breakers. If you see something that looks illegal or non-consensual, use the platform\'s report button instead of arguing in chat.',
           'GatitasXXX only links to platforms that verify the age of every performer. Go to the home page to see the live cams available.',
+        ] },
+      ],
+    },
+  },
+  {
+    key: 'glosario',
+    es: {
+      path: '/guias/glosario-camaras-en-vivo/',
+      title: 'Glosario de cámaras en vivo: tokens, privados, metas y más',
+      description: 'Qué significan tokens, menú de propinas, meta, show privado, espía, ticket show y otras palabras que verás en los sitios de cámaras en vivo para adultos.',
+      sections: [
+        { p: ['Si es tu primera vez en un sitio de cámaras en vivo, el chat puede parecer otro idioma. Este glosario reúne las palabras que más se repiten para que entiendas qué pasa en la sala desde el primer minuto.'] },
+        { h: 'Dinero y propinas', list: true, p: [
+          'Tokens: la moneda interna del sitio. Se compran por paquetes y sirven para dejar propinas o pagar shows. El precio de cada token cambia según el paquete.',
+          'Propina (tip): tokens que envías a quien transmite. Suelen activar una reacción o una acción del menú.',
+          'Menú de propinas (tip menu): la lista de precios de la sala. Dice qué hace quien transmite con cada cantidad de tokens.',
+          'Meta (goal): una cantidad de tokens que la sala junta entre todos para desbloquear algo anunciado de antemano.',
+        ] },
+        { h: 'Tipos de show', list: true, p: [
+          'Sala pública: abierta a todos y gratis para mirar. Es donde empieza casi todo.',
+          'Show privado: una sesión solo para ti que se cobra por minuto. El precio aparece antes de entrar.',
+          'Espía (spy): mirar un privado ajeno por una tarifa menor, sin poder escribir.',
+          'Ticket show o show grupal: un show con boleto de precio fijo o que arranca cuando se junta cierto número de personas.',
+          'Cam2cam: cuando el usuario también activa su cámara. Es opcional y siempre lo decides tú.',
+        ] },
+        { h: 'Chat y comunidad', list: true, p: [
+          'Moderador (mod): persona de confianza que cuida el chat, borra mensajes y silencia a quien rompe las reglas.',
+          'Tema de la sala: el texto fijo arriba del chat con las reglas y el plan del día.',
+          'Juguetes interactivos: dispositivos que reaccionan a las propinas; el menú explica cuántos tokens activan cada nivel.',
+          'Favoritos o seguir: guardar a una persona para que el sitio te avise cuando empiece a transmitir.',
+        ] },
+        { h: 'Dónde practicar', p: [
+          'Lo más fácil es mirar una sala pública sin registrarte y leer el chat unos minutos. Si quieres empezar con buen pie, lee también nuestra guía de etiqueta en el chat. En la portada de GatitasXXX encontrarás modelos en vivo de plataformas que verifican la edad de todas las personas que transmiten.',
+        ] },
+      ],
+    },
+    en: {
+      path: '/en/guides/live-cam-glossary/',
+      title: 'Live cam glossary: tokens, privates, goals and more',
+      description: 'What tokens, tip menu, goal, private show, spy, ticket show and other words mean on adult live cam sites.',
+      sections: [
+        { p: ['If it is your first time on a live cam site, the chat can look like another language. This glossary collects the words you will see most often so you understand what is going on in the room from minute one.'] },
+        { h: 'Money and tips', list: true, p: [
+          'Tokens: the site\'s internal currency. You buy them in packs and use them to tip or pay for shows. The price per token depends on the pack.',
+          'Tip: tokens you send to the performer. They usually trigger a reaction or an item from the menu.',
+          'Tip menu: the room\'s price list. It says what the performer does for each token amount.',
+          'Goal: an amount of tokens the room raises together to unlock something announced in advance.',
+        ] },
+        { h: 'Show types', list: true, p: [
+          'Public room: open to everyone and free to watch. Almost everything starts here.',
+          'Private show: a session just for you, charged by the minute. The price is shown before you enter.',
+          'Spy: watching someone else\'s private show for a lower rate, without typing.',
+          'Ticket or group show: a show with a fixed-price ticket, or one that starts once enough people join.',
+          'Cam2cam: when the user turns on their camera too. It is optional and always your call.',
+        ] },
+        { h: 'Chat and community', list: true, p: [
+          'Moderator (mod): a trusted person who looks after the chat, deletes messages and mutes rule breakers.',
+          'Room topic: the pinned text above the chat with the rules and the plan for the day.',
+          'Interactive toys: devices that react to tips; the menu explains how many tokens trigger each level.',
+          'Favorites or follow: saving a performer so the site tells you when they go live.',
+        ] },
+        { h: 'Where to practice', p: [
+          'The easiest way is to watch a public room without signing up and read the chat for a few minutes. To start on the right foot, read our chat etiquette guide too. On the GatitasXXX home page you will find live models from platforms that verify the age of every performer.',
+        ] },
+      ],
+    },
+  },
+  {
+    key: 'presupuesto',
+    es: {
+      path: '/guias/cuanto-cuestan-camaras-en-vivo/',
+      title: '¿Cuánto cuestan las cámaras en vivo? Cómo disfrutar sin gastar de más',
+      description: 'Qué se puede ver gratis en los sitios de cámaras para adultos, cuánto cuestan los tokens y los privados, y cómo fijar un presupuesto para no gastar de más.',
+      sections: [
+        { p: ['La pregunta más común antes de entrar a un sitio de cámaras en vivo es cuánto cuesta. La respuesta corta: mirar es gratis y solo pagas si decides interactuar. La respuesta útil está en saber dónde se va el dinero y cómo ponerle un límite desde el principio.'] },
+        { h: 'Lo que es gratis', p: [
+          'Las salas públicas se pueden mirar sin pagar y, en muchos sitios, sin cuenta. Con una cuenta gratuita normalmente puedes escribir en el chat, guardar favoritos y recibir avisos cuando alguien empieza a transmitir. Muchas personas usan las cámaras así durante meses sin gastar nada.',
+        ] },
+        { h: 'Dónde se gasta', list: true, p: [
+          'Paquetes de tokens: el paquete más grande suele dar más tokens por peso, pero también es el que más fácil se acaba. Empieza siempre por el más pequeño.',
+          'Propinas en la sala pública: son pequeñas, pero se suman rápido cuando hay metas y juegos en el chat.',
+          'Shows privados: se cobran por minuto, así que un privado largo es donde más se dispara el gasto. Mira la tarifa antes de entrar.',
+          'Membresías o suscripciones: algunos sitios ofrecen planes mensuales con ventajas. Revisa si se renuevan solas.',
+        ] },
+        { h: 'Cómo poner un límite', list: true, p: [
+          'Decide una cantidad al mes antes de entrar y trátala como el costo de una salida: cuando se acaba, se acabó.',
+          'Usa un método de pago con límite, como una tarjeta digital o de prepago, y desactiva la recompra automática de tokens.',
+          'Pon un temporizador cuando entres a un privado y sal cuando suene.',
+          'Si notas que gastas más de lo que planeaste o que te cuesta parar, tómate un descanso. La sala pública seguirá ahí, y gratis.',
+        ] },
+        { h: 'Empieza por lo gratis', p: [
+          'En la portada de GatitasXXX tienes videos gratis y modelos en vivo para mirar sin pagar. Si te animas a interactuar, revisa también nuestras guías de etiqueta y de privacidad.',
+        ] },
+      ],
+    },
+    en: {
+      path: '/en/guides/live-cam-costs/',
+      title: 'How much do live cams cost? Enjoy them without overspending',
+      description: 'What you can watch for free on adult cam sites, how much tokens and private shows cost, and how to set a budget so you do not overspend.',
+      sections: [
+        { p: ['The most common question before trying a live cam site is how much it costs. The short answer: watching is free and you only pay if you choose to interact. The useful answer is knowing where the money goes and how to set a limit from the start.'] },
+        { h: 'What is free', p: [
+          'Public rooms can be watched without paying and, on many sites, without an account. A free account usually lets you type in chat, save favorites and get alerts when someone goes live. Plenty of people use cams this way for months without spending anything.',
+        ] },
+        { h: 'Where the money goes', list: true, p: [
+          'Token packs: the biggest pack usually gives more tokens per dollar, but it is also the easiest to burn through. Always start with the smallest.',
+          'Public room tips: they are small, but they add up fast when there are goals and games in chat.',
+          'Private shows: charged by the minute, so a long private is where spending climbs fastest. Check the rate before you go in.',
+          'Memberships or subscriptions: some sites offer monthly plans with perks. Check whether they renew automatically.',
+        ] },
+        { h: 'How to set a limit', list: true, p: [
+          'Pick a monthly amount before you start and treat it like the cost of a night out: when it is gone, it is gone.',
+          'Use a payment method with a cap, such as a virtual or prepaid card, and turn off automatic token top-ups.',
+          'Set a timer when you go private and leave when it rings.',
+          'If you notice you spend more than planned or find it hard to stop, take a break. The public room will still be there, and free.',
+        ] },
+        { h: 'Start with the free stuff', p: [
+          'The GatitasXXX home page has free videos and live models to watch without paying. If you decide to interact, read our etiquette and privacy guides too.',
         ] },
       ],
     },

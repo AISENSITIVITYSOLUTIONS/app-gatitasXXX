@@ -55,8 +55,8 @@ test('versión en inglés: rutas, traducción de rutas y textos completos', () =
   assert.equal(translatePath('/terminos/', 'en'), '/en/terms/');
   assert.equal(translatePath('/en/report/', 'es'), '/reportar/');
   assert.equal(translatePath('/', 'en'), '/en/');
-  assert.equal(ALL_PATHS.length, 20);
-  assert.equal(new Set(ALL_PATHS).size, 20);
+  assert.equal(ALL_PATHS.length, 24);
+  assert.equal(new Set(ALL_PATHS).size, 24);
   // Toda clave de la interfaz existe en los dos idiomas.
   assert.deepEqual(Object.keys(UI.en).sort(), Object.keys(UI.es).sort());
   assert.deepEqual(Object.keys(UI.en.age).sort(), Object.keys(UI.es.age).sort());
@@ -227,4 +227,16 @@ test('cuentas del equipo fuera de los conteos y de Analytics', async () => {
   assert.equal(isInternal(s), false);
   markInternal(s);
   assert.equal(isInternal(s), true);
+});
+
+test('compartir: enlaces con UTM y solo redes https conocidas', async () => {
+  const { taggedUrl, shareLinks, socialLink } = await import('../src/lib/share.js');
+  assert.equal(taggedUrl('/guias/', 'x'), 'https://gatitasxxx-18.web.app/guias/?utm_source=x&utm_medium=share');
+  const links = shareLinks('/', 'Hola');
+  assert.deepEqual(links.map((l) => l.id), ['x', 'telegram', 'whatsapp']);
+  for (const l of links) assert.ok(l.href.startsWith('https://'));
+  assert.equal(socialLink('https://x.com/GatitasXXX18', 'x.com'), 'https://x.com/GatitasXXX18');
+  assert.equal(socialLink('', 't.me'), '');
+  assert.equal(socialLink('javascript:alert(1)', 't.me'), '');
+  assert.equal(socialLink('https://t.me/', 't.me'), '');
 });

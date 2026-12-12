@@ -5,7 +5,7 @@ import { isAdmin, loadList, removeSubscriber, summarize, toCsv } from '../lib/su
 import { DEFAULT_RECIPIENTS, affiliateStatus, guideList, loadMembers, loadVisits, memberStats, saveRecipients } from '../lib/admin.js';
 import { SITE } from '../config/site.js';
 import { isOwn, markInternal } from '../lib/analytics.js';
-import { loadSubscriptions } from '../lib/premium.js';
+import { approveOrder, loadOrders, loadSubscriptions, rejectOrder, revokeSubscription, safeProofImg } from '../lib/premium.js';
 import { PLANS, PLANS_ENABLED, accessState, paymentsOn } from '../config/plans.js';
 
 const TABS = ['resumen', 'visitas', 'subs', 'users', ...(PLANS_ENABLED ? ['pagos'] : []), 'guides', 'aff'];
@@ -24,6 +24,8 @@ export default function Panel({ page, lang }) {
   const [installEvt, setInstallEvt] = useState(null);
   const [visits, setVisits] = useState(null);
   const [subs, setSubs] = useState(null);
+  const [orders, setOrders] = useState(null);
+  const [proofView, setProofView] = useState('');
   const [mailList, setMailList] = useState('');
   const [mailNote, setMailNote] = useState('');
 
@@ -42,7 +44,10 @@ export default function Panel({ page, lang }) {
     // Sin las cuentas del equipo (OWN_EMAILS) en los conteos.
     loadList().then((d) => setData({ ...d, subscribers: d.subscribers.filter((r) => !isOwn(r.email)) })).catch(() => setError(true));
     loadMembers().then((list) => setMembers(list.filter((r) => !isOwn(r.email)))).catch(() => setMembers([]));
-    loadSubscriptions().then(setSubs).catch(() => setSubs([]));
+    if (PLANS_ENABLED) {
+      loadSubscriptions().then(setSubs).catch(() => setSubs([]));
+      loadOrders().then(setOrders).catch(() => setOrders([]));
+    }
     loadVisits().then((v) => { setVisits(v || { data: null }); setMailList((v?.recipients || DEFAULT_RECIPIENTS).join('\n')); }).catch(() => setVisits({ data: null }));
   }, []);
   useEffect(() => { if (admin) { markInternal(); load(); } }, [admin, load]);
@@ -137,15 +142,31 @@ export default function Panel({ page, lang }) {
       pagos: (() => {
         const y = p.pay;
         const list = subs || [];
-        const active = list.filter((r) => accessState(r).active).length;
-        const total = list.reduce((a, r) => a + (r.payments || 0), 0);
-        const revenue = list.reduce((a, r) => a + (r.paidMxn || 0), 0);
+        const all = orders || [];
+        const pending = all.filter((o) => o.status === 'pending');
+        const done = all.filter((o) => o.status !== 'pending').slice(0, 50);
+        const approved = all.filter((o) => o.status === 'approved');
         const name = (id) => PLANS.find((x) => x.id === id)?.[lang]?.name || id || '—';
+        const act = (fn) => async () => { try { await fn(); } catch { window.alert(p.error); } load(); };
+        const orderRow = (o, actions) => [o.createdAt ? fmt.format(o.createdAt) : '—', o.email, `${name(o.plan)} · $${o.amount}`, o.method.toUpperCase(), o.ref, o.proof || '—',
+          safeProofImg(o.proofImg) ? <button key="v" className="link-plain" type="button" onClick={() => setProofView(o.proofImg)}>{y.see}</button> : '—',
+          actions ? <span key="a" className="panel-row-actions">
+            <button className="button button-primary" type="button" onClick={act(() => window.confirm(y.approveConfirm(o.email, o.amount, o.ref)) && approveOrder(o))}>{y.approve}</button>
+            <button className="link-danger" type="button" onClick={act(() => { const note = window.prompt(y.rejectNote, ''); return note !== null && rejectOrder(o, note); })}>{y.reject}</button>
+          </span> : <span key="s" className={o.status === 'approved' ? 'panel-ok' : 'panel-pending'}>{y.st[o.status]}</span>];
         return <>
           <p className={paymentsOn() ? 'panel-ok' : 'panel-pending'}>{paymentsOn() ? y.on : y.off}</p>
-          {kpis([[y.active, subs ? active : null], [y.total, subs ? total : null], [y.revenue, subs ? revenue : null]])}
+          {kpis([[y.pending, orders ? pending.length : null], [y.active, subs ? list.filter((r) => accessState(r).active).length : null], [y.total, orders ? approved.length : null], [y.revenue, orders ? approved.reduce((a, o) => a + (o.amount || 0), 0) : null]])}
+          <h2>{y.ordersTitle}</h2>
+          {!orders ? <p>{p.loading}</p> : pending.length
+            ? <Table head={y.ocols} rows={[...pending].sort((a, b) => Boolean(b.sentAt) - Boolean(a.sentAt)).map((o) => orderRow(o, true))} />
+            : <p>{y.noOrders}</p>}
+          {proofView && <div className="panel-proof" role="dialog" onClick={() => setProofView('')}><img src={safeProofImg(proofView)} alt={y.see} /></div>}
+          <h2>{y.subsTitle}</h2>
           {!subs ? <p>{p.loading}</p> : list.length ? <Table head={y.cols} rows={[...list].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).map((r) =>
-            [r.email || r.id, name(r.plan), r.status || '—', r.activeUntil ? fmt.format(r.activeUntil) : '—', r.payments || 0])} /> : <p>{y.empty}</p>}
+            [r.email || r.id, name(r.plan), accessState(r).active ? y.st.approved : (r.status || '—'), r.activeUntil ? fmt.format(r.activeUntil) : '—', r.payments || 0,
+              accessState(r).active ? <button key="r" className="link-danger" type="button" onClick={act(() => window.confirm(y.revokeConfirm(r.email)) && revokeSubscription(r.id))}>{y.revoke}</button> : ''])} /> : <p>{y.empty}</p>}
+          {done.length > 0 && <><h2>{y.history}</h2><Table head={y.ocols} rows={done.map((o) => orderRow(o, false))} /></>}
         </>;
       })(),
       guides: <>
@@ -163,7 +184,8 @@ export default function Panel({ page, lang }) {
     };
     body = <>
       <nav className="panel-tabs" role="tablist">
-        {TABS.map((k) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => go(k)}>{p.tabs[k]}</button>)}
+        {TABS.map((k) => { const n = k === 'pagos' ? (orders || []).filter((o) => o.status === 'pending' && o.sentAt).length : 0;
+          return <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => go(k)}>{p.tabs[k]}{n > 0 && <span className="panel-count">{n}</span>}</button>; })}
       </nav>
       <div className="panel-actions">
         <button className="button button-quiet" type="button" onClick={load}>{p.refresh}</button>

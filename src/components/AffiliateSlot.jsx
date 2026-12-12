@@ -3,13 +3,18 @@ import { t } from '../i18n.js';
 import { SparkIcon } from './Icons.jsx';
 import OfferGrid from './OfferGrid.jsx';
 import VideoGrid from './VideoGrid.jsx';
+import { usePremium } from '../lib/premium.js';
 
 // Un espacio de afiliado: widget (iframe) o código aislado, más un botón de enlace.
 // Si el espacio tiene `offers`, muestra también las 10 etiquetas de ofertas.
 export default function AffiliateSlot({ slot, lang = 'es' }) {
   const ui = t(lang);
   const text = slotText(slot, lang);
-  const { link, frame, sandboxed, empty } = slotMode(slot);
+  const mode = slotMode(slot);
+  const { link, sandboxed, empty } = mode;
+  // Premium = sin banners: se ocultan los widgets y códigos de anuncio (los enlaces y videos se quedan).
+  const { access } = usePremium();
+  const frame = access.active ? '' : mode.frame;
   return <section className="slot section-wrap" id={slot.anchor} aria-labelledby={`${slot.id}-title`}>
     <div className="section-heading" data-reveal>
       <div>

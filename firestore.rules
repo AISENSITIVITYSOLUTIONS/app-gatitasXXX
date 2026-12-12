@@ -61,15 +61,49 @@ service cloud.firestore {
         && request.resource.data.recipients.size() <= 10;
     }
 
-    // Acceso Premium (CCBill). Solo lo escribe el webhook de Apps Script con la cuenta dueña
-    // del proyecto (no pasa por estas reglas). Cada quien lee el suyo; el admin, todos.
+    // Premium por SPEI u OXXO (src/lib/premium.js, docs/cobros-spei-oxxo.md).
+    // Orden de pago: la crea la propia cuenta con un código de 6 caracteres; mientras está
+    // pendiente puede subir su comprobante o cancelarla. Solo el admin la aprueba o rechaza.
+    match /orders/{code} {
+      function planOk(d) {
+        return (d.plan == 'semana' && d.amount == 29 && d.days == 7)
+          || (d.plan == 'mes' && d.amount == 49 && d.days == 30)
+          || (d.plan == 'seis' && d.amount == 200 && d.days == 180);
+      }
+      function mine() { return request.auth != null && resource.data.uid == request.auth.uid; }
+      allow create: if request.auth != null
+        && code.matches('^[A-HJKMNP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'plan', 'amount', 'days', 'method', 'ref', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'email', 'plan', 'amount', 'days', 'method', 'ref', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && planOk(request.resource.data)
+        && request.resource.data.method in ['spei', 'oxxo']
+        && request.resource.data.ref == 'GatitasXXX ' + code
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      // Comprobante: clave de rastreo o folio (texto) y foto JPEG reducida (data URL).
+      allow update: if mine() && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['proof', 'proofImg', 'sentAt'])
+        && request.resource.data.proof is string && request.resource.data.proof.size() <= 80
+        && (!('proofImg' in request.resource.data) || (request.resource.data.proofImg is string
+          && request.resource.data.proofImg.size() <= 700000
+          && request.resource.data.proofImg[0:23] == 'data:image/jpeg;base64,'))
+        && request.resource.data.sentAt == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt', 'note'])
+        && request.resource.data.status in ['pending', 'approved', 'rejected'];
+      allow delete: if (mine() && resource.data.status == 'pending') || isAdmin();
+      allow read: if mine() || isAdmin();
+    }
+
+    // Acceso Premium vigente. Solo lo escribe el admin al aprobar un pago. Cada quien lee el suyo.
     match /subscriptions/{uid} {
       allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
-      allow write: if false;
-    }
-    match /payments/{id} {
-      allow read: if isAdmin();
-      allow write: if false;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['email', 'plan', 'status', 'activeUntil', 'updatedAt', 'payments', 'paidMxn', 'lastOrder'])
+        && request.resource.data.status in ['active', 'revoked']
+        && request.resource.data.activeUntil is timestamp;
     }
 
     match /{document=**} {

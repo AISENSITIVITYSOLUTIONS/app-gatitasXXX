@@ -1,8 +1,10 @@
 import { CookieSettingsButton } from '../components/CookieNotice.jsx';
 // English versions of the legal pages. Keep them in step with the Spanish ones in Legal.jsx.
 import { SITE } from '../config/site.js';
+import { PLANS_ENABLED } from '../config/plans.js';
 
 const Mail = () => <b>{SITE.contactEmail}</b>;
+const n = (k) => k + (PLANS_ENABLED ? 1 : 0);
 const Report = ({ children = 'Report content' }) => <a href="/en/report/">{children}</a>;
 
 function Terms() {
@@ -14,15 +16,19 @@ function Terms() {
     <p>{SITE.name} is a directory that shows widgets, banners and affiliate links supplied by third-party programs (such as Stripcash/Stripchat, CrakRevenue and TubeProfit). {SITE.name} does not produce, host, stream or store videos, images or live broadcasts: all of that content is served from each provider’s servers, under its own terms, policies and verification.</p>
     <h2>3. Affiliate links</h2>
     <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. Any payment, subscription or refund is handled directly with that third party.</p>
-    <h2>4. Your account</h2>
+    {PLANS_ENABLED && <>
+      <h2>4. Premium plans and payments</h2>
+      <p>{SITE.name} offers optional Premium plans (1 week for 29 MXN, 1 month for 49 MXN or 6 months for 200 MXN) for registered accounts. They are paid by SPEI bank transfer or cash deposit at OXXO to the account shown on the plans page, using the reference given. {SITE.name} never asks for or stores card details. Access turns on once we confirm the deposit, usually the same day. Each plan is a one-time payment with no automatic renewal and access lasts for the period paid. If we cannot identify or confirm a payment, we refund it to the source account. For questions or refunds write to <Mail />.</p>
+    </>}
+    <h2>{n(4)}. Your account</h2>
     <p>Some sections, such as “Videos”, require a free {SITE.name} account. By creating it you confirm again that you are an adult. You are responsible for keeping your password secret and not sharing the account. We may suspend or delete accounts that break these terms. You can delete your account whenever you want from “My account”. Your {SITE.name} account is separate from any account you open on third-party sites.</p>
-    <h2>5. Acceptable use</h2>
+    <h2>{n(5)}. Acceptable use</h2>
     <p>You may not use the site for unlawful purposes, try to breach its security, scrape its content automatically or help minors access it. {SITE.name} has zero tolerance for child sexual abuse material and non-consensual content; report any case at <Report />.</p>
-    <h2>6. No warranties and limitation of liability</h2>
+    <h2>{n(6)}. No warranties and limitation of liability</h2>
     <p>The site is provided “as is”. {SITE.name} does not control or guarantee the content, availability or practices of third-party sites and is not liable for damages arising from their use, to the extent permitted by applicable law.</p>
-    <h2>7. Changes</h2>
+    <h2>{n(7)}. Changes</h2>
     <p>We may change these terms; the version in force is the one published on this page. If the Spanish and English versions differ, the Spanish version prevails.</p>
-    <h2>8. Contact</h2>
+    <h2>{n(8)}. Contact</h2>
     <p>Questions about these terms: <Mail />.</p>
   </>;
 }
@@ -42,6 +48,7 @@ function Privacy() {
     <p>If you subscribe to the newsletter we store your email address, language, the page you subscribed from and the date. We only do so if you tick the box confirming you are an adult and agreeing to receive emails (your express consent). We use it only to send you {SITE.name} news, at most one email a week, and to count how many people subscribe. We do not sell it or share it with the affiliate programs. It is stored in Cloud Firestore, a Google LLC service with servers in the United States and other countries.</p>
     <p>You can unsubscribe at any time with the “Unsubscribe” link shown when you subscribe and in every email, or by writing to <Mail />. When you unsubscribe we delete your email from the list; we only keep an anonymous count of unsubscribes, with no data about you.</p>
     <p>The hosting provider technically logs data such as your IP address and browser in order to deliver the pages and protect them against abuse, under its own policies.</p>
+    {PLANS_ENABLED && <p>If you buy a Premium plan we keep your order (plan, amount, reference, payment method, the tracking key or receipt number and the receipt photo you upload) to confirm the deposit and turn on your access. Only the administrator sees it. We keep it while you have an account and for as long as tax laws require.</p>}
     <h2>What third parties store</h2>
     <p>Widgets, banners and affiliate links load from each program’s servers (Stripchat/Stripcash, CrakRevenue, TubeProfit or others). Those third parties may use cookies and similar technologies to measure visits, attribute commissions and show content. What they do with your data is governed by their own privacy notices, which we recommend you read before signing up with them.</p>
     <h2>Your rights</h2>

@@ -13,11 +13,15 @@ const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com', 'aeelenmirandagtz@gmail.com'];
 // Cuentas del equipo: no cuentan como suscriptores.
 const OWN_EMAILS = ['murrieta.filipo@gmail.com', 'fdealbam@gmail.com'];
 const HOUR = 8; // hora del envío (zona horaria de appsscript.json)
+// Aviso de pagos Premium (SPEI/OXXO) con comprobante: a quién y cada cuántos minutos se revisa.
+const PAY_ALERTS = ['fdealbam@gmail.com'];
+const PAY_EVERY_MIN = 15;
 
 /** Ejecuta esto una vez: crea el disparador diario y manda el primer reporte. */
 function instalar() {
   ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('reporteDiario').timeBased().everyDays(1).atHour(HOUR).create();
+  ScriptApp.newTrigger('avisoPagos').timeBased().everyMinutes(PAY_EVERY_MIN).create();
   reporteDiario();
 }
 
@@ -26,6 +30,7 @@ function reporteDiario() {
   const ga = readAnalytics_(property);
   const subs = countSubscribers_();
   ga.subscribers = subs;
+  ga.payPending = pendingOrders_().length;
   ga.updatedAt = new Date().toISOString();
   ga.property = property;
   firestoreSet_('stats/ga', ga);
@@ -147,6 +152,7 @@ function emailHtml_(ga) {
     <h2 style="font:700 20px sans-serif;margin:0 0 4px">GatitasXXX · reporte del ${y.date}</h2>
     <p style="font:13px sans-serif;color:#666;margin:0 0 14px">Solo cuenta a quienes aceptan cookies de analítica.</p>
     <table style="width:100%;border-spacing:6px"><tr>${kpi(y.users, 'Visitantes ayer')}${kpi(y.views, 'Páginas vistas ayer')}${kpi(ga.week.users, 'Visitantes 7 días')}${kpi(ga.subscribers.total ?? '—', 'Suscriptores')}</tr></table>
+    ${ga.payPending ? `<p style="font:14px sans-serif;padding:10px;background:#fff3f6;border-radius:8px"><b>${ga.payPending} pago(s) Premium por revisar.</b> <a href="${SITE}/panel/#pagos">Abrir Pagos</a></p>` : ''}
     <p style="font:13px sans-serif">Nuevos suscriptores en 24 h: <b>${ga.subscribers.last24h ?? '—'}</b> · Visitantes 30 días: <b>${ga.month.users}</b></p>
     ${table('Últimos 7 días', ga.days.slice(-7).reverse().map((d) => [d.date, d.users, d.sessions, d.views]), ['Día', 'Visitantes', 'Sesiones', 'Páginas'])}
     ${table('De dónde llegan (7 días)', ga.sources, ['Origen / medio', 'Sesiones'])}
@@ -154,4 +160,45 @@ function emailHtml_(ga) {
     ${table('Países (7 días)', ga.countries, ['País', 'Visitantes'])}
     <p style="font:13px sans-serif;margin-top:22px"><a href="${SITE}/panel/#visitas">Abrir el panel</a> · <a href="https://analytics.google.com/analytics/web/">Google Analytics</a></p>
   </div>`;
+}
+
+// ---------- Pagos Premium (SPEI / OXXO) ----------
+/** Órdenes pendientes (orders con status == 'pending'), con sus campos como texto/número. */
+function pendingOrders_() {
+  const res = UrlFetchApp.fetch(`${FS}:runQuery`, {
+    method: 'post', contentType: 'application/json', headers: headers_(), muteHttpExceptions: true,
+    payload: JSON.stringify({ structuredQuery: {
+      from: [{ collectionId: 'orders' }],
+      where: { fieldFilter: { field: { fieldPath: 'status' }, op: 'EQUAL', value: { stringValue: 'pending' } } },
+      select: { fields: ['email', 'plan', 'amount', 'method', 'ref', 'proof', 'sentAt'].map((f) => ({ fieldPath: f })) },
+    } }),
+  });
+  if (res.getResponseCode() >= 300) return [];
+  const val = (v) => (v ? v.stringValue ?? v.integerValue ?? v.doubleValue ?? v.timestampValue ?? '' : '');
+  return JSON.parse(res.getContentText()).filter((r) => r.document).map((r) => {
+    const f = r.document.fields || {};
+    const o = { id: r.document.name.split('/').pop() };
+    Object.keys(f).forEach((k) => { o[k] = val(f[k]); });
+    return o;
+  });
+}
+
+/** Cada PAY_EVERY_MIN minutos: avisa por correo de los comprobantes nuevos. */
+function avisoPagos() {
+  const props = PropertiesService.getScriptProperties();
+  const seen = JSON.parse(props.getProperty('payAlerted') || '[]');
+  const fresh = pendingOrders_().filter((o) => o.sentAt && !seen.includes(o.id));
+  if (!fresh.length) return;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rows = fresh.map((o) => `<tr><td style="padding:5px 8px">${esc(o.email)}</td><td style="padding:5px 8px">$${esc(o.amount)} ${esc(String(o.method).toUpperCase())}</td><td style="padding:5px 8px"><b>${esc(o.ref)}</b></td><td style="padding:5px 8px">${esc(o.proof || '(foto)')}</td></tr>`).join('');
+  MailApp.sendEmail({
+    to: PAY_ALERTS.join(','),
+    subject: `GatitasXXX · ${fresh.length} pago(s) Premium por revisar`,
+    htmlBody: `<div style="font:14px sans-serif;max-width:640px">
+      <p>Revisa en tu banco que llegó el depósito con ese concepto (o el depósito OXXO por ese monto) y apruébalo en el panel.</p>
+      <table style="border-collapse:collapse;width:100%;font:13px sans-serif"><tr><th align="left">Correo</th><th align="left">Monto</th><th align="left">Concepto</th><th align="left">Clave / folio</th></tr>${rows}</table>
+      <p><a href="${SITE}/panel/#pagos">Abrir Pagos en el panel</a></p></div>`,
+    name: 'GatitasXXX',
+  });
+  props.setProperty('payAlerted', JSON.stringify([...seen, ...fresh.map((o) => o.id)].slice(-300)));
 }

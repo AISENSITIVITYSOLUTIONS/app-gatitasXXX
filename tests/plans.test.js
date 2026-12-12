@@ -1,35 +1,56 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { PLANS, PAY_REF, VEROTEL, accessState, paymentsOn, signatureInput, startCheckout } from '../src/config/plans.js';
-import { translatePath, utilityPageFor } from '../src/routes.js';
+import { BANK, PLANS, PAY_REF, PLANS_ENABLED, accessState, extendUntil, fmtCard, fmtClabe, newOrderCode, orderRef, payMethods, paymentsOn, validCard, validClabe, validOrderCode } from '../src/config/plans.js';
+import { utilityPageFor } from '../src/routes.js';
 
-const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
+// CLABE y tarjeta de ejemplo (dígitos verificadores válidos, no son cuentas reales).
+const CLABE = '032180000118359719';
+const CARD = '4111111111111111';
 
 test('planes: 29 MXN semana, 49 MXN mes, 200 MXN seis meses', () => {
-  assert.deepEqual(PLANS.map((p) => [p.id, p.shown, p.days]), [['semana', 29, 7], ['mes', 49, 30], ['seis', 200, 180]]);
+  assert.deepEqual(PLANS.map((p) => [p.id, p.amount, p.days]), [['semana', 29, 7], ['mes', 49, 30], ['seis', 200, 180]]);
   assert.equal(PAY_REF, 'GatitasXXX');
 });
 
-test('firma de Verotel igual al ejemplo de su documentación', () => {
-  const params = { version: '4', shopID: '64233', type: 'purchase', priceAmount: '9.99', priceCurrency: 'USD',
-    description: 'Super video download', custom1: 'xxyyzz', email: 'no@firma.mx', referenceID: '' };
-  assert.equal(sha256(signatureInput('BddJxtUBkDgFB9kj7Zwguxde4gAqha', params)), 'ccaf2357fe330654322a1b0f3f92984b3fe2a1462d6fc5082650a00c5ada2f2a');
+test('CLABE: dígito verificador', () => {
+  assert.equal(validClabe(CLABE), true);
+  assert.equal(validClabe('032 180 00011835971 9'), true);
+  assert.equal(validClabe('032180000118359718'), false);
+  assert.equal(validClabe('12345'), false);
+  assert.equal(fmtClabe(CLABE), '032 180 00011835971 9');
 });
 
-test('sin configurar Verotel los cobros están apagados', () => {
-  assert.equal(paymentsOn(), false);
-  assert.equal(paymentsOn({ ...VEROTEL, shopID: '123', endpoint: 'https://script.google.com/macros/s/AKfy_x-1/exec' }), true);
-  assert.equal(paymentsOn({ ...VEROTEL, shopID: '123', endpoint: 'https://evil.test/exec' }), false);
+test('tarjeta: Luhn y formato', () => {
+  assert.equal(validCard(CARD), true);
+  assert.equal(validCard('4111111111111112'), false);
+  assert.equal(fmtCard(CARD), '4111 1111 1111 1111');
 });
 
-test('startCheckout solo acepta URLs de Verotel', async () => {
-  const cfg = { ...VEROTEL, shopID: '1', endpoint: 'https://script.google.com/macros/s/X/exec' };
-  let asked = '';
-  const ok = (url) => async (u) => { asked = u; return { json: async () => ({ url }) }; };
-  assert.equal(await startCheckout(PLANS[1], 'tok', cfg, ok('https://secure.verotel.com/startorder?a=1')), 'https://secure.verotel.com/startorder?a=1');
-  assert.match(asked, /action=checkout&plan=mes&token=tok/);
-  await assert.rejects(startCheckout(PLANS[1], 'tok', cfg, ok('https://phishing.test/startorder?')));
+test('métodos según los datos de la cuenta', () => {
+  assert.deepEqual(payMethods({ holder: '', clabe: CLABE, card: CARD }), []);
+  assert.deepEqual(payMethods({ holder: 'Ana', clabe: CLABE, card: '' }), ['spei']);
+  assert.deepEqual(payMethods({ holder: 'Ana', clabe: CLABE, card: CARD }), ['spei', 'oxxo']);
+  assert.equal(paymentsOn({ holder: 'Ana', clabe: '', card: CARD }), true);
+});
+
+test('sin datos de cobro, planes ocultos y sin ruta', () => {
+  if (paymentsOn(BANK)) return;
+  assert.equal(PLANS_ENABLED, false);
+  assert.equal(utilityPageFor('/planes/'), null);
+});
+
+test('código de orden y concepto', () => {
+  for (let i = 0; i < 200; i++) assert.ok(validOrderCode(newOrderCode()));
+  assert.equal(validOrderCode('ABCD1O'), false);
+  assert.equal(orderRef('K7P3QM'), 'GatitasXXX K7P3QM');
+  assert.match(orderRef(newOrderCode()), /^GatitasXXX [A-Z2-9]{6}$/);
+});
+
+test('aprobar suma días desde hoy o desde el vencimiento vigente', () => {
+  const now = Date.parse('2026-12-12T00:00:00Z');
+  assert.equal(extendUntil(null, 7, now).toISOString(), '2026-12-19T00:00:00.000Z');
+  assert.equal(extendUntil(new Date('2026-12-20T00:00:00Z'), 30, now).toISOString(), '2027-01-19T00:00:00.000Z');
+  assert.equal(extendUntil(new Date('2026-11-01T00:00:00Z'), 7, now).toISOString(), '2026-12-19T00:00:00.000Z');
 });
 
 test('acceso Premium según la fecha y el estado', () => {
@@ -38,10 +59,4 @@ test('acceso Premium según la fecha y el estado', () => {
   assert.equal(accessState({ activeUntil: new Date(now + 1000), status: 'active' }, now).active, true);
   assert.equal(accessState({ activeUntil: new Date(now + 1000), status: 'revoked' }, now).active, false);
   assert.equal(accessState({ activeUntil: new Date(now - 1000), status: 'active' }, now).active, false);
-});
-
-test('planes ocultos: sin ruta', () => {
-  assert.equal(utilityPageFor('/planes/'), null);
-
-
 });

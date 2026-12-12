@@ -356,3 +356,40 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 .plan-card .button{justify-content:center}
 .plan-badge{position:absolute;top:-12px;right:18px;padding:5px 12px;border-radius:999px;background:var(--gold-2);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .plans-fine{margin:24px 0 0;font-size:12px;line-height:1.7;color:var(--muted);max-width:760px}
+
+/* Premium por SPEI / OXXO */
+.premium-badge{margin-left:2px;padding:2px 8px;border-radius:999px;background:var(--gold-2);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.plan-card.is-picked{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.pay-box,.pay-order{margin:28px 0 0;padding:24px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--ink-2)}
+.pay-box h2,.pay-orders>h2{margin:0 0 16px;font-family:var(--serif);font-weight:500;font-size:clamp(22px,3vw,30px)}
+.pay-orders{margin-top:40px}
+.pay-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.pay-method{display:grid;gap:4px;text-align:left;padding:18px;border:1px solid var(--line-2);border-radius:14px;background:var(--ink-3);color:var(--paper);cursor:pointer;transition:border-color .2s}
+.pay-method:hover:not(:disabled){border-color:var(--gold)}
+.pay-method b{font-size:16px}.pay-method span{font-size:13px;color:var(--soft)}
+.pay-order{margin-top:16px}
+.pay-order header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pay-status{padding:3px 10px;border-radius:999px;border:1px solid var(--line-2);font-size:12px;color:var(--soft)}
+.pay-order.is-approved .pay-status{border-color:var(--gold-2);color:var(--gold-2)}
+.pay-order p{color:var(--soft);line-height:1.6}
+.pay-data{display:grid;gap:8px;margin:14px 0}
+.pay-row{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--ink-3)}
+.pay-row dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pay-row dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.pay-row dd b{font-size:16px;letter-spacing:.02em;word-break:break-all;color:var(--paper)}
+.copy-btn{padding:5px 12px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--gold-2);font-size:12px;font-weight:700;cursor:pointer}
+.copy-btn:hover{border-color:var(--gold)}
+.pay-proof{display:grid;gap:12px;margin-top:14px}
+.pay-proof label{display:grid;gap:6px;font-size:13px;color:var(--soft)}
+.pay-proof input[type=text]{height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--ink-3);color:var(--paper);font:inherit}
+.pay-proof input[type=file]{color:var(--soft);font-size:13px}
+.pay-thumb{max-width:220px;max-height:220px;border-radius:10px;border:1px solid var(--line-2)}
+.pay-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.pay-sent{padding:12px 14px;border:1px dashed var(--gold-2);border-radius:12px}
+.panel-count{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.panel-row-actions{display:inline-flex;flex-direction:column;gap:6px;align-items:center;white-space:nowrap}
+.panel-row-actions .button{height:32px;padding:0 12px;font-size:12px}
+.panel-proof{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.85);cursor:zoom-out}
+.panel-proof img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:560px){.pay-row{grid-template-columns:1fr}}
+@media (max-width:640px){.login-btn{position:relative}.premium-badge{position:absolute;top:-3px;right:-3px;width:12px;height:12px;margin:0;padding:0;font-size:0;border:2px solid var(--ink)}}

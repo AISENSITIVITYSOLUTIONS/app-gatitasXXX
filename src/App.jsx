@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { AFFILIATES, slotMode, slotText } from './config/affiliates.js';
+import { AFFILIATES, VIDEO_SITES, slotMode, slotText } from './config/affiliates.js';
+import { videosFor } from './config/videos.js';
 import { RTA_LABEL, SITE } from './config/site.js';
 import { HOME, plansPath, guidePageFor, langFromPath, legalPageFor, legalPagesIn, normalizePath, utilityPageFor } from './routes.js';
 import { GUIDES_INDEX } from './content/guides.js';
 import { t } from './i18n.js';
-import { Brand, PartnerLink, RtaBadge, SparkIcon } from './components/Icons.jsx';
+import { Brand, PartnerLink, RtaBadge } from './components/Icons.jsx';
 import AgeGate from './components/AgeGate.jsx';
 import AccountButtons from './components/AccountButtons.jsx';
 import AuthHost from './components/AuthModal.jsx';
@@ -19,7 +20,7 @@ import Plans from './pages/Plans.jsx';
 import { PLANS_ENABLED } from './config/plans.js';
 import Subscribe from './components/Subscribe.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
-import { CursorAura, HeroParticles, Marquee, RotatingTagline, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
+import { CursorAura, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
 import './effects/effects.css';
 
 // `path` llega desde el prerender; en el navegador se lee de location.
@@ -85,24 +86,21 @@ function Shell({ children, lang, path, home = false, track = true }) {
 
 function Home({ lang }) {
   const ui = t(lang);
-  const first = AFFILIATES[0];
+  const total = String(VIDEO_SITES.reduce((n, site) => n + videosFor(site.id).length, 0));
+  // Portada directa: una franja corta y, debajo, el catálogo de videos y las cámaras.
   return <main id="inicio" tabIndex={-1}>
-    <section className="hero">
-      <HeroParticles />
-      <div className="hero-copy">
-        <span className="eyebrow"><span className="eyebrow-dot" /> {ui.heroEyebrow}</span>
-        <h1>{ui.heroTitle[0]}<br/><em>{ui.heroTitle[1]}</em></h1>
-        <RotatingTagline phrases={ui.taglines} />
-        <p>{ui.heroText}</p>
-        <div className="hero-actions">
-          <a className="button button-primary" href={`#${first.anchor}`}>{slotText(first, lang).cta} <SparkIcon /></a>
-          <a className="button button-quiet" href={`#${AFFILIATES[1].anchor}`}>{ui.heroVideos} <span aria-hidden="true">↓</span></a>
-        </div>
+    <section className="intro">
+      <div className="intro-head">
+        <span className="eyebrow"><span className="eyebrow-dot" /> {ui.intro.eyebrow}</span>
+        <h1>{ui.intro.title[0]} <em>{ui.intro.title[1]}</em></h1>
       </div>
-      <div className="hero-bottom"><span>{ui.heroBottomLeft(SITE.name)}</span><span>{ui.heroBottomRight} <b>↓</b></span></div>
+      <ul className="intro-stats">
+        {ui.intro.stats(total).map(([n, label]) => <li key={label}><b>{n}</b> {label}</li>)}
+      </ul>
+      <nav className="intro-jump" aria-label={ui.mainNav}>
+        {ui.intro.jump.map(([anchor, label]) => <a key={anchor} href={`#${anchor}`}>{label} <span aria-hidden="true">↓</span></a>)}
+      </nav>
     </section>
-    <Marquee key={`a-${lang}`} words={ui.marqueeA} />
-    <Marquee key={`b-${lang}`} words={ui.marqueeB} reverse />
     {AFFILIATES.map((slot) => <AffiliateSlot key={slot.id} slot={slot} lang={lang} />)}
     <Subscribe lang={lang} source={HOME[lang]} />
   </main>;

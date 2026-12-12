@@ -2,7 +2,8 @@ import { slotMode, slotText } from '../config/affiliates.js';
 import { t } from '../i18n.js';
 import { SparkIcon } from './Icons.jsx';
 import OfferGrid from './OfferGrid.jsx';
-import VideoGrid from './VideoGrid.jsx';
+import VideoWall from './VideoWall.jsx';
+import CamStrip from './CamStrip.jsx';
 import { usePremium } from '../lib/premium.js';
 
 // Un espacio de afiliado: widget (iframe) o código aislado, más un botón de enlace.
@@ -15,15 +16,19 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
   // Premium = sin banners: se ocultan los widgets y códigos de anuncio (los enlaces y videos se quedan).
   const { access } = usePremium();
   const frame = access.active ? '' : mode.frame;
-  return <section className="slot section-wrap" id={slot.anchor} aria-labelledby={`${slot.id}-title`}>
-    <div className="section-heading" data-reveal>
+  // Videos y cámaras van arriba con un encabezado corto: el contenido manda.
+  const compact = slot.offers === 'videos' || slot.offers === 'cams';
+  return <section className={`slot section-wrap ${compact ? 'is-compact' : ''}`} id={slot.anchor} aria-labelledby={`${slot.id}-title`}>
+    <div className="section-heading" {...(compact ? {} : { 'data-reveal': true })}>
       <div>
         <span className="eyebrow">{text.eyebrow}</span>
         <h2 id={`${slot.id}-title`}>{text.title[0]}<br/><em>{text.title[1]}</em></h2>
       </div>
       <p>{text.description}</p>
     </div>
-    {slot.offers === 'videos' ? <VideoGrid lang={lang} /> : slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
+    {slot.offers === 'videos' ? <VideoWall lang={lang} />
+      : slot.offers === 'cams' ? <CamStrip lang={lang} />
+      : slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
     {frame && <div className="slot-frame" data-reveal style={{ '--slot-h': `${slot.height}px` }}>
       <iframe
         src={frame}

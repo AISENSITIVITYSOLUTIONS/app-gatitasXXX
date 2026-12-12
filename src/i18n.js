@@ -24,7 +24,7 @@ export const UI = {
     heroBottomRight: 'DESLIZA PARA DESCUBRIR',
     intro: {
       eyebrow: 'Solo adultos · 18+',
-      title: ['Videos y cámaras', 'para adultos.'],
+      title: ['Lo que se te antoje,', 'cuando se te antoje.'],
       stats: (n) => [[n, 'videos nuevos'], ['3', 'sitios de videos'], ['6', 'sitios de cámaras'], ['Gratis', 'para mirar']],
       jump: [['videos', 'Videos'], ['en-vivo', 'En vivo'], ['ofertas', 'Citas, IA y juegos']],
     },
@@ -199,7 +199,7 @@ export const UI = {
     heroBottomRight: 'SCROLL TO DISCOVER',
     intro: {
       eyebrow: 'Adults only · 18+',
-      title: ['Adult videos', '& live cams.'],
+      title: ['Whatever you crave,', 'whenever you want.'],
       stats: (n) => [[n, 'new videos'], ['3', 'video sites'], ['6', 'cam sites'], ['Free', 'to watch']],
       jump: [['videos', 'Videos'], ['en-vivo', 'Live'], ['ofertas', 'Dating, AI & games']],
     },

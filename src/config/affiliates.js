@@ -62,7 +62,7 @@ export const AFFILIATES = [
     // Muestra los sitios de cámaras de OFFERS (kind: 'cams') en esta sección.
     offers: 'cams',
     signup: 'https://stripcash.com/',
-    link: '',
+    link: 'https://go.whitetrafsa.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540',
     widgetUrl: '',
     adCode: '',
     height: 640,
@@ -114,7 +114,7 @@ export const slotText = (slot, lang = 'es') => slot[lang] || slot.es;
 export const OFFERS = [
   { id: 'stripchat', name: 'Stripchat', program: 'Stripcash', kind: 'cams', loginUrl: 'https://stripchat.com/',
     es: { tag: 'Cámaras en vivo', line: 'Miles de shows ahora' }, en: { tag: 'Live cams', line: 'Thousands of shows now' },
-    link: '', image: '' },
+    link: 'https://go.whitetrafsa.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540', image: '' },
   { id: 'jerkmate', name: 'Jerkmate', program: 'CrakRevenue', kind: 'cams', loginUrl: 'https://jerkmate.com/',
     es: { tag: 'Cámaras 1 a 1', line: 'Te empareja con una modelo' }, en: { tag: '1-on-1 cams', line: 'Matches you with a model' },
     link: '', image: '' },

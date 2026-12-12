@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AFFILIATES, VIDEO_SITES, slotMode, slotText } from './config/affiliates.js';
 import { videosFor } from './config/videos.js';
-import { RTA_LABEL, SITE } from './config/site.js';
+import { RTA_LABEL, SITE, SOCIAL } from './config/site.js';
+import { socialLink } from './lib/share.js';
 import { HOME, plansPath, guidePageFor, langFromPath, legalPageFor, legalPagesIn, normalizePath, utilityPageFor } from './routes.js';
 import { GUIDES_INDEX } from './content/guides.js';
 import { t } from './i18n.js';
@@ -20,6 +21,8 @@ import Plans from './pages/Plans.jsx';
 import { PLANS_ENABLED } from './config/plans.js';
 import Subscribe from './components/Subscribe.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
+import Share from './components/Share.jsx';
+import SubscribeNudge from './components/SubscribeNudge.jsx';
 import { CursorAura, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
 import './effects/effects.css';
 
@@ -38,7 +41,7 @@ export default function App({ path }) {
   useEffect(() => { document.body.classList.toggle('is-gated', !legal && !guide && (!util || plans) && !adult); }, [legal, guide, util, plans, adult]);
 
   if (legal) return <Shell lang={lang} path={current}><Legal page={legal} lang={lang} /></Shell>;
-  if (guide) return <Shell lang={lang} path={current}><Guide page={guide} lang={lang} /><Subscribe lang={lang} source={current} /></Shell>;
+  if (guide) return <Shell lang={lang} path={current}><Guide page={guide} lang={lang} /><Share lang={lang} path={current} text={guide.title} /><Subscribe lang={lang} source={current} /><SubscribeNudge lang={lang} /></Shell>;
   if (plans) return adult
     ? <Shell lang={lang} path={current}><Plans page={util} lang={lang} /></Shell>
     : <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
@@ -77,6 +80,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
             <RtaBadge title={ui.rtaTitle} />
           </div>
         </div>
+        <Follow lang={lang} />
         <nav className="footer-legal" aria-label={ui.legalNav}>{PLANS_ENABLED && <a href={plansPath(lang)}>{ui.plans.nav}</a>}<a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
         <p className="footer-fine">{ui.footerFine(SITE.name, RTA_LABEL)}</p>
       </footer>
@@ -102,6 +106,19 @@ function Home({ lang }) {
       </nav>
     </section>
     {AFFILIATES.map((slot) => <AffiliateSlot key={slot.id} slot={slot} lang={lang} />)}
+    <Share lang={lang} path={HOME[lang]} />
     <Subscribe lang={lang} source={HOME[lang]} />
+    <SubscribeNudge lang={lang} />
   </main>;
+}
+
+// Enlaces a las redes del sitio (solo las que ya existen en SOCIAL).
+function Follow({ lang }) {
+  const f = t(lang).follow;
+  const links = [['x', socialLink(SOCIAL.x, 'x.com')], ['telegram', socialLink(SOCIAL.telegram, 't.me')]].filter(([, url]) => url);
+  if (!links.length) return null;
+  return <nav className="footer-follow" aria-label={f.title}>
+    <span>{f.title}</span>
+    {links.map(([id, url]) => <a key={id} href={url} target="_blank" rel="me noopener noreferrer">{f[id]}</a>)}
+  </nav>;
 }

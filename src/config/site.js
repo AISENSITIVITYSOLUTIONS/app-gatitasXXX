@@ -16,3 +16,10 @@ export const SITE = {
 
 // Etiqueta RTA (Restricted To Adults): permite que los controles parentales bloqueen el sitio.
 export const RTA_LABEL = 'RTA-5042-1996-1400-1577-RTA';
+
+// Redes del sitio. Deja vacío lo que aún no exista: el enlace no se muestra.
+// Telegram: pega aquí la dirección del canal público (https://t.me/NombreDelCanal) cuando lo crees.
+export const SOCIAL = {
+  x: 'https://x.com/GatitasXXX18',
+  telegram: '',
+};

@@ -104,6 +104,10 @@ export const UI = {
       leave: 'Darme de baja',
       error: 'No se pudo guardar. Intenta de nuevo en un momento.',
     },
+    share: { label: 'Compartir', title: 'Compártelo', copy: 'Copiar enlace', copied: '¡Copiado!',
+      text: 'Videos gratis y cámaras en vivo para adultos (+18) en un solo lugar' },
+    nudge: { label: 'Boletín', title: '¿Te gustó?', text: 'Recibe lo nuevo una vez por semana, gratis.', btn: 'Quiero el boletín', close: 'Cerrar' },
+    follow: { title: 'Síguenos', x: 'X (Twitter)', telegram: 'Canal de Telegram' },
     cookies: {
       label: 'Aviso de cookies',
       text: 'Usamos Google Analytics para contar visitas de forma anónima (cuántas personas entran, de dónde llegan y qué páginas ven). Solo se activa si aceptas.',
@@ -279,6 +283,10 @@ export const UI = {
       leave: 'Unsubscribe',
       error: 'We could not save it. Try again in a moment.',
     },
+    share: { label: 'Share', title: 'Share it', copy: 'Copy link', copied: 'Copied!',
+      text: 'Free adult videos and live cams (18+) in one place' },
+    nudge: { label: 'Newsletter', title: 'Enjoying it?', text: 'Get what\u2019s new once a week, free.', btn: 'Get the newsletter', close: 'Close' },
+    follow: { title: 'Follow us', x: 'X (Twitter)', telegram: 'Telegram channel' },
     cookies: {
       label: 'Cookie notice',
       text: 'We use Google Analytics to count visits anonymously (how many people visit, where they come from and which pages they see). It only runs if you accept.',

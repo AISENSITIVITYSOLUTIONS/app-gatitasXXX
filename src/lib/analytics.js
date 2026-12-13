@@ -1,6 +1,7 @@
 // Google Analytics 4 con consentimiento: no se carga nada de Google hasta que la persona
 // pulsa «Aceptar» en el aviso de cookies. La decisión se guarda en este navegador.
 import { ANALYTICS } from '../config/firebase.js';
+import { gaCampaignParams } from './attribution.js';
 
 const KEY = 'gx-analytics-consent';
 const INTERNAL = 'gx-internal';
@@ -33,7 +34,8 @@ export function startAnalytics() {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
-  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  // Si la visita llegó de una campaña (utm_*) se atribuye aunque ya no esté en la URL.
+  window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, ...gaCampaignParams() });
   const s = document.createElement('script');
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;

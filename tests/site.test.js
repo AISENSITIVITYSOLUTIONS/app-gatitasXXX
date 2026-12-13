@@ -240,3 +240,28 @@ test('compartir: enlaces con UTM y solo redes https conocidas', async () => {
   assert.equal(socialLink('javascript:alert(1)', 't.me'), '');
   assert.equal(socialLink('https://t.me/', 't.me'), '');
 });
+
+import { adLandingUrl, AD_NETWORKS } from '../src/config/ads.js';
+import { captureAttribution, gaCampaignParams, withSubId } from '../src/lib/attribution.js';
+
+test('enlaces de campaña por red con utm_medium=paid y macro sin codificar', () => {
+  for (const n of AD_NETWORKS) {
+    const url = adLandingUrl(n.id);
+    assert.match(url, new RegExp(`utm_source=${n.id}&utm_medium=paid&utm_campaign=prueba-mx&cid=\\{`));
+    assert.ok(url.endsWith(n.clickMacro));
+  }
+});
+
+test('la atribución se guarda en la visita, ignora macros sin reemplazar y pasa el cid como sub-ID', () => {
+  const s = memory();
+  assert.equal(captureAttribution('?foo=1', s), null);
+  const d = captureAttribution('?utm_source=exoclick&utm_medium=paid&utm_campaign=prueba-mx&cid=abc123', s);
+  assert.deepEqual(d, { utm_source: 'exoclick', utm_medium: 'paid', utm_campaign: 'prueba-mx', cid: 'abc123' });
+  assert.deepEqual(captureAttribution('?utm_source=otra', s), d, 'gana la primera llegada');
+  assert.deepEqual(gaCampaignParams(d), { campaign_source: 'exoclick', campaign_medium: 'paid', campaign_name: 'prueba-mx' });
+  assert.equal(captureAttribution('?utm_source=x&cid={click_id}', memory()).cid, undefined);
+  const p = { 'go.example.com': 'sourceId' };
+  assert.equal(withSubId('https://go.example.com/?userId=1', d, p), 'https://go.example.com/?userId=1&sourceId=abc123');
+  assert.equal(withSubId('https://otro.com/', d, p), 'https://otro.com/');
+  assert.equal(withSubId('https://go.example.com/', {}, p), 'https://go.example.com/');
+});

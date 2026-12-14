@@ -41,7 +41,7 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['email', 'provider', 'createdAt', 'lastLogin'])
         && request.resource.data.email is string && request.resource.data.email.size() <= 254
-        && request.resource.data.provider in ['google', 'password']
+        && request.resource.data.provider in ['google', 'facebook', 'password']
         && request.resource.data.createdAt == request.time
         && request.resource.data.lastLogin == request.time;
       allow update: if request.auth != null && request.auth.uid == uid

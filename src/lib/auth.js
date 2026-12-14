@@ -58,6 +58,12 @@ export async function signInGoogle() {
   const { auth, fa } = await sdk();
   await fa.signInWithPopup(auth, new fa.GoogleAuthProvider());
 }
+export async function signInFacebook() {
+  const { auth, fa } = await sdk();
+  const provider = new fa.FacebookAuthProvider();
+  provider.addScope('email');
+  await fa.signInWithPopup(auth, provider);
+}
 export async function resetPassword(email) {
   const { auth, fa } = await sdk();
   await fa.sendPasswordResetEmail(auth, email.trim());
@@ -88,7 +94,8 @@ async function recordMember(user) {
   try { if (sessionStorage.getItem(flag)) return; } catch { /* sin sessionStorage */ }
   const [app, fs] = await Promise.all([firebaseApp(), import('firebase/firestore/lite')]);
   const ref = fs.doc(fs.getFirestore(app), 'members', user.uid);
-  const provider = user.providerData?.[0]?.providerId === 'google.com' ? 'google' : 'password';
+  const pid = user.providerData?.[0]?.providerId;
+  const provider = pid === 'google.com' ? 'google' : pid === 'facebook.com' ? 'facebook' : 'password';
   try {
     await fs.updateDoc(ref, { lastLogin: fs.serverTimestamp() });
   } catch {
@@ -116,6 +123,7 @@ export function errorKey(error) {
     'auth/popup-closed-by-user': 'popupClosed',
     'auth/cancelled-popup-request': 'popupClosed',
     'auth/popup-blocked': 'popupBlocked',
+    'auth/account-exists-with-different-credential': 'otherProvider',
     'auth/network-request-failed': 'network',
     'auth/requires-recent-login': 'recentLogin',
     'auth/operation-not-allowed': 'notEnabled',

@@ -134,10 +134,10 @@ export default function Panel({ page, lang }) {
           [r.email, r.lang, r.source, fmt.format(r.createdAt), <button key="x" className="link-plain" type="button" onClick={() => remove(r)}>{p.remove}</button>])} /> : <p>{p.empty}</p>}
       </>,
       users: <>
-        {kpis([[p.users, u?.total], [p.usersNew7, u?.new7], [p.usersNew30, u?.new30], [p.usersActive7, u?.active7], [p.usersGoogle, u?.google]])}
+        {kpis([[p.users, u?.total], [p.usersNew7, u?.new7], [p.usersNew30, u?.new30], [p.usersActive7, u?.active7], [p.usersGoogle, u?.google], [p.usersFacebook, u?.facebook]])}
         <p className="panel-note">{p.usersNote}</p>
         {members?.length ? <Table head={p.usersCols.slice(0, 4)} rows={[...members].sort((a, b) => b.createdAt - a.createdAt).map((r) =>
-          [r.email, r.provider === 'google' ? 'Google' : (lang === 'en' ? 'Email' : 'Correo'), fmt.format(r.createdAt), fmt.format(r.lastLogin)])} /> : <p>{members ? p.usersEmpty : p.loading}</p>}
+          [r.email, r.provider === 'google' ? 'Google' : r.provider === 'facebook' ? 'Facebook' : (lang === 'en' ? 'Email' : 'Correo'), fmt.format(r.createdAt), fmt.format(r.lastLogin)])} /> : <p>{members ? p.usersEmpty : p.loading}</p>}
       </>,
       pagos: (() => {
         const y = p.pay;

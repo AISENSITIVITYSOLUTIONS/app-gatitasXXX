@@ -20,6 +20,9 @@ export const ANALYTICS = {
 export const AUTH = {
   // Botón «Continuar con Google» (actívalo también en Authentication › Sign-in method).
   google: true,
+  // Botón «Continuar con Facebook»: actívalo solo cuando el proveedor Facebook esté
+  // configurado en Authentication › Sign-in method (ID y secreto de la app de Meta).
+  facebook: false,
   // Pedir cuenta de GatitasXXX para ver la sección «Videos».
   requireForVideos: true,
 };

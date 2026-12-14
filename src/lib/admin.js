@@ -39,6 +39,7 @@ export function memberStats(members, now = new Date()) {
     new30: members.filter((m) => m.createdAt >= ago(29)).length,
     active7: members.filter((m) => m.lastLogin >= ago(6)).length,
     google: members.filter((m) => m.provider === 'google').length,
+    facebook: members.filter((m) => m.provider === 'facebook').length,
   };
 }
 

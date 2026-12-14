@@ -197,6 +197,7 @@ body.modal-open{overflow:hidden}
 .check a{color:var(--gold-2);text-decoration:underline}
 .auth-submit,.auth-google{width:100%;justify-content:center}
 .auth-google{gap:10px}
+.auth-facebook{margin-top:8px}
 .auth-google .icon{width:18px;height:18px;flex:none}
 .auth-or{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}
 .auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}

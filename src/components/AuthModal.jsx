@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AUTH, authConfigured } from '../config/firebase.js';
-import { errorKey, resetPassword, signIn, signInGoogle, signUp, useAuth } from '../lib/auth.js';
+import { errorKey, resetPassword, signIn, signInFacebook, signInGoogle, signUp, useAuth } from '../lib/auth.js';
 import { legalPagesIn } from '../routes.js';
 import { t } from '../i18n.js';
 import { Brand } from './Icons.jsx';
@@ -50,9 +50,9 @@ function AuthModal({ lang, initial, reason, onClose }) {
     if (mode === 'reset') return run(async () => { await resetPassword(email); setMsg({ error: false, text: a.resetSent }); });
     return run(() => (mode === 'signup' ? signUp(email, password) : signIn(email, password)));
   };
-  const google = () => {
+  const social = (fn) => () => {
     if (mode === 'signup' && !adult) { setMsg({ error: true, text: a.mustAccept }); return; }
-    run(signInGoogle);
+    run(fn);
   };
   const title = mode === 'signup' ? a.signupTitle : mode === 'login' ? a.loginTitle : a.resetTitle;
 
@@ -77,11 +77,14 @@ function AuthModal({ lang, initial, reason, onClose }) {
           <button type="submit" className="button button-primary auth-submit" disabled={busy}>
             {mode === 'signup' ? a.signupBtn : mode === 'login' ? a.loginBtn : a.resetBtn}
           </button>
-          {mode !== 'reset' && AUTH.google && <>
+          {mode !== 'reset' && (AUTH.google || AUTH.facebook) && <>
             <div className="auth-or"><span>{a.or}</span></div>
-            <button type="button" className="button button-quiet auth-google" onClick={google} disabled={busy}>
+            {AUTH.google && <button type="button" className="button button-quiet auth-google" onClick={social(signInGoogle)} disabled={busy}>
               <GoogleMark /> {a.google}
-            </button>
+            </button>}
+            {AUTH.facebook && <button type="button" className="button button-quiet auth-google auth-facebook" onClick={social(signInFacebook)} disabled={busy}>
+              <FacebookMark /> {a.facebook}
+            </button>}
           </>}
         </form>}
       <div className="auth-switch">
@@ -99,5 +102,11 @@ function AuthModal({ lang, initial, reason, onClose }) {
 function GoogleMark() {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
     <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.2 14.6 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-1.6H12Z"/>
+  </svg>;
+}
+
+function FacebookMark() {
+  return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/>
   </svg>;
 }

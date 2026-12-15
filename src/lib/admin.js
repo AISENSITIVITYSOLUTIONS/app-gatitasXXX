@@ -64,3 +64,41 @@ export function cleanRecipients(list) {
   const ok = (e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
   return [...new Set(list.map((e) => String(e).trim().toLowerCase()).filter(ok))].slice(0, 10);
 }
+
+// Conteo propio sin cookies (lib/hits.js): documentos visits/AAAA-MM-DD de los últimos días.
+export async function loadHits(days = 30) {
+  if (!authConfigured()) return null;
+  const [app, fs] = await Promise.all([firebaseApp(), import('firebase/firestore/lite')]);
+  const db = fs.getFirestore(app);
+  const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+  const snap = await fs.getDocs(fs.query(fs.collection(db, 'visits'), fs.where(fs.documentId(), '>=', since)));
+  return summarizeHits(snap.docs.map((d) => ({ day: d.id, ...d.data() })), days);
+}
+
+// Resume los contadores diarios: totales, serie por día (con ceros) y repartos de 7 días.
+export function summarizeHits(docs, days = 30, now = new Date()) {
+  const byDay = new Map(docs.map((d) => [d.day, d]));
+  const key = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
+  const series = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const day = key(new Date(now.getTime() - i * 864e5));
+    const d = byDay.get(day) || {};
+    series.push({ day, views: d.v || 0, sessions: d.s || 0, gate: d.p_gate || 0, raw: d });
+  }
+  const last7 = series.slice(-7);
+  const sum = (list, k) => list.reduce((a, x) => a + x[k], 0);
+  const split = (prefix) => {
+    const totals = {};
+    for (const { raw } of last7) for (const [k, v] of Object.entries(raw)) if (k.startsWith(prefix)) totals[k.slice(prefix.length)] = (totals[k.slice(prefix.length)] || 0) + v;
+    return Object.entries(totals).sort((a, b) => b[1] - a[1]);
+  };
+  const today = series[series.length - 1];
+  return {
+    series: series.map(({ raw, ...x }) => x),
+    today: { views: today.views, sessions: today.sessions },
+    yesterday: { views: series[series.length - 2]?.views || 0, sessions: series[series.length - 2]?.sessions || 0 },
+    week: { views: sum(last7, 'views'), sessions: sum(last7, 'sessions') },
+    month: { views: sum(series, 'views'), sessions: sum(series, 'sessions') },
+    sources: split('src_'), pages: split('p_'), devices: split('d_'), langs: split('l_'),
+  };
+}

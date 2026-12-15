@@ -51,6 +51,42 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // Conteo propio de visitas sin cookies (src/lib/hits.js). Cualquiera puede sumar +1 a
+    // contadores conocidos del día (vistas, visitas, origen, sección, dispositivo, idioma);
+    // nadie puede restar, borrar ni escribir otros campos. Solo el admin lo lee.
+    match /visits/{day} {
+      function visitKeys() {
+        return ['v', 's',
+          'src_direct', 'src_google', 'src_bing', 'src_x', 'src_bluesky', 'src_telegram', 'src_reddit', 'src_other',
+          'p_home', 'p_gate', 'p_guides', 'p_legal', 'p_plans', 'p_other',
+          'd_mobile', 'd_desktop', 'l_es', 'l_en'];
+      }
+      function before(k) { return resource == null ? 0 : resource.data.get(k, 0); }
+      function after(k) { return request.resource.data.get(k, 0); }
+      // Cada campo queda igual o sube exactamente 1.
+      function step(k) { return after(k) == before(k) || after(k) == before(k) + 1; }
+      function changed() {
+        return resource == null ? request.resource.data.keys().toSet()
+          : request.resource.data.diff(resource.data).affectedKeys();
+      }
+      // El día va en la hora de México; se acepta solo si está a menos de 2 días de hoy.
+      function dayOk() {
+        return day.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+          && math.abs(timestamp.date(int(day[0:4]), int(day[5:7]), int(day[8:10])).toMillis() - request.time.toMillis()) < 172800000;
+      }
+      allow create, update: if dayOk()
+        && request.resource.data.keys().hasOnly(visitKeys())
+        && changed().size() <= 6
+        && after('v') == before('v') + 1
+        && step('s')
+        && step('src_direct') && step('src_google') && step('src_bing') && step('src_x')
+        && step('src_bluesky') && step('src_telegram') && step('src_reddit') && step('src_other')
+        && step('p_home') && step('p_gate') && step('p_guides') && step('p_legal') && step('p_plans') && step('p_other')
+        && step('d_mobile') && step('d_desktop') && step('l_es') && step('l_en');
+      allow read: if isAdmin();
+      allow delete: if false;
+    }
+
     // Visitas de Google Analytics (las escribe el script diario con la cuenta dueña del
     // proyecto, que no pasa por estas reglas) y destinatarios del correo diario.
     match /stats/{id} {

@@ -28,6 +28,7 @@ function instalar() {
 function reporteDiario() {
   const property = findProperty_();
   const ga = readAnalytics_(property);
+  ga.own = readHits_();
   const subs = countSubscribers_();
   ga.subscribers = subs;
   ga.payPending = pendingOrders_().length;
@@ -38,7 +39,7 @@ function reporteDiario() {
   if (recipients.length) {
     MailApp.sendEmail({
       to: recipients.join(','),
-      subject: `GatitasXXX · ${ga.yesterday.users} visitantes ayer (${ga.yesterday.date})`,
+      subject: `GatitasXXX · ${ga.own.yesterday.sessions} visitas ayer (${ga.yesterday.date})`,
       htmlBody: emailHtml_(ga),
       name: 'GatitasXXX',
     });
@@ -103,6 +104,37 @@ function readAnalytics_(property) {
   };
 }
 
+// ---------- Conteo propio sin cookies (visits/AAAA-MM-DD, src/lib/hits.js) ----------
+function readHits_() {
+  const tz = Session.getScriptTimeZone();
+  const keys = [];
+  for (let i = 30; i >= 1; i--) keys.push(Utilities.formatDate(new Date(Date.now() - i * 864e5), tz, 'yyyy-MM-dd'));
+  const res = UrlFetchApp.fetch(`${FS}/visits?pageSize=300`, { headers: headers_(), muteHttpExceptions: true });
+  const docs = {};
+  if (res.getResponseCode() < 300) {
+    (JSON.parse(res.getContentText()).documents || []).forEach((d) => {
+      const f = {};
+      Object.keys(d.fields || {}).forEach((k) => { f[k] = Number(d.fields[k].integerValue || 0); });
+      docs[d.name.split('/').pop()] = f;
+    });
+  }
+  const days = keys.map((k) => ({ date: k, sessions: (docs[k] || {}).s || 0, views: (docs[k] || {}).v || 0, gate: (docs[k] || {}).p_gate || 0 }));
+  const last7 = keys.slice(-7);
+  const split = (prefix) => {
+    const t = {};
+    last7.forEach((k) => Object.keys(docs[k] || {}).forEach((f) => { if (f.indexOf(prefix) === 0) t[f.slice(prefix.length)] = (t[f.slice(prefix.length)] || 0) + docs[k][f]; }));
+    return Object.keys(t).map((k) => [k, t[k]]).sort((a, b) => b[1] - a[1]);
+  };
+  const sum = (list, k) => list.reduce((a, x) => a + x[k], 0);
+  return {
+    days,
+    yesterday: days[days.length - 1],
+    week: { sessions: sum(days.slice(-7), 'sessions'), views: sum(days.slice(-7), 'views') },
+    month: { sessions: sum(days, 'sessions'), views: sum(days, 'views') },
+    sources: split('src_'), pages: split('p_'), devices: split('d_'),
+  };
+}
+
 // ---------- Firestore (REST con la cuenta dueña del proyecto) ----------
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 function headers_() {
@@ -147,15 +179,22 @@ function emailHtml_(ga) {
     <table style="border-collapse:collapse;width:100%;font:13px sans-serif">${head ? `<tr>${head.map((h) => `<th style="text-align:left;padding:5px 8px;border-bottom:2px solid #ef5f82">${h}</th>`).join('')}</tr>` : ''}
     ${rows.map((r) => `<tr>${r.map((c) => `<td style="padding:5px 8px;border-bottom:1px solid #eee">${esc(c)}</td>`).join('')}</tr>`).join('') || '<tr><td style="padding:5px 8px;color:#888">Sin datos</td></tr>'}</table>`;
   const y = ga.yesterday;
+  const o = ga.own;
   const kpi = (n, l) => `<td style="padding:10px;border:1px solid #eee;border-radius:8px;text-align:center"><div style="font:700 24px sans-serif">${n}</div><div style="font:12px sans-serif;color:#666">${l}</div></td>`;
   return `<div style="max-width:640px;margin:auto;color:#222">
     <h2 style="font:700 20px sans-serif;margin:0 0 4px">GatitasXXX · reporte del ${y.date}</h2>
-    <p style="font:13px sans-serif;color:#666;margin:0 0 14px">Solo cuenta a quienes aceptan cookies de analítica.</p>
-    <table style="width:100%;border-spacing:6px"><tr>${kpi(y.users, 'Visitantes ayer')}${kpi(y.views, 'Páginas vistas ayer')}${kpi(ga.week.users, 'Visitantes 7 días')}${kpi(ga.subscribers.total ?? '—', 'Suscriptores')}</tr></table>
+    <h3 style="margin:14px 0 4px;font:600 15px sans-serif">Todas las visitas (conteo propio, sin cookies)</h3>
+    <table style="width:100%;border-spacing:6px"><tr>${kpi(o.yesterday.sessions, 'Visitas ayer')}${kpi(o.yesterday.views, 'Páginas vistas ayer')}${kpi(o.week.sessions, 'Visitas 7 días')}${kpi(ga.subscribers.total ?? '—', 'Suscriptores')}</tr></table>
+    ${table('Por día (todas las visitas)', o.days.slice(-7).reverse().map((d) => [d.date, d.sessions, d.views, d.gate]), ['Día', 'Visitas', 'Páginas', 'Aviso de edad'])}
+    ${table('De dónde llegan (7 días)', o.sources, ['Origen', 'Visitas'])}
+    ${table('Secciones (7 días)', o.pages, ['Sección', 'Vistas'])}
+    <h3 style="margin:26px 0 4px;font:600 15px sans-serif">Google Analytics</h3>
+    <p style="font:13px sans-serif;color:#666;margin:0 0 8px">Solo cuenta a quienes aceptan cookies de analítica (por eso da menos).</p>
+    <table style="width:100%;border-spacing:6px"><tr>${kpi(y.users, 'Visitantes ayer')}${kpi(y.views, 'Páginas vistas ayer')}${kpi(ga.week.users, 'Visitantes 7 días')}</tr></table>
     ${ga.payPending ? `<p style="font:14px sans-serif;padding:10px;background:#fff3f6;border-radius:8px"><b>${ga.payPending} pago(s) Premium por revisar.</b> <a href="${SITE}/panel/#pagos">Abrir Pagos</a></p>` : ''}
     <p style="font:13px sans-serif">Nuevos suscriptores en 24 h: <b>${ga.subscribers.last24h ?? '—'}</b> · Visitantes 30 días: <b>${ga.month.users}</b></p>
     ${table('Últimos 7 días', ga.days.slice(-7).reverse().map((d) => [d.date, d.users, d.sessions, d.views]), ['Día', 'Visitantes', 'Sesiones', 'Páginas'])}
-    ${table('De dónde llegan (7 días)', ga.sources, ['Origen / medio', 'Sesiones'])}
+    ${table('De dónde llegan según GA (7 días)', ga.sources, ['Origen / medio', 'Sesiones'])}
     ${table('Páginas más vistas (7 días)', ga.pages, ['Página', 'Vistas'])}
     ${table('Países (7 días)', ga.countries, ['País', 'Visitantes'])}
     <p style="font:13px sans-serif;margin-top:22px"><a href="${SITE}/panel/#visitas">Abrir el panel</a> · <a href="https://analytics.google.com/analytics/web/">Google Analytics</a></p>

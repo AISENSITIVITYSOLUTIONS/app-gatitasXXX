@@ -17,3 +17,17 @@ Un script de Google (Apps Script) en la cuenta **murrieta.filipo@gmail.com** cor
 6. Listo: llega el primer correo y la pestaña Visitas se llena. Desde ahí sale cada mañana solo.
 
 Para cambiar quién recibe el correo, usa la pestaña **Visitas** del panel (máximo 10 correos). No hay que tocar el script.
+
+## Conteo propio sin cookies (desde dic-2026)
+
+Google Analytics solo cuenta a quien pulsa «Aceptar» en el aviso de cookies, y casi nadie lo hace.
+Por eso el sitio también lleva un conteo propio y anónimo (`src/lib/hits.js`): cada página vista
+suma +1 en Firestore `visits/AAAA-MM-DD` (vistas `v`, visitas `s`, origen `src_*`, sección `p_*`,
+dispositivo `d_*`, idioma `l_*`). Sin cookies, sin IP y sin identificadores. No cuenta el panel,
+las bajas, ni los navegadores del equipo.
+
+- Panel › Visitas: arriba «Conteo propio», en vivo.
+- Correo diario: primero «Todas las visitas», luego Google Analytics.
+- `p_gate` = vistas del aviso de edad sin confirmar; sirve para ver cuántos se van ahí.
+- Las reglas (`firestore.rules`) solo permiten sumar 1 a campos conocidos del día actual.
+- Tras cambiar `Code.gs`: `clasp push` en `scripts/apps-script`.

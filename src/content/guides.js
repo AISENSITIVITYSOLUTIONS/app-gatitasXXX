@@ -1,7 +1,7 @@
 // Guías de texto (sin material explícito) para que los buscadores entiendan el sitio.
 // Se leen sin pasar la puerta de edad, igual que las páginas legales.
 // Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
-export const GUIDES_UPDATED = '2026-12-12';
+export const GUIDES_UPDATED = '2026-12-15';
 
 export const GUIDES_INDEX = {
   es: { path: '/guias/', title: 'Guías para adultos: cámaras en vivo, privacidad y sitios seguros',
@@ -323,6 +323,67 @@ export const GUIDES = [
         ] },
         { h: 'Start with the free stuff', p: [
           'The GatitasXXX home page has free videos and live models to watch without paying. If you decide to interact, read our etiquette and privacy guides too.',
+        ] },
+      ],
+    },
+  },
+  {
+    key: 'fin-de-ano',
+    es: {
+      path: '/guias/camaras-en-vivo-fin-de-ano/',
+      title: 'Cámaras en vivo en fin de año: shows temáticos, horarios y privacidad en las fiestas',
+      description: 'Cámaras para adultos en diciembre y año nuevo: shows temáticos, horas con más modelos en línea, presupuesto y privacidad en las fiestas.',
+      sections: [
+        { p: ['Diciembre cambia el ritmo de los sitios de cámaras en vivo: muchas personas tienen días libres, hay más gente conectada y varias modelos preparan shows temáticos. Esta guía te ayuda a aprovechar la temporada sin gastar de más y sin sustos de privacidad en casa llena.'] },
+        { h: 'Shows temáticos de temporada', p: [
+          'Es común ver salas con decoración y disfraces navideños, juegos en el chat con metas especiales y cuentas regresivas de año nuevo. Revisa la descripción de la sala: ahí la modelo suele explicar la meta del show y qué pasa al alcanzarla.',
+        ] },
+        { h: 'Cuándo hay más modelos en línea', list: true, p: [
+          'Las noches y los fines de semana suelen tener más salas abiertas que las mañanas.',
+          'En días festivos los horarios cambian: algunas modelos se toman descanso y otras transmiten más. Guarda tus favoritas para recibir aviso cuando se conecten.',
+          'Si buscas modelos que hablen español, filtra por categoría o idioma; en la portada de GatitasXXX tienes las categorías a un clic.',
+        ] },
+        { h: 'Tu presupuesto en temporada de gastos', list: true, p: [
+          'Diciembre ya trae muchos gastos. Fija una cantidad para las cámaras antes de entrar y no la mezcles con el dinero de regalos o viajes.',
+          'Desconfía de las ofertas de tokens «solo hoy»: compra el paquete pequeño y decide después.',
+          'Mirar salas públicas sigue siendo gratis; no necesitas pagar para disfrutar de los shows de temporada.',
+        ] },
+        { h: 'Privacidad con la casa llena', list: true, p: [
+          'Usa una ventana privada o de incógnito y cierra la sesión al terminar, sobre todo en computadoras o tabletas compartidas.',
+          'Desactiva las notificaciones del sitio en el teléfono si alguien más puede ver tu pantalla.',
+          'Revisa que el nombre del cargo en tu estado de cuenta sea discreto; los sitios serios lo dicen en su página de pagos.',
+        ] },
+        { h: 'Para empezar', p: [
+          'En la portada de GatitasXXX tienes modelos en vivo por categoría y videos gratis. Si es tu primera vez, lee también nuestro glosario y la guía de privacidad. Solo para mayores de 18 años.',
+        ] },
+      ],
+    },
+    en: {
+      path: '/en/guides/holiday-live-cams/',
+      title: 'Live cams over the holidays: themed shows, peak hours and privacy',
+      description: 'Adult live cams in December and New Year: themed shows, peak hours, and keeping your budget and privacy safe over the holidays.',
+      sections: [
+        { p: ['December changes the pace of live cam sites: many people have days off, more viewers are online and many models plan themed shows. This guide helps you enjoy the season without overspending or privacy scares in a full house.'] },
+        { h: 'Seasonal themed shows', p: [
+          'Expect rooms with holiday decorations and costumes, chat games with special goals and New Year countdowns. Read the room description: models usually explain the show goal and what happens when it is reached.',
+        ] },
+        { h: 'When more models are online', list: true, p: [
+          'Evenings and weekends usually have more open rooms than mornings.',
+          'Holiday schedules shift: some models take a break and others stream more. Save your favorites to get an alert when they go live.',
+          'To find Spanish-speaking models, filter by category or language; the GatitasXXX home page has categories one click away.',
+        ] },
+        { h: 'Your budget in a spending season', list: true, p: [
+          'December already brings plenty of expenses. Set an amount for cams before you start and keep it apart from gift or travel money.',
+          'Be wary of "today only" token deals: buy the small pack and decide later.',
+          'Watching public rooms is still free; you do not need to pay to enjoy seasonal shows.',
+        ] },
+        { h: 'Privacy in a full house', list: true, p: [
+          'Use a private or incognito window and sign out when you finish, especially on shared computers or tablets.',
+          'Turn off the site notifications on your phone if someone else can see your screen.',
+          'Check that the charge name on your statement is discreet; reputable sites state it on their payment page.',
+        ] },
+        { h: 'Get started', p: [
+          'The GatitasXXX home page has live models by category and free videos. If it is your first time, read our glossary and privacy guide too. For adults 18 and over only.',
         ] },
       ],
     },

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Brand, PartnerLink } from './Icons.jsx';
 import LangSwitch from './LangSwitch.jsx';
 import { saveAgeConfirmation } from '../lib/age.js';
+import { countVisit } from '../lib/hits.js';
 import { guidesIn, legalPagesIn } from '../routes.js';
 import { GUIDES_INDEX } from '../content/guides.js';
 import { t } from '../i18n.js';
@@ -13,7 +14,8 @@ export default function AgeGate({ lang = 'es', path = '/', onConfirm }) {
   const [terms, privacy] = legalPagesIn(lang);
   const enter = useRef(null);
   useEffect(() => { enter.current?.focus(); }, []);
-  const accept = () => { saveAgeConfirmation(); onConfirm(); };
+  // Al entrar se cuenta la vista de la portada (el aviso ya se contó como «gate»).
+  const accept = () => { saveAgeConfirmation(); onConfirm(); countVisit(); };
   return <div className="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-text">
     <div className="age-card">
       <div className="age-top"><Brand /><LangSwitch lang={lang} path={path} /></div>

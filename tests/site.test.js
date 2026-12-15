@@ -195,7 +195,7 @@ test('panel de admin: estado de afiliados, guías y usuarios', async () => {
     { provider: 'google', createdAt: new Date(2026, 11, 10), lastLogin: new Date(2026, 11, 11) },
     { provider: 'password', createdAt: new Date(2026, 10, 1), lastLogin: new Date(2026, 10, 2) },
   ], now);
-  assert.deepEqual(s, { total: 2, new7: 1, new30: 1, active7: 1, google: 1 });
+  assert.deepEqual(s, { total: 2, new7: 1, new30: 1, active7: 1, google: 1, facebook: 0 });
   assert.deepEqual(Object.keys(UI.en.panel.tabs).sort(), Object.keys(UI.es.panel.tabs).sort());
 });
 

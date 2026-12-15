@@ -7,6 +7,9 @@ import App from './App.jsx';
 import './styles.css';
 import { captureAttribution, readAttribution, withSubId } from './lib/attribution.js';
 import { track } from './lib/analytics.js';
+import { countVisit } from './lib/hits.js';
+import { readAgeConfirmation } from './lib/age.js';
+import { SITE } from './config/site.js';
 
 // Campañas pagadas: guarda utm_* y cid de la llegada; al abrir un enlace de afiliado
 // mide el clic en GA (si hay consentimiento) y le pasa el cid si el programa admite sub-ID.
@@ -21,3 +24,6 @@ document.addEventListener('click', (e) => {
 }, true);
 
 hydrateRoot(document.getElementById('root'), <React.StrictMode><App /></React.StrictMode>);
+
+// Conteo propio sin cookies (lib/hits.js): cuenta todas las visitas, acepten o no Analytics.
+countVisit({ gated: !readAgeConfirmation(SITE.ageGateDays) });

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { t } from '../i18n.js';
 import { signInGoogle, signOutUser, useAuth } from '../lib/auth.js';
 import { isAdmin, loadList, removeSubscriber, summarize, toCsv } from '../lib/subscribe.js';
-import { DEFAULT_RECIPIENTS, affiliateStatus, guideList, loadMembers, loadVisits, memberStats, saveRecipients } from '../lib/admin.js';
+import { DEFAULT_RECIPIENTS, affiliateStatus, guideList, loadHits, loadMembers, loadVisits, memberStats, saveRecipients } from '../lib/admin.js';
 import { SITE } from '../config/site.js';
 import { isOwn, markInternal } from '../lib/analytics.js';
 import { approveOrder, loadOrders, loadSubscriptions, rejectOrder, revokeSubscription, safeProofImg } from '../lib/premium.js';
@@ -23,6 +23,7 @@ export default function Panel({ page, lang }) {
   const [error, setError] = useState(false);
   const [installEvt, setInstallEvt] = useState(null);
   const [visits, setVisits] = useState(null);
+  const [hits, setHits] = useState(null);
   const [subs, setSubs] = useState(null);
   const [orders, setOrders] = useState(null);
   const [proofView, setProofView] = useState('');
@@ -48,6 +49,7 @@ export default function Panel({ page, lang }) {
       loadSubscriptions().then(setSubs).catch(() => setSubs([]));
       loadOrders().then(setOrders).catch(() => setOrders([]));
     }
+    loadHits().then((h) => setHits(h || { none: true })).catch(() => setHits({ none: true }));
     loadVisits().then((v) => { setVisits(v || { data: null }); setMailList((v?.recipients || DEFAULT_RECIPIENTS).join('\n')); }).catch(() => setVisits({ data: null }));
   }, []);
   useEffect(() => { if (admin) { markInternal(); load(); } }, [admin, load]);
@@ -96,7 +98,24 @@ export default function Panel({ page, lang }) {
       visitas: (() => {
         const g = visits?.data;
         const v = p.v;
+        const o = v.own;
         return <>
+          <h2>{o.title}</h2>
+          <p className="panel-note">{o.note}</p>
+          {!hits ? <p>{p.loading}</p> : hits.none || !hits.month.views ? <p className="panel-note">{o.none}</p> : <>
+            {kpis([[o.today, hits.today.sessions], [o.yesterday, hits.yesterday.sessions], [o.week, hits.week.sessions], [o.month, hits.month.sessions], [o.views7, hits.week.views]])}
+            <Bars title={o.perDay} days={hits.series.map((d) => ({ day: d.day, subs: d.sessions }))} />
+            <Table head={o.cols} rows={[...hits.series].reverse().slice(0, 14).map((d) => [d.day, d.sessions, d.views, d.gate])} />
+            <div className="panel-split">
+              <div><h2>{o.sources}</h2><Table rows={hits.sources} /></div>
+              <div><h2>{o.pages}</h2><Table rows={hits.pages} /></div>
+            </div>
+            <div className="panel-split">
+              <div><h2>{o.devices}</h2><Table rows={hits.devices} /></div>
+              <div />
+            </div>
+          </>}
+          <h2>{o.gaTitle}</h2>
           {!visits ? <p>{p.loading}</p> : !g ? <p className="panel-note">{v.none}</p> : <>
             {kpis([[v.yUsers, g.yesterday.users], [v.yViews, g.yesterday.views], [v.w, g.week.users], [v.m, g.month.users]])}
             <p className="panel-note">{v.updated}: {fmt.format(new Date(g.updatedAt))}</p>

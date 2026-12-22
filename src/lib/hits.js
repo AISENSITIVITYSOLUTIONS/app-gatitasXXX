@@ -15,7 +15,7 @@ export const PAGES = ['home', 'gate', 'guides', 'legal', 'plans', 'other'];
 export const VISIT_KEYS = ['v', 's', ...SOURCES.map((k) => `src_${k}`), ...PAGES.map((k) => `p_${k}`), 'd_mobile', 'd_desktop', ...LANGS.map((l) => `l_${l}`)];
 
 const SESSION = 'gx-hit-session';
-const SKIP = /^\/(panel|baja|zonas|(en|zh|hi|fr)\/(panel|unsubscribe))\//;
+const SKIP = /^\/(panel|baja|zonas|(en|zh|hi)\/(panel|unsubscribe))\//;
 
 // Fecha del día en la Ciudad de México (igual que el correo diario).
 export function dayKey(now = new Date()) {
@@ -44,9 +44,9 @@ export function sourceOf(utm, referrer, ownHost) {
 // Sección del sitio. `gated` = la portada mostró el aviso de edad (aún no confirma).
 export function pageOf(path, gated) {
   if (Object.values(HOME).includes(path)) return gated ? 'gate' : 'home';
-  if (/^\/(guias|(en|zh|hi|fr)\/guides)\//.test(path)) return 'guides';
+  if (/^\/(guias|(en|zh|hi)\/guides)\//.test(path)) return 'guides';
   if (/^\/(planes|en\/plans)\//.test(path)) return 'plans';
-  if (/^\/(terminos|privacidad|2257|reportar|(en|zh|hi|fr)\/(terms|privacy|2257|report))\//.test(path)) return 'legal';
+  if (/^\/(terminos|privacidad|2257|reportar|(en|zh|hi)\/(terms|privacy|2257|report))\//.test(path)) return 'legal';
   return 'other';
 }
 

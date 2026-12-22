@@ -18,7 +18,7 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 254
         && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
-        && request.resource.data.lang in ['es', 'en', 'zh', 'hi', 'fr']
+        && request.resource.data.lang in ['es', 'en', 'zh', 'hi']
         && request.resource.data.source is string
         && request.resource.data.source.size() <= 120
         && request.resource.data.consent == true
@@ -31,7 +31,7 @@ service cloud.firestore {
     // Conteo anónimo de bajas (sin correo), para las métricas del panel.
     match /unsubscribes/{id} {
       allow create: if request.resource.data.keys().hasOnly(['lang', 'createdAt'])
-        && request.resource.data.lang in ['es', 'en', 'zh', 'hi', 'fr']
+        && request.resource.data.lang in ['es', 'en', 'zh', 'hi']
         && request.resource.data.createdAt == request.time;
       allow read: if isAdmin();
     }
@@ -59,7 +59,7 @@ service cloud.firestore {
         return ['v', 's',
           'src_direct', 'src_google', 'src_bing', 'src_x', 'src_bluesky', 'src_telegram', 'src_reddit', 'src_other',
           'p_home', 'p_gate', 'p_guides', 'p_legal', 'p_plans', 'p_other',
-          'd_mobile', 'd_desktop', 'l_es', 'l_en', 'l_zh', 'l_hi', 'l_fr'];
+          'd_mobile', 'd_desktop', 'l_es', 'l_en', 'l_zh', 'l_hi'];
       }
       function before(k) { return resource == null ? 0 : resource.data.get(k, 0); }
       function after(k) { return request.resource.data.get(k, 0); }
@@ -82,7 +82,7 @@ service cloud.firestore {
         && step('src_direct') && step('src_google') && step('src_bing') && step('src_x')
         && step('src_bluesky') && step('src_telegram') && step('src_reddit') && step('src_other')
         && step('p_home') && step('p_gate') && step('p_guides') && step('p_legal') && step('p_plans') && step('p_other')
-        && step('d_mobile') && step('d_desktop') && step('l_es') && step('l_en') && step('l_zh') && step('l_hi') && step('l_fr');
+        && step('d_mobile') && step('d_desktop') && step('l_es') && step('l_en') && step('l_zh') && step('l_hi');
       allow read: if isAdmin();
       allow delete: if false;
     }

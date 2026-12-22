@@ -1,6 +1,6 @@
 // Espacios de afiliado. Pega aquí lo que te den los paneles de cada programa y
 // vuelve a compilar (npm run build) y desplegar. Un espacio vacío muestra «Muy pronto».
-// Los textos visibles van aquí en `es` (español) y `en` (inglés); los demás idiomas, en src/locales/.
+// Los textos visibles van aquí en `es` (español) y `en` (inglés); chino e hindi, en src/locales/.
 // Lo que no esté traducido ahí sale en inglés.
 //
 // Cada programa admite tres formas, de la más simple a la más completa (usa una):

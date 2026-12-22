@@ -1,5 +1,18 @@
 # Cambios
 
+## 2026-12-22 — prueba con videos de XVideos
+
+- 48 videos de XVideos debajo del catálogo de TubeProfit, solo con sesión iniciada, con su reproductor oficial (`src/config/xvideos.js`). Sin sesión no se carga nada de XVideos. No pagan comisión ni forman parte de Premium. Se apaga con `XVIDEOS_ENABLED`.
+- `scripts/check-xvideos.mjs` compara la lista con los videos que XVideos ha borrado.
+- Términos, privacidad, 2257, reportes y pie de página actualizados en los cuatro idiomas.
+
+## 2026-12-22 — chino e hindi
+
+- Versiones completas en chino simplificado (/zh/) e hindi (/hi/): aviso de edad, portada, cuentas, boletín, 7 guías, páginas legales y «Anúnciate aquí». Los textos viven en `src/locales/`; lo que falte sale en inglés y una guía sin traducir no aparece en ese idioma.
+- Selector de idioma con los cuatro siempre a la vista, sin menú: en fila en la barra superior y en el aviso de edad; en el celular, en un renglón propio debajo de la barra. hreflang y sitemap con los cuatro idiomas (52 direcciones).
+- Los planes Premium (se pagan en México) y el panel siguen solo en español e inglés.
+- `firestore.rules` acepta `zh` y `hi` en el boletín y en el conteo de visitas: publicar reglas y hosting juntos.
+
 ## 2026-12-22 — patrocinadores directos
 
 - Franja de patrocinadores en la portada (`src/config/sponsors.js`): hasta 3 anuncios marcados «Patrocinador», con fecha de fin automática y sin scripts de terceros. Vacía, solo muestra «Anúnciate aquí». Se oculta con Premium.

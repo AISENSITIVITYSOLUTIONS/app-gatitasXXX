@@ -1,3 +1,5 @@
+import { LOCALES } from '../locales/index.js';
+
 // Datos generales del sitio.
 export const SITE = {
   name: 'GatitasXXX',
@@ -7,9 +9,9 @@ export const SITE = {
   // Responsable del sitio y contacto para avisos legales, DMCA y reportes.
   operator: 'Felipe de Jesús de Alba Murrieta',
   contactEmail: 'murrieta.filipo@gmail.com',
-  country: { es: 'México', en: 'Mexico' },
+  country: { es: 'México', en: 'Mexico', zh: LOCALES.zh.site.country, hi: LOCALES.hi.site.country },
   // Fecha de la última revisión de las páginas legales.
-  legalUpdated: { es: '22 de diciembre de 2026', en: 'December 22, 2026' },
+  legalUpdated: { es: '22 de diciembre de 2026', en: 'December 22, 2026', zh: LOCALES.zh.site.legalUpdated, hi: LOCALES.hi.site.legalUpdated },
   // Días que se recuerda la confirmación de edad en este navegador.
   ageGateDays: 30,
 };

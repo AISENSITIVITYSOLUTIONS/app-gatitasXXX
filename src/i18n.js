@@ -1,7 +1,10 @@
-// Textos de la interfaz en español (es) e inglés (en).
+// Textos de la interfaz en español (es) e inglés (en); chino (zh) e hindi (hi) en src/locales/.
 // Los textos de los espacios y ofertas están en config/affiliates.js; los legales en pages/.
+import { LOCALES } from './locales/index.js';
+
 export const UI = {
   es: {
+    noscript: 'Sitio exclusivo para mayores de 18 años. Activa JavaScript para confirmar tu edad y entrar.',
     htmlLang: 'es', locale: 'es_MX', langName: 'Español', short: 'ES',
     skip: 'Ir al contenido', home: 'inicio', mainNav: 'Navegación principal', legalNav: 'Legal',
     adultPill: 'Solo +18', adultPillTitle: 'Solo para mayores de 18 años',
@@ -34,6 +37,7 @@ export const UI = {
       unlock: 'Crear cuenta gratis', tileLocked: 'Gratis con registro',
       watch: (n) => `Ver en ${n}`, more: 'Miles de videos más en', showMore: 'Ver más videos',
     },
+    xv: { title: 'Más videos, de XVideos', text: 'Se ven aquí mismo con el reproductor oficial de XVideos. Piden tu cuenta gratis y no nos pagan comisión.', unlock: (n) => `Crea tu cuenta gratis y ve ${n} videos`, close: 'Cerrar', source: (c) => `Canal: ${c}. El video lo entrega y aloja XVideos.`, report: 'Reportar este video', reportPath: '/reportar/' },
     cams: { label: 'Sitios de cámaras en vivo', live: 'En vivo', enter: 'Entrar', filter: 'Categorías de cámaras', more: (c) => `Ver más ${c} en vivo ↗`, moreAll: 'Ver todas las cámaras en vivo ↗', blocked: 'Tu bloqueador de anuncios está ocultando las cámaras en vivo. Desactívalo para este sitio o ábrelas directo en Stripchat.', open: 'Abrir cámaras en Stripchat ↗' },
     slotFrameTitle: (n) => `${n}: contenido de afiliado`,
     slotNote: (n) => `Abre ${n} en una pestaña nueva · Enlace de afiliado`,
@@ -42,7 +46,7 @@ export const UI = {
     videosLabel: 'Sitios de videos para adultos',
     offerSoon: 'Pronto', offerOpen: 'Abrir', offerAd: 'Enlace de afiliado',
     offersNote: 'Algunos enlaces son de afiliado: si te registras, podemos recibir una comisión sin costo para ti.',
-    footerFine: (name, rta) => `Sitio exclusivo para mayores de 18 años. ${name} no produce ni aloja contenido: muestra widgets y enlaces de afiliado de terceros, que pueden pagarnos una comisión. Todas las personas que aparecen en el contenido de esos terceros son mayores de edad según sus propias verificaciones. Etiqueta ${rta}.`,
+    footerFine: (name, rta) => `Sitio exclusivo para mayores de 18 años. ${name} no produce ni aloja contenido: muestra widgets y enlaces de afiliado de terceros, que pueden pagarnos una comisión, y videos insertados de XVideos. Todas las personas que aparecen en el contenido de esos terceros son mayores de edad según sus propias verificaciones. Etiqueta ${rta}.`,
     rtaTitle: 'Sitio etiquetado RTA: los controles parentales pueden bloquearlo',
     legalEyebrow: 'Legal', legalUpdated: 'Última actualización:', legalOther: 'Otras páginas legales', backHome: 'Volver al inicio →',
     auth: {
@@ -112,7 +116,7 @@ export const UI = {
     advertise: {
       intro: 'Vendemos espacios fijos en la portada directamente a marcas y sitios para adultos. El dinero ayuda a mantener el sitio gratis.',
       sections: (n) => [
-        ['Qué incluye', [`Uno de los ${n} lugares de la portada, en español y en inglés, marcado como «Patrocinador».`, 'Tu nombre, una línea de texto, una imagen (600 × 300) y un enlace a tu sitio.', 'El sitio es nuevo y todavía recibe pocas visitas: antes de que pagues te mandamos el conteo real.']],
+        ['Qué incluye', [`Uno de los ${n} lugares de la portada, en todos los idiomas del sitio, marcado como «Patrocinador».`, 'Tu nombre, una línea de texto, una imagen (600 × 300) y un enlace a tu sitio.', 'El sitio es nuevo y todavía recibe pocas visitas: antes de que pagues te mandamos el conteo real.']],
         ['Qué no aceptamos', ['Contenido o textos que involucren o sugieran menores, violencia o falta de consentimiento.', 'Sitios con videos robados o filtrados, prostitución, drogas, apuestas ilegales o estafas.', 'Ventanas emergentes, redirecciones, descargas automáticas, scripts o píxeles de rastreo.']],
         ['Cómo funciona', ['Escríbenos con tu enlace, la imagen y las fechas que quieres.', 'Revisamos el sitio y acordamos el precio y la forma de pago por correo.', 'Publicamos el anuncio al confirmar el pago y se retira solo al terminar el periodo.']],
       ],
@@ -197,6 +201,7 @@ export const UI = {
     },
   },
   en: {
+    noscript: 'For adults 18 and over only. Turn on JavaScript to confirm your age and enter.',
     htmlLang: 'en', locale: 'en_US', langName: 'English', short: 'EN',
     skip: 'Skip to content', home: 'home', mainNav: 'Main navigation', legalNav: 'Legal',
     adultPill: '18+ only', adultPillTitle: 'For adults 18 and over only',
@@ -229,6 +234,7 @@ export const UI = {
       unlock: 'Create free account', tileLocked: 'Free with sign-up',
       watch: (n) => `Watch on ${n}`, more: 'Thousands more videos on', showMore: 'Show more videos',
     },
+    xv: { title: 'More videos, from XVideos', text: 'Watch right here in the official XVideos player. They need your free account and pay us no commission.', unlock: (n) => `Create a free account and watch ${n} videos`, close: 'Close', source: (c) => `Channel: ${c}. The video is delivered and hosted by XVideos.`, report: 'Report this video', reportPath: '/en/report/' },
     cams: { label: 'Live cam sites', live: 'Live', enter: 'Enter', filter: 'Cam categories', more: (c) => `More ${c} live ↗`, moreAll: 'See all live cams ↗', blocked: 'Your ad blocker is hiding the live cams. Turn it off for this site or open them directly on Stripchat.', open: 'Open cams on Stripchat ↗' },
     slotFrameTitle: (n) => `${n}: affiliate content`,
     slotNote: (n) => `Opens ${n} in a new tab · Affiliate link`,
@@ -237,7 +243,7 @@ export const UI = {
     videosLabel: 'Adult video sites',
     offerSoon: 'Soon', offerOpen: 'Open', offerAd: 'Affiliate link',
     offersNote: 'Some links are affiliate links: if you sign up, we may earn a commission at no cost to you.',
-    footerFine: (name, rta) => `For adults 18 and over only. ${name} does not produce or host content: it shows third-party affiliate widgets and links, which may pay us a commission. Everyone appearing in that third-party content is an adult according to the providers’ own verification. Label ${rta}.`,
+    footerFine: (name, rta) => `For adults 18 and over only. ${name} does not produce or host content: it shows third-party affiliate widgets and links, which may pay us a commission, and embedded XVideos videos. Everyone appearing in that third-party content is an adult according to the providers’ own verification. Label ${rta}.`,
     rtaTitle: 'RTA-labeled site: parental controls can block it',
     legalEyebrow: 'Legal', legalUpdated: 'Last updated:', legalOther: 'Other legal pages', backHome: 'Back to home →',
     auth: {
@@ -307,7 +313,7 @@ export const UI = {
     advertise: {
       intro: 'We sell fixed spots on the home page directly to adult brands and sites. The money helps keep the site free.',
       sections: (n) => [
-        ['What you get', [`One of ${n} home page spots, in Spanish and English, labelled “Sponsor”.`, 'Your name, one line of text, an image (600 × 300) and a link to your site.', 'The site is new and still gets few visits: we send you the real count before you pay.']],
+        ['What you get', [`One of ${n} home page spots, in every site language, labelled “Sponsor”.`, 'Your name, one line of text, an image (600 × 300) and a link to your site.', 'The site is new and still gets few visits: we send you the real count before you pay.']],
         ['What we don’t accept', ['Content or wording that involves or suggests minors, violence or lack of consent.', 'Sites with stolen or leaked videos, prostitution, drugs, illegal gambling or scams.', 'Pop-ups, redirects, automatic downloads, scripts or tracking pixels.']],
         ['How it works', ['Write to us with your link, the image and the dates you want.', 'We review the site and agree the price and payment method by email.', 'We publish the ad once payment is confirmed, and it comes down by itself when the period ends.']],
       ],
@@ -392,5 +398,8 @@ export const UI = {
     },
   },
 };
+
+// Lo que un idioma agregado no traduzca (planes y panel de admin) sale en inglés.
+for (const [lang, l] of Object.entries(LOCALES)) UI[lang] = { ...UI.en, ...l.ui };
 
 export const t = (lang) => UI[lang] || UI.es;

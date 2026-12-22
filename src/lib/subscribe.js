@@ -5,6 +5,7 @@
 import { SITE } from '../config/site.js';
 import { authConfigured } from '../config/firebase.js';
 import { firebaseApp } from './firebaseApp.js';
+import { LANGS, translatePath } from '../routes.js';
 
 export const ADMINS = ['murrieta.filipo@gmail.com'];
 export const isAdmin = (user) => Boolean(user?.email && ADMINS.includes(user.email.toLowerCase()));
@@ -21,7 +22,7 @@ export function newToken() {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export const unsubscribePath = (lang) => (lang === 'en' ? '/en/unsubscribe/' : '/baja/');
+export const unsubscribePath = (lang) => translatePath('/baja/', LANGS.includes(lang) ? lang : 'es');
 export const unsubscribeUrl = (token, lang = 'es') => `${SITE.url}${unsubscribePath(lang)}?t=${token}`;
 export const validToken = (token) => /^[a-f0-9]{32}$/.test(String(token ?? ''));
 
@@ -44,7 +45,7 @@ export async function subscribe({ email, lang, source }) {
   const token = newToken();
   const clean = cleanEmail(email);
   await fs.setDoc(fs.doc(store, 'subscribers', token), {
-    email: clean, lang: lang === 'en' ? 'en' : 'es', source: String(source || '/').slice(0, 120),
+    email: clean, lang: LANGS.includes(lang) ? lang : 'es', source: String(source || '/').slice(0, 120),
     consent: true, createdAt: fs.serverTimestamp(),
   });
   const saved = { token, email: clean, lang };
@@ -61,7 +62,7 @@ export async function unsubscribe(token, lang = 'es') {
     throw error;
   }
   // Conteo anónimo de bajas (sin correo) para las métricas.
-  await fs.addDoc(fs.collection(store, 'unsubscribes'), { lang: lang === 'en' ? 'en' : 'es', createdAt: fs.serverTimestamp() }).catch(() => {});
+  await fs.addDoc(fs.collection(store, 'unsubscribes'), { lang: LANGS.includes(lang) ? lang : 'es', createdAt: fs.serverTimestamp() }).catch(() => {});
   if (savedSubscription()?.token === token) remember(null);
   return { already: false };
 }

@@ -3,6 +3,8 @@ import { PLANS_ENABLED } from '../config/plans.js';
 import { legalPagesIn, HOME } from '../routes.js';
 import { t } from '../i18n.js';
 import { BODIES_EN } from './LegalEn.jsx';
+import { BODIES_ZH } from './LegalZh.jsx';
+import { BODIES_HI } from './LegalHi.jsx';
 import { CookieSettingsButton } from '../components/CookieNotice.jsx';
 
 const Mail = () => <b>{SITE.contactEmail}</b>;
@@ -15,7 +17,7 @@ function Terminos() {
     <h2>1. Solo personas adultas</h2>
     <p>El sitio es exclusivamente para personas de 18 años o más, o de la mayoría de edad que establezca la ley de su lugar de residencia si es mayor. Está prohibido el acceso a menores. Si ver material para adultos está prohibido donde te encuentras, no entres. Eres responsable de impedir que menores usen tu dispositivo para acceder al sitio.</p>
     <h2>2. Qué es {SITE.name}</h2>
-    <p>{SITE.name} es un directorio que muestra widgets, banners y enlaces de afiliado proporcionados por programas de terceros (como Stripcash/Stripchat, CrakRevenue y TubeProfit). {SITE.name} no produce, aloja, transmite ni almacena videos, imágenes ni transmisiones en vivo: todo ese contenido se sirve desde los servidores de cada proveedor, bajo sus propios términos, políticas y verificaciones.</p>
+    <p>{SITE.name} es un directorio que muestra widgets, banners y enlaces de afiliado proporcionados por programas de terceros (como Stripcash/Stripchat, CrakRevenue y TubeProfit). También muestra una selección de videos de XVideos insertados con el reproductor oficial de esa plataforma; no son enlaces de afiliado, no recibimos comisión por ellos y no forman parte de ningún plan de pago. {SITE.name} no produce, aloja, transmite ni almacena videos, imágenes ni transmisiones en vivo: todo ese contenido se sirve desde los servidores de cada proveedor, bajo sus propios términos, políticas y verificaciones.</p>
     <h2>3. Enlaces de afiliado y patrocinadores</h2>
     <p>Algunos enlaces y widgets son de afiliado: si te registras o compras en un sitio de terceros, {SITE.name} puede recibir una comisión, sin costo adicional para ti. Cualquier pago, suscripción o reembolso se gestiona directamente con ese tercero. Los espacios marcados «Patrocinador» son anuncios pagados por terceros; {SITE.name} no controla sus sitios ni sus productos.</p>
     {PLANS_ENABLED && <>
@@ -55,7 +57,7 @@ function Privacidad() {
     <p>El servicio de alojamiento registra de forma técnica datos como la dirección IP y el navegador para entregar las páginas y protegerlas contra abusos, conforme a sus propias políticas.</p>
     {PLANS_ENABLED && <p>Si compras un plan Premium guardamos tu orden (plan, monto, concepto, método de pago, la clave de rastreo o folio y la foto del comprobante que subas) para confirmar el depósito y activar tu acceso. Solo el administrador la ve. La guardamos mientras tengas cuenta y el tiempo que exijan las leyes fiscales.</p>}
     <h2>Lo que guardan terceros</h2>
-    <p>Los widgets, banners y enlaces de afiliado se cargan desde los servidores de cada programa (Stripchat/Stripcash, CrakRevenue, TubeProfit u otros). Esos terceros pueden usar cookies y tecnologías similares para medir visitas, atribuir comisiones y mostrar contenido. Lo que hagan con tus datos se rige por sus propios avisos de privacidad, que te recomendamos leer antes de registrarte con ellos.</p>
+    <p>Los widgets, banners y enlaces de afiliado se cargan desde los servidores de cada programa (Stripchat/Stripcash, CrakRevenue, TubeProfit u otros). Los videos de XVideos se cargan desde los servidores de XVideos solo si iniciaste sesión: al mostrar las miniaturas y al abrir un video, esa plataforma recibe tu dirección IP y datos de tu navegador, y su reproductor puede usar cookies y mostrar anuncios (<a href="https://info.xvideos.net/legal/privacy" target="_blank" rel="noopener noreferrer">su política de privacidad</a>). Esos terceros pueden usar cookies y tecnologías similares para medir visitas, atribuir comisiones y mostrar contenido. Lo que hagan con tus datos se rige por sus propios avisos de privacidad, que te recomendamos leer antes de registrarte con ellos.</p>
     <h2>Tus derechos</h2>
     <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), o los equivalentes de tu país, escribiendo a <Mail />. Si no tienes cuenta ni estás suscrito al boletín, no tendremos información asociada a ti.</p>
     <h2>Menores de edad</h2>
@@ -65,16 +67,16 @@ function Privacidad() {
 
 function Aviso2257() {
   return <>
-    <p>{SITE.name} no es productor primario ni secundario (según se definen en 18 U.S.C. § 2257 y 28 C.F.R. Parte 75) de ningún material visual sexualmente explícito. El sitio no produce, aloja ni almacena ese material: solo muestra widgets y enlaces que entregan directamente programas de afiliados de terceros desde sus propios servidores.</p>
+    <p>{SITE.name} no es productor primario ni secundario (según se definen en 18 U.S.C. § 2257 y 28 C.F.R. Parte 75) de ningún material visual sexualmente explícito. El sitio no produce, aloja ni almacena ese material: solo muestra widgets y enlaces que entregan directamente programas de afiliados de terceros desde sus propios servidores, y videos insertados con el reproductor oficial de XVideos, que esa plataforma aloja y entrega.</p>
     <p>Los registros que exige la ley sobre la edad e identidad de las personas que aparecen en ese material los conserva cada productor o plataforma de origen. Consulta el aviso 2257 publicado en el sitio de cada proveedor.</p>
-    <p>Todas las personas que aparecen en el contenido de los programas enlazados deben ser mayores de 18 años en el momento de la producción o transmisión, conforme a las políticas de esos programas. Si encuentras algo que pueda contravenirlo, repórtalo de inmediato en <a href="/reportar/">Reportar contenido</a>; retiraremos el widget o enlace mientras se revisa.</p>
+    <p>Todas las personas que aparecen en el contenido de los programas enlazados y de los videos insertados deben ser mayores de 18 años en el momento de la producción o transmisión, conforme a las políticas de esos programas y plataformas. Si encuentras algo que pueda contravenirlo, repórtalo de inmediato en <a href="/reportar/">Reportar contenido</a>; retiraremos el widget, enlace o video mientras se revisa.</p>
   </>;
 }
 
 function Reportar() {
   return <>
     <h2>Menores o contenido no consentido</h2>
-    <p>Si ves algo que pueda involucrar a una persona menor de edad o contenido difundido sin consentimiento, escríbenos a <Mail /> con la dirección de la página y una descripción. Retiraremos el widget o enlace de inmediato mientras se revisa y lo notificaremos al programa de afiliado correspondiente.</p>
+    <p>Si ves algo que pueda involucrar a una persona menor de edad o contenido difundido sin consentimiento, escríbenos a <Mail /> con la dirección de la página y una descripción. Retiraremos el widget, enlace o video de inmediato mientras se revisa y lo notificaremos al programa o plataforma correspondiente. Si es un video de XVideos, repórtalo también en <a href="https://info.xvideos.net/content_removal" target="_blank" rel="noopener noreferrer">su página de retiro de contenido</a>.</p>
     <p>También puedes reportarlo directamente a las autoridades: en México, a la Policía Cibernética de tu estado o a la Guardia Nacional (088); en otros países, al <a href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer">CyberTipline del NCMEC</a> o a la línea de la <a href="https://www.inhope.org/EN" target="_blank" rel="noopener noreferrer">red INHOPE</a> de tu país.</p>
     <h2>Derechos de autor (DMCA)</h2>
     <p>{SITE.name} no aloja videos ni imágenes; el material se sirve desde los servidores de cada proveedor, que es quien puede retirarlo de origen. Aun así, si crees que un widget o enlace de este sitio infringe tus derechos, envía a <Mail />:</p>
@@ -89,10 +91,11 @@ function Reportar() {
 }
 
 const BODIES = { terminos: Terminos, privacidad: Privacidad, '2257': Aviso2257, reportar: Reportar };
+const BODIES_BY_LANG = { es: BODIES, en: BODIES_EN, zh: BODIES_ZH, hi: BODIES_HI };
 
 export default function Legal({ page, lang = 'es' }) {
   const ui = t(lang);
-  const Body = (lang === 'en' ? BODIES_EN : BODIES)[page.key];
+  const Body = BODIES_BY_LANG[lang][page.key];
   return <main id="inicio" className="legal section-wrap" tabIndex={-1} lang={lang}>
     <span className="eyebrow">{ui.legalEyebrow}</span>
     <h1>{page.title}</h1>

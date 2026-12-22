@@ -1,11 +1,14 @@
-// Rutas del sitio en los dos idiomas. Español en la raíz y su gemelo en inglés bajo /en/.
+// Rutas del sitio. Español en la raíz; inglés bajo /en/, chino bajo /zh/ e hindi bajo /hi/.
 // Las páginas legales se pueden leer sin pasar la puerta de edad
 // (no contienen material para adultos) para que cualquiera revise las condiciones.
 import { GUIDES, GUIDES_INDEX } from './content/guides.js';
 import { PLANS_ENABLED } from './config/plans.js';
+import { LOCALES } from './locales/index.js';
 
-export const LANGS = ['es', 'en'];
-export const HOME = { es: '/', en: '/en/' };
+export const LANGS = ['es', 'en', 'zh', 'hi'];
+export const HOME = { es: '/', en: '/en/', zh: '/zh/', hi: '/hi/' };
+// Los idiomas de src/locales/ usan la misma dirección que el inglés: /en/terms/ → /zh/terms/.
+const localPath = (en, lang) => en.path.replace(/^\/en\//, `/${lang}/`);
 
 export const LEGAL_PAGES = [
   { key: 'terminos',
@@ -22,6 +25,8 @@ export const LEGAL_PAGES = [
     en: { path: '/en/report/', label: 'Report content · DMCA', title: 'Report content and DMCA' } },
 ];
 
+for (const [lang, l] of Object.entries(LOCALES)) for (const p of LEGAL_PAGES) p[lang] = { path: localPath(p.en, lang), ...l.legal[p.key] };
+
 export function normalizePath(pathname = '/') {
   const clean = ('/' + String(pathname).replace(/^\/+|\/+$/g, '') + '/').replace(/^\/\/$/, '/');
   return clean;
@@ -29,7 +34,7 @@ export function normalizePath(pathname = '/') {
 
 export function langFromPath(pathname) {
   const path = normalizePath(pathname);
-  return path === '/en/' || path.startsWith('/en/') ? 'en' : 'es';
+  return LANGS.find((l) => l !== 'es' && path.startsWith(HOME[l])) || 'es';
 }
 
 // Página legal (en el idioma de la ruta) o null.
@@ -50,11 +55,11 @@ export const legalPagesIn = (lang) => LEGAL_PAGES.map((p) => ({ key: p.key, ...p
 export function guidePageFor(pathname) {
   const path = normalizePath(pathname);
   for (const lang of LANGS) if (GUIDES_INDEX[lang].path === path) return { key: 'index', lang, ...GUIDES_INDEX[lang] };
-  for (const g of GUIDES) for (const lang of LANGS) if (g[lang].path === path) return { key: g.key, lang, ...g[lang] };
+  for (const g of GUIDES) for (const lang of LANGS) if (g[lang]?.path === path) return { key: g.key, lang, ...g[lang] };
   return null;
 }
 
-export const guidesIn = (lang) => GUIDES.map((g) => ({ key: g.key, ...g[lang] }));
+export const guidesIn = (lang) => GUIDES.filter((g) => g[lang]).map((g) => ({ key: g.key, ...g[lang] }));
 
 // Páginas de servicio: baja del boletín y panel de suscriptores. Sin puerta de edad,
 // fuera del sitemap y con noindex.
@@ -66,27 +71,41 @@ export const UTILITY_PAGES = [
   // Planes de pago (con puerta de edad; fuera del sitemap hasta que los cobros estén activos).
   ...(PLANS_ENABLED ? [{ key: 'planes', es: { path: '/planes/', title: 'Planes GatitasXXX Premium' }, en: { path: '/en/plans/', title: 'GatitasXXX Premium plans' } }] : []),
 ];
-export const advertisePath = (lang) => (lang === 'en' ? '/en/advertise/' : '/anunciate/');
-export const plansPath = (lang) => (lang === 'en' ? '/en/plans/' : '/planes/');
+// El panel (solo admin) y los planes (se pagan en México) quedan en español e inglés.
+for (const [lang, l] of Object.entries(LOCALES)) for (const p of UTILITY_PAGES) if (l.utility[p.key]) p[lang] = { path: localPath(p.en, lang), ...l.utility[p.key] };
+
+const utilityPath = (key, lang) => { const p = UTILITY_PAGES.find((x) => x.key === key); return p?.[lang]?.path || ''; };
+export const advertisePath = (lang) => utilityPath('anunciate', lang);
+// Vacío en los idiomas donde no se venden planes.
+export const plansPath = (lang) => utilityPath('planes', lang);
 export function utilityPageFor(pathname) {
   const path = normalizePath(pathname);
-  for (const p of UTILITY_PAGES) for (const lang of LANGS) if (p[lang].path === path) return { key: p.key, lang, ...p[lang] };
+  for (const p of UTILITY_PAGES) for (const lang of LANGS) if (p[lang]?.path === path) return { key: p.key, lang, ...p[lang] };
   return null;
 }
 
-// La misma página en el otro idioma (para el selector de idioma y hreflang).
+// Idiomas en los que existe una página.
+export function langsFor(pathname) {
+  const guide = guidePageFor(pathname);
+  const util = utilityPageFor(pathname);
+  const page = guide && guide.key !== 'index' ? GUIDES.find((g) => g.key === guide.key) : util ? UTILITY_PAGES.find((p) => p.key === util.key) : null;
+  return page ? LANGS.filter((l) => page[l]) : LANGS;
+}
+
+// La misma página en otro idioma (para el selector de idioma y hreflang). Si no está traducida,
+// lleva al índice de guías o a la portada de ese idioma.
 export function translatePath(pathname, lang) {
   const legal = legalPageFor(pathname);
   if (legal) return LEGAL_PAGES.find((p) => p.key === legal.key)[lang].path;
   const guide = guidePageFor(pathname);
-  if (guide) return guide.key === 'index' ? GUIDES_INDEX[lang].path : GUIDES.find((g) => g.key === guide.key)[lang].path;
+  if (guide) return guide.key === 'index' ? GUIDES_INDEX[lang].path : (GUIDES.find((g) => g.key === guide.key)[lang] || GUIDES_INDEX[lang]).path;
   const util = utilityPageFor(pathname);
-  if (util) return UTILITY_PAGES.find((p) => p.key === util.key)[lang].path;
+  if (util) return UTILITY_PAGES.find((p) => p.key === util.key)[lang]?.path || HOME[lang];
   return HOME[lang];
 }
 
 // Todas las rutas que hay que generar al compilar.
-export const GUIDE_PATHS = [...LANGS.map((l) => GUIDES_INDEX[l].path), ...GUIDES.flatMap((g) => LANGS.map((l) => g[l].path))];
+export const GUIDE_PATHS = [...LANGS.map((l) => GUIDES_INDEX[l].path), ...GUIDES.flatMap((g) => LANGS.filter((l) => g[l]).map((l) => g[l].path))];
 export const ALL_PATHS = [...LANGS.map((l) => HOME[l]), ...LEGAL_PAGES.flatMap((p) => LANGS.map((l) => p[l].path)), ...GUIDE_PATHS];
 // Lo que se prerenderiza: las rutas públicas (sitemap) más las de servicio.
-export const UTILITY_PATHS = UTILITY_PAGES.flatMap((p) => LANGS.map((l) => p[l].path));
+export const UTILITY_PATHS = UTILITY_PAGES.flatMap((p) => LANGS.filter((l) => p[l]).map((l) => p[l].path));

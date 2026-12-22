@@ -3,6 +3,7 @@ import { t } from '../i18n.js';
 import { SparkIcon } from './Icons.jsx';
 import OfferGrid from './OfferGrid.jsx';
 import VideoWall from './VideoWall.jsx';
+import XvideosWall from './XvideosWall.jsx';
 import LiveCams from './LiveCams.jsx';
 import { usePremium } from '../lib/premium.js';
 
@@ -26,7 +27,7 @@ export default function AffiliateSlot({ slot, lang = 'es' }) {
       </div>
       <p>{text.description}</p>
     </div>
-    {slot.offers === 'videos' ? <VideoWall lang={lang} />
+    {slot.offers === 'videos' ? <><VideoWall lang={lang} /><XvideosWall lang={lang} /></>
       : slot.offers === 'cams' ? <LiveCams slot={slot} lang={lang} />
       : slot.offers && <OfferGrid lang={lang} list={slot.offers} />}
     {frame && <div className={`slot-frame ${compact ? 'is-live' : ''}`} {...(compact ? {} : { 'data-reveal': true })} style={{ '--slot-h': `${slot.height}px` }}>

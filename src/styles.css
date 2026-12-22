@@ -126,7 +126,7 @@ body.is-gated{overflow:hidden}
 /* Barra superior: idioma y acceso */
 .topbar-actions{display:flex;align-items:center;gap:14px}
 .lang-switch{display:inline-flex;padding:3px;border:1px solid var(--line-2);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em}
-.lang-switch>*{display:grid;place-items:center;min-width:34px;height:28px;padding:0 8px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
+.lang-switch>*{display:grid;white-space:nowrap;place-items:center;min-width:34px;height:28px;padding:0 8px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
 .lang-switch a:hover{color:var(--paper)}
 .lang-switch .is-current{background:rgba(239,95,130,.16);color:var(--gold-2)}
 .account{position:relative;display:flex;align-items:center;gap:10px}
@@ -255,8 +255,13 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
   .slot-frame iframe{height:min(var(--slot-h,480px),80svh)}
 }
 @media (max-width:420px){
+  .age-top{flex-wrap:wrap}
   .topbar{padding:0 12px}.brand-badge{display:none}.brand{font-size:16px}
   .lang-switch>*{min-width:24px;height:26px;padding:0 5px}.signup-btn{padding:0 12px}
+}
+@media (max-width:540px){
+  .topbar{flex-wrap:wrap;height:auto;padding-block:10px 8px;gap:8px 10px}.topbar-actions{display:contents}.topbar .account{margin-left:auto}
+  .topbar .lang-switch{order:3;display:flex;width:100%}.topbar .lang-switch>*{flex:1;height:30px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -531,3 +536,27 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 .sponsor-invite{margin:0;font-size:13px;color:var(--muted)}
 .sponsor-invite a{color:var(--gold-2);white-space:nowrap}
 .legal-body a.advertise-cta{color:#1b120c;text-decoration:none;margin-top:18px}
+
+/* Chino e hindi: fuentes del sistema (Manrope y Fraunces no traen esos caracteres). Sin letras
+   pegadas ni cursiva falsa, y con más interlineado para que el hindi no se corte. */
+:root:lang(zh){--serif:'Fraunces Variable','Songti SC','Noto Serif SC','Noto Serif CJK SC',SimSun,serif;--sans:'Manrope Variable','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+:root:lang(hi){--serif:'Fraunces Variable','Kohinoor Devanagari','Noto Serif Devanagari','Nirmala UI',serif;--sans:'Manrope Variable','Kohinoor Devanagari','Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif}
+:root:is(:lang(zh),:lang(hi)) :is(h1,h2,.eyebrow,.kicker,.adult-pill,.slot-note,.footer-legal,.lang-switch){letter-spacing:0}
+:root:is(:lang(zh),:lang(hi)) :is(h1,h2) em{font-style:normal}
+:root:lang(zh) :is(h1,h2){line-height:1.2}
+:root:lang(hi) :is(h1,h2){line-height:1.35}
+
+/* Videos de XVideos, debajo del catálogo de TubeProfit */
+.xv{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.xv h3{margin:0;font:400 clamp(24px,2.6vw,36px)/1.1 var(--serif)}
+.xv .wall-grid li:last-child{display:block}
+.xv-text{margin:10px 0 20px;max-width:62ch;font-size:14px;color:var(--soft)}
+.xv-player{width:min(960px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line-2);border-radius:18px;background:var(--ink-2);color:var(--paper);overflow:auto}
+.xv-player::backdrop{background:rgba(0,0,0,.82)}
+.xv-box{padding:14px}
+.xv-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.xv-head b{font-size:15px;line-height:1.35}
+.xv-head .button{flex:none;min-height:40px;padding:0 16px}
+.xv-player iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 170px);border:0;border-radius:10px;background:#000}
+.xv-player p{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.xv-player p a{color:var(--gold-2);font-weight:700}

@@ -20,7 +20,6 @@ import Panel from './pages/Panel.jsx';
 import Plans from './pages/Plans.jsx';
 import Advertise from './pages/Advertise.jsx';
 import Sponsors from './components/Sponsors.jsx';
-import { PLANS_ENABLED } from './config/plans.js';
 import Subscribe from './components/Subscribe.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
 import Share from './components/Share.jsx';
@@ -68,7 +67,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
           {nav.map((slot) => <a key={slot.id} href={`${HOME[lang]}#${slot.anchor}`}>{slotText(slot, lang).nav}</a>)}
         </nav>
         <div className="topbar-actions">
-          <LangSwitch lang={lang} path={path} />
+          <LangSwitch lang={lang} path={path} menu />
           <AccountButtons lang={lang} />
         </div>
       </header>
@@ -84,7 +83,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
           </div>
         </div>
         <Follow lang={lang} />
-        <nav className="footer-legal" aria-label={ui.legalNav}>{PLANS_ENABLED && <a href={plansPath(lang)}>{ui.plans.nav}</a>}<a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a><a href={advertisePath(lang)}>{ui.sponsors.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
+        <nav className="footer-legal" aria-label={ui.legalNav}>{plansPath(lang) && <a href={plansPath(lang)}>{ui.plans.nav}</a>}<a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a><a href={advertisePath(lang)}>{ui.sponsors.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
         <p className="footer-fine">{ui.footerFine(SITE.name, RTA_LABEL)}</p>
       </footer>
     </div>

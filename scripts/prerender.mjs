@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, '.ssr');
-const { render, AFFILIATES, VIDEO_SITES, ALL_PATHS, UTILITY_PATHS, LANGS, langFromPath, legalPageFor, guidePageFor, utilityPageFor, translatePath, UI, SITE, RTA_LABEL, GUIDES_UPDATED } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, AFFILIATES, VIDEO_SITES, ALL_PATHS, UTILITY_PATHS, langFromPath, legalPageFor, guidePageFor, utilityPageFor, translatePath, langsFor, UI, SITE, RTA_LABEL, GUIDES_UPDATED } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,7 +37,7 @@ function page(path) {
       '<meta name="apple-mobile-web-app-capable" content="yes" />', '<meta name="mobile-web-app-capable" content="yes" />', '<meta name="apple-mobile-web-app-title" content="GX Admin" />'] : []),
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
-    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE.url}${translatePath(path, l)}" />`),
+    ...langsFor(path).map((l) => `<link rel="alternate" hreflang="${UI[l].htmlLang}" href="${SITE.url}${translatePath(path, l)}" />`),
     `<link rel="alternate" hreflang="x-default" href="${SITE.url}${translatePath(path, 'es')}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="${ui.locale}" />`,
@@ -59,9 +59,7 @@ function page(path) {
     .replace(/<meta name="description"[^>]*>\s*/, '')
     .replace(/<title>[^<]*<\/title>/, head)
     .replace('<div id="root"></div>', `<div id="root">${render(path)}</div>`)
-    .replace(/<noscript>[\s\S]*?<\/noscript>/, lang === 'en'
-      ? '<noscript><p style="padding:24px;color:#f4ede3;font-family:sans-serif">For adults 18 and over only. Turn on JavaScript to confirm your age and enter.</p></noscript>'
-      : (m) => m);
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, () => `<noscript><p style="padding:24px;color:#f4ede3;font-family:sans-serif">${esc(ui.noscript)}</p></noscript>`);
   const file = join(dist, path, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
@@ -81,7 +79,7 @@ for (const slot of [...AFFILIATES, ...VIDEO_SITES]) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${ALL_PATHS.map((p) => `  <url><loc>${SITE.url}${p}</loc>${LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE.url}${translatePath(p, l)}"/>`).join('')}<lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${ALL_PATHS.map((p) => `  <url><loc>${SITE.url}${p}</loc>${langsFor(p).map((l) => `<xhtml:link rel="alternate" hreflang="${UI[l].htmlLang}" href="${SITE.url}${translatePath(p, l)}"/>`).join('')}<lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /zonas/\nDisallow: /panel/\nDisallow: /en/panel/\nSitemap: ${SITE.url}/sitemap.xml\n`);
 rmSync(ssrDir, { recursive: true, force: true });
 console.log('sitemap.xml y robots.txt listos');

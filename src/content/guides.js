@@ -1,6 +1,10 @@
 // Guías de texto (sin material explícito) para que los buscadores entiendan el sitio.
 // Se leen sin pasar la puerta de edad, igual que las páginas legales.
+// Aquí van en español e inglés; chino e hindi, en src/locales/ (misma `key`). Una guía sin
+// traducir no aparece en ese idioma.
 // Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
+import { LOCALES } from '../locales/index.js';
+
 export const GUIDES_UPDATED = '2026-12-15';
 
 export const GUIDES_INDEX = {
@@ -389,3 +393,10 @@ export const GUIDES = [
     },
   },
 ];
+
+// Suma los idiomas de src/locales/ con la misma dirección que en inglés: /en/guides/x/ → /zh/guides/x/.
+for (const [lang, l] of Object.entries(LOCALES)) {
+  const path = (en) => en.path.replace(/^\/en\//, `/${lang}/`);
+  GUIDES_INDEX[lang] = { path: path(GUIDES_INDEX.en), ...l.guidesIndex };
+  for (const g of GUIDES) if (l.guides[g.key]) g[lang] = { path: path(g.en), ...l.guides[g.key] };
+}

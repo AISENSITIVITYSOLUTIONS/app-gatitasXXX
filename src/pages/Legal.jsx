@@ -3,6 +3,8 @@ import { PLANS_ENABLED } from '../config/plans.js';
 import { legalPagesIn, HOME } from '../routes.js';
 import { t } from '../i18n.js';
 import { BODIES_EN } from './LegalEn.jsx';
+import { BODIES_ZH } from './LegalZh.jsx';
+import { BODIES_HI } from './LegalHi.jsx';
 import { CookieSettingsButton } from '../components/CookieNotice.jsx';
 
 const Mail = () => <b>{SITE.contactEmail}</b>;
@@ -89,10 +91,11 @@ function Reportar() {
 }
 
 const BODIES = { terminos: Terminos, privacidad: Privacidad, '2257': Aviso2257, reportar: Reportar };
+const BODIES_BY_LANG = { es: BODIES, en: BODIES_EN, zh: BODIES_ZH, hi: BODIES_HI };
 
 export default function Legal({ page, lang = 'es' }) {
   const ui = t(lang);
-  const Body = (lang === 'en' ? BODIES_EN : BODIES)[page.key];
+  const Body = BODIES_BY_LANG[lang][page.key];
   return <main id="inicio" className="legal section-wrap" tabIndex={-1} lang={lang}>
     <span className="eyebrow">{ui.legalEyebrow}</span>
     <h1>{page.title}</h1>

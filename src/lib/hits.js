@@ -7,14 +7,15 @@
 import { FIREBASE } from '../config/firebase.js';
 import { readAttribution } from './attribution.js';
 import { isInternal } from './analytics.js';
+import { HOME, LANGS, langFromPath } from '../routes.js';
 
 // Mismos nombres que en firestore.rules (match /visits/{day}).
 export const SOURCES = ['direct', 'google', 'bing', 'x', 'bluesky', 'telegram', 'reddit', 'other'];
 export const PAGES = ['home', 'gate', 'guides', 'legal', 'plans', 'other'];
-export const VISIT_KEYS = ['v', 's', ...SOURCES.map((k) => `src_${k}`), ...PAGES.map((k) => `p_${k}`), 'd_mobile', 'd_desktop', 'l_es', 'l_en'];
+export const VISIT_KEYS = ['v', 's', ...SOURCES.map((k) => `src_${k}`), ...PAGES.map((k) => `p_${k}`), 'd_mobile', 'd_desktop', ...LANGS.map((l) => `l_${l}`)];
 
 const SESSION = 'gx-hit-session';
-const SKIP = /^\/(panel|baja|zonas|en\/(panel|unsubscribe))\//;
+const SKIP = /^\/(panel|baja|zonas|(en|zh|hi)\/(panel|unsubscribe))\//;
 
 // Fecha del día en la Ciudad de México (igual que el correo diario).
 export function dayKey(now = new Date()) {
@@ -42,17 +43,17 @@ export function sourceOf(utm, referrer, ownHost) {
 
 // Sección del sitio. `gated` = la portada mostró el aviso de edad (aún no confirma).
 export function pageOf(path, gated) {
-  if (path === '/' || path === '/en/') return gated ? 'gate' : 'home';
-  if (/^\/(guias|en\/guides)\//.test(path)) return 'guides';
+  if (Object.values(HOME).includes(path)) return gated ? 'gate' : 'home';
+  if (/^\/(guias|(en|zh|hi)\/guides)\//.test(path)) return 'guides';
   if (/^\/(planes|en\/plans)\//.test(path)) return 'plans';
-  if (/^\/(terminos|privacidad|2257|reportar|en\/(terms|privacy|2257|report))\//.test(path)) return 'legal';
+  if (/^\/(terminos|privacidad|2257|reportar|(en|zh|hi)\/(terms|privacy|2257|report))\//.test(path)) return 'legal';
   return 'other';
 }
 
 // Campos que suma esta vista. La primera vista de la pestaña también cuenta la visita.
 export function hitFields({ path, gated, newSession, source, mobile }) {
   const f = ['v', `p_${pageOf(path, gated)}`];
-  if (newSession) f.push('s', `src_${source}`, mobile ? 'd_mobile' : 'd_desktop', path.startsWith('/en/') ? 'l_en' : 'l_es');
+  if (newSession) f.push('s', `src_${source}`, mobile ? 'd_mobile' : 'd_desktop', `l_${langFromPath(path)}`);
   return f;
 }
 

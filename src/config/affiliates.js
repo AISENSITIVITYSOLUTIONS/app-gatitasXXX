@@ -1,6 +1,7 @@
 // Espacios de afiliado. Pega aquí lo que te den los paneles de cada programa y
 // vuelve a compilar (npm run build) y desplegar. Un espacio vacío muestra «Muy pronto».
-// Los textos visibles van en dos idiomas: `es` (español) y `en` (inglés).
+// Los textos visibles van aquí en `es` (español) y `en` (inglés); chino e hindi, en src/locales/.
+// Lo que no esté traducido ahí sale en inglés.
 //
 // Cada programa admite tres formas, de la más simple a la más completa (usa una):
 //   link      Enlace de afiliado (https://...). Se muestra como botón.
@@ -12,6 +13,8 @@
 //
 // Solo usa material de las herramientas oficiales de cada programa (enlaces, widgets,
 // zonas). No copies videos, miniaturas ni enlaces de otros sitios.
+import { LOCALES } from '../locales/index.js';
+
 export const AFFILIATES = [
   {
     id: 'tubeprofit',
@@ -126,7 +129,9 @@ export function liveUrls(slot, tag) {
 }
 
 // Textos del espacio en un idioma.
-export const slotText = (slot, lang = 'es') => slot[lang] || slot.es;
+export const slotText = (slot, lang = 'es') => slot[lang] || LOCALES[lang]?.slots[slot.id] || (LOCALES[lang] && slot.en) || slot.es;
+// Nombre de una categoría de LIVE_TAGS en un idioma.
+export const tagText = (x, lang = 'es') => x[lang] || LOCALES[lang]?.tags[x.tag] || (LOCALES[lang] && x.en) || x.es;
 
 // ---------------------------------------------------------------------------
 // Las 10 etiquetas de la sección «Más para adultos».
@@ -212,7 +217,7 @@ export function slotMode(slot) {
 
 // Etiqueta lista para mostrar: textos del idioma, enlace válido e imagen válida.
 export function offerView(offer, lang = 'es') {
-  const t = { ...offer.es, ...(offer[lang] || {}) };
+  const t = { ...offer.es, ...(LOCALES[lang] ? { ...offer.en, ...LOCALES[lang].offers[offer.id] } : {}), ...(offer[lang] || {}) };
   return {
     id: offer.id, kind: offer.kind,
     name: t.name || offer.name, tag: t.tag, line: t.line,

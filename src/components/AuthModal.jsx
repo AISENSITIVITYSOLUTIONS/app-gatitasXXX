@@ -1,21 +1,28 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AUTH, authConfigured } from '../config/firebase.js';
 import { errorKey, resetPassword, signIn, signInFacebook, signInGoogle, signUp, useAuth } from '../lib/auth.js';
+import { activateInvite, resetInvite, showInviteBubble } from '../lib/invite.js';
 import { legalPagesIn } from '../routes.js';
 import { t } from '../i18n.js';
 import { Brand } from './Icons.jsx';
 
 // Ventana de registro / inicio de sesión. Se abre desde cualquier parte con openAuth().
+// Con `reason` (quiso ver algo con candado) también enciende los botones de la barra.
 let opener = null;
-export function openAuth(mode = 'signup', reason = '') { opener?.({ mode, reason }); }
+export function openAuth(mode = 'signup', reason = '') {
+  if (reason) activateInvite();
+  opener?.({ mode, reason });
+}
 
 export default function AuthHost({ lang }) {
   const [req, setReq] = useState(null);
   useEffect(() => { opener = setReq; return () => { opener = null; }; }, []);
   const { user } = useAuth();
   useEffect(() => { if (user && req) setReq(null); }, [user, req]);
+  useEffect(() => { if (user) resetInvite(); }, [user]);
+  const close = useCallback(() => { setReq(null); showInviteBubble(); }, []);
   if (!req) return null;
-  return <AuthModal lang={lang} initial={req.mode} reason={req.reason} onClose={() => setReq(null)} />;
+  return <AuthModal lang={lang} initial={req.mode} reason={req.reason} onClose={close} />;
 }
 
 function AuthModal({ lang, initial, reason, onClose }) {

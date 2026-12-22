@@ -30,6 +30,7 @@ export default {
       unlock: '免费注册', tileLocked: '注册后免费看',
       watch: (n) => `在 ${n} 观看`, more: '更多视频请访问', showMore: '显示更多视频',
     },
+    xv: { title: '更多视频，来自 XVideos', text: '使用 XVideos 官方播放器在本站观看。登录免费账号即可观看，本站不从中获得佣金。', unlock: (n) => `免费注册，观看 ${n} 个视频`, close: '关闭', source: (c) => `频道：${c}。视频由 XVideos 提供和存储。`, report: '举报此视频', reportPath: '/zh/report/' },
     cams: { label: '真人直播网站', live: '直播中', enter: '进入', filter: '直播分类', more: (c) => `更多${c}直播 ↗`, moreAll: '查看全部直播 ↗', blocked: '你的广告拦截器隐藏了直播内容。请在本站关闭拦截，或直接前往 Stripchat 观看。', open: '在 Stripchat 打开直播 ↗' },
     slotFrameTitle: (n) => `${n}：联盟推广内容`,
     slotNote: (n) => `在新标签页打开 ${n} · 联盟推广链接`,
@@ -38,7 +39,7 @@ export default {
     videosLabel: '成人视频网站',
     offerSoon: '即将上线', offerOpen: '打开', offerAd: '联盟推广链接',
     offersNote: '部分链接为联盟推广链接：如果你通过链接注册，我们可能获得佣金，你无需多付任何费用。',
-    footerFine: (name, rta) => `本站仅限18岁及以上成年人访问。${name} 不制作也不存储内容，只展示第三方的联盟推广组件和链接，这些第三方可能向我们支付佣金。根据各服务商自己的验证，第三方内容中出现的所有人均为成年人。标签 ${rta}。`,
+    footerFine: (name, rta) => `本站仅限18岁及以上成年人访问。${name} 不制作也不存储内容，只展示第三方的联盟推广组件和链接，这些第三方可能向我们支付佣金；另有嵌入的 XVideos 视频。根据各服务商自己的验证，第三方内容中出现的所有人均为成年人。标签 ${rta}。`,
     rtaTitle: '本站带有 RTA 标签，家长控制软件可以屏蔽本站',
     legalEyebrow: '法律信息', legalUpdated: '最近更新：', legalOther: '其他法律页面', backHome: '返回首页 →',
     auth: {

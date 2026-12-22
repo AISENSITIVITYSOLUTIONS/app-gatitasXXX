@@ -37,6 +37,7 @@ export const UI = {
       unlock: 'Crear cuenta gratis', tileLocked: 'Gratis con registro',
       watch: (n) => `Ver en ${n}`, more: 'Miles de videos más en', showMore: 'Ver más videos',
     },
+    xv: { title: 'Más videos, de XVideos', text: 'Se ven aquí mismo con el reproductor oficial de XVideos. Piden tu cuenta gratis y no nos pagan comisión.', unlock: (n) => `Crea tu cuenta gratis y ve ${n} videos`, close: 'Cerrar', source: (c) => `Canal: ${c}. El video lo entrega y aloja XVideos.`, report: 'Reportar este video', reportPath: '/reportar/' },
     cams: { label: 'Sitios de cámaras en vivo', live: 'En vivo', enter: 'Entrar', filter: 'Categorías de cámaras', more: (c) => `Ver más ${c} en vivo ↗`, moreAll: 'Ver todas las cámaras en vivo ↗', blocked: 'Tu bloqueador de anuncios está ocultando las cámaras en vivo. Desactívalo para este sitio o ábrelas directo en Stripchat.', open: 'Abrir cámaras en Stripchat ↗' },
     slotFrameTitle: (n) => `${n}: contenido de afiliado`,
     slotNote: (n) => `Abre ${n} en una pestaña nueva · Enlace de afiliado`,
@@ -45,7 +46,7 @@ export const UI = {
     videosLabel: 'Sitios de videos para adultos',
     offerSoon: 'Pronto', offerOpen: 'Abrir', offerAd: 'Enlace de afiliado',
     offersNote: 'Algunos enlaces son de afiliado: si te registras, podemos recibir una comisión sin costo para ti.',
-    footerFine: (name, rta) => `Sitio exclusivo para mayores de 18 años. ${name} no produce ni aloja contenido: muestra widgets y enlaces de afiliado de terceros, que pueden pagarnos una comisión. Todas las personas que aparecen en el contenido de esos terceros son mayores de edad según sus propias verificaciones. Etiqueta ${rta}.`,
+    footerFine: (name, rta) => `Sitio exclusivo para mayores de 18 años. ${name} no produce ni aloja contenido: muestra widgets y enlaces de afiliado de terceros, que pueden pagarnos una comisión, y videos insertados de XVideos. Todas las personas que aparecen en el contenido de esos terceros son mayores de edad según sus propias verificaciones. Etiqueta ${rta}.`,
     rtaTitle: 'Sitio etiquetado RTA: los controles parentales pueden bloquearlo',
     legalEyebrow: 'Legal', legalUpdated: 'Última actualización:', legalOther: 'Otras páginas legales', backHome: 'Volver al inicio →',
     auth: {
@@ -233,6 +234,7 @@ export const UI = {
       unlock: 'Create free account', tileLocked: 'Free with sign-up',
       watch: (n) => `Watch on ${n}`, more: 'Thousands more videos on', showMore: 'Show more videos',
     },
+    xv: { title: 'More videos, from XVideos', text: 'Watch right here in the official XVideos player. They need your free account and pay us no commission.', unlock: (n) => `Create a free account and watch ${n} videos`, close: 'Close', source: (c) => `Channel: ${c}. The video is delivered and hosted by XVideos.`, report: 'Report this video', reportPath: '/en/report/' },
     cams: { label: 'Live cam sites', live: 'Live', enter: 'Enter', filter: 'Cam categories', more: (c) => `More ${c} live ↗`, moreAll: 'See all live cams ↗', blocked: 'Your ad blocker is hiding the live cams. Turn it off for this site or open them directly on Stripchat.', open: 'Open cams on Stripchat ↗' },
     slotFrameTitle: (n) => `${n}: affiliate content`,
     slotNote: (n) => `Opens ${n} in a new tab · Affiliate link`,
@@ -241,7 +243,7 @@ export const UI = {
     videosLabel: 'Adult video sites',
     offerSoon: 'Soon', offerOpen: 'Open', offerAd: 'Affiliate link',
     offersNote: 'Some links are affiliate links: if you sign up, we may earn a commission at no cost to you.',
-    footerFine: (name, rta) => `For adults 18 and over only. ${name} does not produce or host content: it shows third-party affiliate widgets and links, which may pay us a commission. Everyone appearing in that third-party content is an adult according to the providers’ own verification. Label ${rta}.`,
+    footerFine: (name, rta) => `For adults 18 and over only. ${name} does not produce or host content: it shows third-party affiliate widgets and links, which may pay us a commission, and embedded XVideos videos. Everyone appearing in that third-party content is an adult according to the providers’ own verification. Label ${rta}.`,
     rtaTitle: 'RTA-labeled site: parental controls can block it',
     legalEyebrow: 'Legal', legalUpdated: 'Last updated:', legalOther: 'Other legal pages', backHome: 'Back to home →',
     auth: {

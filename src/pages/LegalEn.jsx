@@ -13,7 +13,7 @@ function Terms() {
     <h2>1. Adults only</h2>
     <p>The site is exclusively for people aged 18 or over, or the age of majority set by the law where they live if it is higher. Minors are prohibited from accessing it. If viewing adult material is prohibited where you are, do not enter. You are responsible for preventing minors from using your device to access the site.</p>
     <h2>2. What {SITE.name} is</h2>
-    <p>{SITE.name} is a directory that shows widgets, banners and affiliate links supplied by third-party programs (such as Stripcash/Stripchat, CrakRevenue and TubeProfit). {SITE.name} does not produce, host, stream or store videos, images or live broadcasts: all of that content is served from each provider’s servers, under its own terms, policies and verification.</p>
+    <p>{SITE.name} is a directory that shows widgets, banners and affiliate links supplied by third-party programs (such as Stripcash/Stripchat, CrakRevenue and TubeProfit). It also shows a selection of XVideos videos embedded with that platform’s official player; these are not affiliate links, we earn no commission from them and they are not part of any paid plan. {SITE.name} does not produce, host, stream or store videos, images or live broadcasts: all of that content is served from each provider’s servers, under its own terms, policies and verification.</p>
     <h2>3. Affiliate links and sponsors</h2>
     <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. Any payment, subscription or refund is handled directly with that third party. Spots labelled “Sponsor” are ads paid for by third parties; {SITE.name} does not control their sites or products.</p>
     {PLANS_ENABLED && <>
@@ -53,7 +53,7 @@ function Privacy() {
     <p>The hosting provider technically logs data such as your IP address and browser in order to deliver the pages and protect them against abuse, under its own policies.</p>
     {PLANS_ENABLED && <p>If you buy a Premium plan we keep your order (plan, amount, reference, payment method, the tracking key or receipt number and the receipt photo you upload) to confirm the deposit and turn on your access. Only the administrator sees it. We keep it while you have an account and for as long as tax laws require.</p>}
     <h2>What third parties store</h2>
-    <p>Widgets, banners and affiliate links load from each program’s servers (Stripchat/Stripcash, CrakRevenue, TubeProfit or others). Those third parties may use cookies and similar technologies to measure visits, attribute commissions and show content. What they do with your data is governed by their own privacy notices, which we recommend you read before signing up with them.</p>
+    <p>Widgets, banners and affiliate links load from each program’s servers (Stripchat/Stripcash, CrakRevenue, TubeProfit or others). XVideos videos load from XVideos’ servers only if you are logged in: when thumbnails are shown and when you open a video, that platform receives your IP address and browser details, and its player may use cookies and show ads (<a href="https://info.xvideos.net/legal/privacy" target="_blank" rel="noopener noreferrer">its privacy policy</a>). Those third parties may use cookies and similar technologies to measure visits, attribute commissions and show content. What they do with your data is governed by their own privacy notices, which we recommend you read before signing up with them.</p>
     <h2>Your rights</h2>
     <p>You can exercise your rights of access, rectification, cancellation and objection (ARCO under Mexican law), or the equivalent rights in your country, by writing to <Mail />. If you have no account and are not subscribed to the newsletter, we will hold no information linked to you.</p>
     <h2>Minors</h2>
@@ -63,9 +63,9 @@ function Privacy() {
 
 function Statement2257() {
   return <>
-    <p>{SITE.name} is not a primary or secondary producer (as defined in 18 U.S.C. § 2257 and 28 C.F.R. Part 75) of any sexually explicit visual material. The site does not produce, host or store such material: it only shows widgets and links delivered directly by third-party affiliate programs from their own servers.</p>
+    <p>{SITE.name} is not a primary or secondary producer (as defined in 18 U.S.C. § 2257 and 28 C.F.R. Part 75) of any sexually explicit visual material. The site does not produce, host or store such material: it only shows widgets and links delivered directly by third-party affiliate programs from their own servers, and videos embedded with the official XVideos player, which that platform hosts and delivers.</p>
     <p>The records required by law on the age and identity of the people appearing in that material are kept by each producer or source platform. See the 2257 statement published on each provider’s site.</p>
-    <p>Everyone appearing in the content of the linked programs must be over 18 at the time of production or broadcast, under those programs’ policies. If you find anything that may breach this, report it immediately at <Report />; we will remove the widget or link while it is reviewed.</p>
+    <p>Everyone appearing in the content of the linked programs and embedded videos must be over 18 at the time of production or broadcast, under the policies of those programs and platforms. If you find anything that may breach this, report it immediately at <Report />; we will remove the widget, link or video while it is reviewed.</p>
   </>;
 }
 

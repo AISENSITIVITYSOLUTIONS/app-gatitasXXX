@@ -21,6 +21,7 @@ import Plans from './pages/Plans.jsx';
 import Advertise from './pages/Advertise.jsx';
 import Sponsors from './components/Sponsors.jsx';
 import Subscribe from './components/Subscribe.jsx';
+import AdvertiseNotice from './components/AdvertiseNotice.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
 import Share from './components/Share.jsx';
 import SubscribeNudge from './components/SubscribeNudge.jsx';
@@ -65,6 +66,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
         <a href={HOME[lang]} aria-label={`${SITE.name}, ${ui.home}`}><Brand /></a>
         <nav className="main-nav" aria-label={ui.mainNav}>
           {nav.map((slot) => <a key={slot.id} href={`${HOME[lang]}#${slot.anchor}`}>{slotText(slot, lang).nav}</a>)}
+          <a className="nav-ad" href={advertisePath(lang)} aria-current={path === advertisePath(lang) ? 'page' : undefined}>{ui.adNotice.menu}</a>
         </nav>
         <div className="topbar-actions">
           <LangSwitch lang={lang} path={path} />
@@ -74,6 +76,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
       {children}
       <AuthHost lang={lang} />
       {track && <CookieNotice lang={lang} />}
+      {track && path !== advertisePath(lang) && <AdvertiseNotice lang={lang} />}
       <footer className="footer">
         <div className="footer-top">
           <a href={HOME[lang]} aria-label={`${SITE.name}, ${ui.home}`}><Brand className="footer-brand" /></a>

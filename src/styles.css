@@ -34,9 +34,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* Barra superior */
 .topbar{position:sticky;top:0;z-index:20;height:76px;padding:0 clamp(16px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:24px;
   background:linear-gradient(rgba(12,10,11,.82),rgba(12,10,11,.6));backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid var(--line)}
-.main-nav{display:flex;gap:36px;font-size:13px;color:var(--muted)}
+.main-nav{display:flex;align-items:center;gap:36px;font-size:13px;color:var(--muted)}
 .main-nav a{position:relative;transition:color .2s}
 .main-nav a:hover,.main-nav .nav-active{color:var(--paper)}
+.main-nav .nav-ad{padding:7px 14px;border:1px solid var(--gold);border-radius:999px;font-weight:800;color:var(--gold-2);white-space:nowrap;transition:color .2s,background .2s}
+.main-nav .nav-ad:hover,.main-nav .nav-ad[aria-current]{color:#1b120c;background:var(--gold-2)}
 .main-nav .nav-active::after{content:"";position:absolute;left:50%;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--gold);transform:translateX(-50%)}
 
 /* Tipografía común */
@@ -191,7 +193,8 @@ a.offer:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 2
 .offers-note{margin:18px 0 0;font-size:11px;letter-spacing:.04em;color:var(--muted)}
 @media (min-width:641px){.offers-videos .offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1000px){.offer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){.main-nav{display:none}}
+/* En pantallas chicas solo queda «Anúnciate» del menú. */
+@media (max-width:900px){.main-nav a:not(.nav-ad){display:none}}
 
 
 /* Cuentas: ventana de registro */
@@ -256,7 +259,7 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 
 /* Adaptación */
 @media (max-width:640px){
-  .topbar{height:64px;gap:10px}.main-nav{display:none}
+  .topbar{height:64px;gap:10px}
   .topbar-actions{gap:8px}.login-label{display:none}.login-btn{width:22px;padding:0}.login-btn:not(.is-in) .icon{display:block}.signup-btn{padding:0 8px}
   .lang-switch>*{min-width:28px;padding:0 6px}
   .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.offer-line{display:none}
@@ -274,7 +277,9 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 }
 @media (max-width:540px){
   .topbar{flex-wrap:wrap;height:auto;padding-block:10px 8px;gap:8px 10px}.topbar-actions{display:contents}.topbar .account{margin-left:auto}
-  .topbar .lang-switch{order:3;display:flex;width:100%}.topbar .lang-switch>*{flex:1;height:30px;font-size:12px}
+  /* Corte de renglón: arriba marca y cuentas, abajo menú e idiomas. */
+  .topbar::after{content:"";order:2;flex-basis:100%;margin-top:-8px}
+  .topbar .main-nav{order:3}.topbar .lang-switch{order:4;display:flex;flex:1}.topbar .lang-switch>*{flex:1;height:30px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -573,3 +578,20 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 .xv-player iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 170px);border:0;border-radius:10px;background:#000}
 .xv-player p{margin:12px 0 0;font-size:13px;color:var(--muted)}
 .xv-player p a{color:var(--gold-2);font-weight:700}
+
+/* Aviso «Anúnciate» que acompaña al bajar por la página */
+.ad-notice{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:16px;width:min(820px,calc(100% - 24px));padding:12px 12px 12px 16px;border:1px solid var(--gold);border-radius:18px;
+  background:linear-gradient(100deg,#4a1526,var(--ink-2) 62%);box-shadow:0 20px 50px -16px rgba(0,0,0,.9),0 0 34px -12px rgba(239,95,130,.7);animation:nudge-in .35s ease-out}
+.ad-notice .icon{flex:none;width:22px;height:22px}
+.ad-notice-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#1b120c;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.ad-notice p{flex:1;min-width:0;margin:0;font-size:13px;line-height:1.5;color:var(--soft)}
+.ad-notice b{display:block;font-size:16px;color:var(--paper)}
+.ad-notice-text{margin-right:6px}
+.ad-notice-mail{font-weight:800;color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.ad-notice .button{flex:none;min-height:42px;padding:0 18px;font-size:13px}
+.ad-notice.is-small{left:auto;right:16px;bottom:calc(16px + var(--lift,0px));transform:none;width:auto;padding:0;border:0;background:none;box-shadow:none;animation:none}
+.ad-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--gold);border-radius:999px;font-size:13px;font-weight:800;color:var(--gold-2);background:#2c0f19;box-shadow:0 14px 34px -14px rgba(0,0,0,.9);cursor:pointer}
+.ad-pill:hover{color:#1b120c;background:var(--gold-2)}
+.site-shell:has(.ad-notice) .footer{padding-bottom:120px}
+@media (max-width:640px){.ad-notice:not(.is-small){gap:10px;padding:10px 6px 10px 12px}.ad-notice-icon,.ad-notice-text{display:none}.ad-notice b{font-size:14px}.ad-notice p{font-size:12px}.ad-notice .button{min-height:40px;padding:0 12px;font-size:12px}}
+@media print{.ad-notice{display:none}}

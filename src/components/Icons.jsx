@@ -25,3 +25,7 @@ export function RtaBadge({ title = 'Sitio etiquetado RTA: los controles parental
 export function PartnerLink() {
   return <span className="partner-link"><a href="http://www.tubeprofit.com">Porn Movies</a></span>;
 }
+
+export function MegaphoneIcon() {
+  return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10v4h3l9 4.5v-13L7 10H4Z" /><path d="M7.5 14.3 9 19.5h2.6l-1.2-3.7M19 9.5a3.6 3.6 0 0 1 0 5" /></svg>;
+}

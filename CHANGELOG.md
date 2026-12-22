@@ -5,6 +5,11 @@
 - «Iniciar sesión» y «Regístrate» ocupan menos de la mitad de espacio y llevan más color.
 - Se encienden al pasar sobre un video con candado y al intentar verlo sin cuenta (`src/lib/invite.js`). Si la persona cierra la ventana de registro sin entrar, siguen encendidos y aparece un globo que invita a crear la cuenta.
 
+## 2026-12-22 — «Anúnciate» en el menú y aviso al bajar
+
+- Botón «Anúnciate» en el menú de arriba, también en el celular, en los cuatro idiomas.
+- Aviso fijo con el correo de contacto y enlace a /anunciate/ que acompaña al bajar por la página (`src/components/AdvertiseNotice.jsx`). La × lo reduce a una pastilla durante la visita, sin quitarlo. No tapa el aviso de cookies ni el del boletín. No sale en /anunciate/, /panel/ ni /baja/, ni con Premium.
+
 ## 2026-12-22 — prueba con videos de XVideos
 
 - 48 videos de XVideos debajo del catálogo de TubeProfit, solo con sesión iniciada, con su reproductor oficial (`src/config/xvideos.js`). Sin sesión no se carga nada de XVideos. No pagan comisión ni forman parte de Premium. Se apaga con `XVIDEOS_ENABLED`.

@@ -113,6 +113,7 @@ export const UI = {
       text: 'Videos gratis y cámaras en vivo para adultos (+18) en un solo lugar' },
     nudge: { label: 'Boletín', title: '¿Te gustó?', text: 'Recibe lo nuevo una vez por semana, gratis.', btn: 'Quiero el boletín', close: 'Cerrar' },
     sponsors: { label: 'Patrocinadores', tag: 'Patrocinador', nav: 'Anúnciate aquí', invite: '¿Tienes un sitio o marca para adultos?' },
+    adNotice: { label: 'Anúnciate en GatitasXXX', menu: 'Anúnciate', title: 'Anúnciate en GatitasXXX', text: 'Tu marca o sitio para adultos en nuestra portada. Escríbenos:', btn: 'Ver espacios', shrink: 'Hacer más pequeño' },
     advertise: {
       intro: 'Vendemos espacios fijos en la portada directamente a marcas y sitios para adultos. El dinero ayuda a mantener el sitio gratis.',
       sections: (n) => [
@@ -310,6 +311,7 @@ export const UI = {
       text: 'Free adult videos and live cams (18+) in one place' },
     nudge: { label: 'Newsletter', title: 'Enjoying it?', text: 'Get what\u2019s new once a week, free.', btn: 'Get the newsletter', close: 'Close' },
     sponsors: { label: 'Sponsors', tag: 'Sponsor', nav: 'Advertise here', invite: 'Do you run an adult site or brand?' },
+    adNotice: { label: 'Advertise on GatitasXXX', menu: 'Advertise', title: 'Advertise on GatitasXXX', text: 'Your adult brand or site on our home page. Write to us:', btn: 'See ad spots', shrink: 'Make smaller' },
     advertise: {
       intro: 'We sell fixed spots on the home page directly to adult brands and sites. The money helps keep the site free.',
       sections: (n) => [

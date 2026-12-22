@@ -265,3 +265,18 @@ test('la atribución se guarda en la visita, ignora macros sin reemplazar y pasa
   assert.equal(withSubId('https://otro.com/', d, p), 'https://otro.com/');
   assert.equal(withSubId('https://go.example.com/', {}, p), 'https://go.example.com/');
 });
+
+test('patrocinadores: solo vigentes, https e imágenes propias; página en los dos idiomas', async () => {
+  const { activeSponsors, SPONSOR_SPOTS } = await import('../src/config/sponsors.js');
+  const { utilityPageFor, advertisePath } = await import('../src/routes.js');
+  const now = new Date('2027-01-31T20:00:00-06:00');
+  const ok = { id: 'a', name: 'A', url: 'https://a.test/', until: '2027-01-31', image: '/patrocinadores/a.webp' };
+  assert.deepEqual(activeSponsors([ok], now), [ok], 'el último día pagado sigue visible en hora de México');
+  assert.equal(activeSponsors([ok], new Date('2027-02-01T00:30:00-06:00')).length, 0);
+  assert.equal(activeSponsors([{ ...ok, url: 'http://a.test/' }, { ...ok, url: 'javascript:alert(1)' }, { ...ok, until: '' }], now).length, 0);
+  assert.equal(activeSponsors([{ ...ok, image: 'https://cdn.test/a.png' }], now)[0].image, '');
+  assert.equal(activeSponsors(Array(5).fill(ok), now).length, SPONSOR_SPOTS);
+  assert.equal(utilityPageFor('/anunciate').key, 'anunciate');
+  assert.equal(translatePath('/anunciate/', 'en'), advertisePath('en'));
+  assert.deepEqual(Object.keys(UI.en.advertise).sort(), Object.keys(UI.es.advertise).sort());
+});

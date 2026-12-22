@@ -108,6 +108,17 @@ export const UI = {
     share: { label: 'Compartir', title: 'Compártelo', copy: 'Copiar enlace', copied: '¡Copiado!',
       text: 'Videos gratis y cámaras en vivo para adultos (+18) en un solo lugar' },
     nudge: { label: 'Boletín', title: '¿Te gustó?', text: 'Recibe lo nuevo una vez por semana, gratis.', btn: 'Quiero el boletín', close: 'Cerrar' },
+    sponsors: { label: 'Patrocinadores', tag: 'Patrocinador', nav: 'Anúnciate aquí', invite: '¿Tienes un sitio o marca para adultos?' },
+    advertise: {
+      intro: 'Vendemos espacios fijos en la portada directamente a marcas y sitios para adultos. El dinero ayuda a mantener el sitio gratis.',
+      sections: (n) => [
+        ['Qué incluye', [`Uno de los ${n} lugares de la portada, en español y en inglés, marcado como «Patrocinador».`, 'Tu nombre, una línea de texto, una imagen (600 × 300) y un enlace a tu sitio.', 'El sitio es nuevo y todavía recibe pocas visitas: antes de que pagues te mandamos el conteo real.']],
+        ['Qué no aceptamos', ['Contenido o textos que involucren o sugieran menores, violencia o falta de consentimiento.', 'Sitios con videos robados o filtrados, prostitución, drogas, apuestas ilegales o estafas.', 'Ventanas emergentes, redirecciones, descargas automáticas, scripts o píxeles de rastreo.']],
+        ['Cómo funciona', ['Escríbenos con tu enlace, la imagen y las fechas que quieres.', 'Revisamos el sitio y acordamos el precio y la forma de pago por correo.', 'Publicamos el anuncio al confirmar el pago y se retira solo al terminar el periodo.']],
+      ],
+      cta: 'Pedir un espacio', orWrite: 'O escríbenos a', subject: 'Anuncio en GatitasXXX',
+      body: 'Sitio o marca:\nEnlace:\nFechas que me interesan:\nPresupuesto:\n',
+    },
     follow: { title: 'Síguenos', x: 'X (Twitter)', telegram: 'Canal de Telegram' },
     cookies: {
       label: 'Aviso de cookies',
@@ -292,6 +303,17 @@ export const UI = {
     share: { label: 'Share', title: 'Share it', copy: 'Copy link', copied: 'Copied!',
       text: 'Free adult videos and live cams (18+) in one place' },
     nudge: { label: 'Newsletter', title: 'Enjoying it?', text: 'Get what\u2019s new once a week, free.', btn: 'Get the newsletter', close: 'Close' },
+    sponsors: { label: 'Sponsors', tag: 'Sponsor', nav: 'Advertise here', invite: 'Do you run an adult site or brand?' },
+    advertise: {
+      intro: 'We sell fixed spots on the home page directly to adult brands and sites. The money helps keep the site free.',
+      sections: (n) => [
+        ['What you get', [`One of ${n} home page spots, in Spanish and English, labelled “Sponsor”.`, 'Your name, one line of text, an image (600 × 300) and a link to your site.', 'The site is new and still gets few visits: we send you the real count before you pay.']],
+        ['What we don’t accept', ['Content or wording that involves or suggests minors, violence or lack of consent.', 'Sites with stolen or leaked videos, prostitution, drugs, illegal gambling or scams.', 'Pop-ups, redirects, automatic downloads, scripts or tracking pixels.']],
+        ['How it works', ['Write to us with your link, the image and the dates you want.', 'We review the site and agree the price and payment method by email.', 'We publish the ad once payment is confirmed, and it comes down by itself when the period ends.']],
+      ],
+      cta: 'Request a spot', orWrite: 'Or write to', subject: 'Advertising on GatitasXXX',
+      body: 'Site or brand:\nLink:\nDates I want:\nBudget:\n',
+    },
     follow: { title: 'Follow us', x: 'X (Twitter)', telegram: 'Telegram channel' },
     cookies: {
       label: 'Cookie notice',

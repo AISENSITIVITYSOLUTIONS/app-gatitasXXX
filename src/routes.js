@@ -61,9 +61,12 @@ export const guidesIn = (lang) => GUIDES.map((g) => ({ key: g.key, ...g[lang] })
 export const UTILITY_PAGES = [
   { key: 'baja', es: { path: '/baja/', title: 'Darte de baja' }, en: { path: '/en/unsubscribe/', title: 'Unsubscribe' } },
   { key: 'panel', es: { path: '/panel/', title: 'Panel de admin' }, en: { path: '/en/panel/', title: 'Admin panel' } },
+  // Venta de espacios a patrocinadores directos.
+  { key: 'anunciate', es: { path: '/anunciate/', title: 'Anúnciate en GatitasXXX' }, en: { path: '/en/advertise/', title: 'Advertise on GatitasXXX' } },
   // Planes de pago (con puerta de edad; fuera del sitemap hasta que los cobros estén activos).
   ...(PLANS_ENABLED ? [{ key: 'planes', es: { path: '/planes/', title: 'Planes GatitasXXX Premium' }, en: { path: '/en/plans/', title: 'GatitasXXX Premium plans' } }] : []),
 ];
+export const advertisePath = (lang) => (lang === 'en' ? '/en/advertise/' : '/anunciate/');
 export const plansPath = (lang) => (lang === 'en' ? '/en/plans/' : '/planes/');
 export function utilityPageFor(pathname) {
   const path = normalizePath(pathname);

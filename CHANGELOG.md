@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-22 — patrocinadores directos
+
+- Franja de patrocinadores en la portada (`src/config/sponsors.js`): hasta 3 anuncios marcados «Patrocinador», con fecha de fin automática y sin scripts de terceros. Vacía, solo muestra «Anúnciate aquí». Se oculta con Premium.
+- Página /anunciate/ (/en/advertise/) con lo que se ofrece, lo que no se acepta y el correo de contacto. Enlace en el pie.
+- Términos (ES/EN): se aclara qué son los espacios de patrocinadores.
+- `docs/publicidad-en-el-sitio.md`: reglas de las redes de anuncios y por qué aún no conviene usarlas.
+
 ## 2026-12-11 — visitas diarias en el panel y por correo
 
 - Pestaña «Visitas» en el panel: visitantes de ayer, 7 y 30 días, gráfica por día, de dónde llegan, páginas, países y dispositivos, y editor de destinatarios del correo diario.

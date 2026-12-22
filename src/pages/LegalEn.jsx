@@ -14,8 +14,8 @@ function Terms() {
     <p>The site is exclusively for people aged 18 or over, or the age of majority set by the law where they live if it is higher. Minors are prohibited from accessing it. If viewing adult material is prohibited where you are, do not enter. You are responsible for preventing minors from using your device to access the site.</p>
     <h2>2. What {SITE.name} is</h2>
     <p>{SITE.name} is a directory that shows widgets, banners and affiliate links supplied by third-party programs (such as Stripcash/Stripchat, CrakRevenue and TubeProfit). {SITE.name} does not produce, host, stream or store videos, images or live broadcasts: all of that content is served from each provider’s servers, under its own terms, policies and verification.</p>
-    <h2>3. Affiliate links</h2>
-    <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. Any payment, subscription or refund is handled directly with that third party.</p>
+    <h2>3. Affiliate links and sponsors</h2>
+    <p>Some links and widgets are affiliate links: if you sign up or buy on a third-party site, {SITE.name} may receive a commission at no extra cost to you. Any payment, subscription or refund is handled directly with that third party. Spots labelled “Sponsor” are ads paid for by third parties; {SITE.name} does not control their sites or products.</p>
     {PLANS_ENABLED && <>
       <h2>4. Premium plans and payments</h2>
       <p>{SITE.name} offers optional Premium plans (1 week for 29 MXN, 1 month for 49 MXN or 6 months for 200 MXN) for registered accounts. They are paid by SPEI bank transfer or cash deposit at OXXO to the account shown on the plans page, using the reference given. {SITE.name} never asks for or stores card details. Access turns on once we confirm the deposit, usually the same day. Each plan is a one-time payment with no automatic renewal and access lasts for the period paid. If we cannot identify or confirm a payment, we refund it to the source account. For questions or refunds write to <Mail />.</p>

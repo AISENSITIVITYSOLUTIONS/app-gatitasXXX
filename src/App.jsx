@@ -3,7 +3,7 @@ import { AFFILIATES, VIDEO_SITES, slotMode, slotText } from './config/affiliates
 import { videosFor } from './config/videos.js';
 import { RTA_LABEL, SITE, SOCIAL } from './config/site.js';
 import { socialLink } from './lib/share.js';
-import { HOME, plansPath, guidePageFor, langFromPath, legalPageFor, legalPagesIn, normalizePath, utilityPageFor } from './routes.js';
+import { HOME, advertisePath, plansPath, guidePageFor, langFromPath, legalPageFor, legalPagesIn, normalizePath, utilityPageFor } from './routes.js';
 import { GUIDES_INDEX } from './content/guides.js';
 import { t } from './i18n.js';
 import { Brand, PartnerLink, RtaBadge } from './components/Icons.jsx';
@@ -18,6 +18,8 @@ import Guide from './pages/Guide.jsx';
 import Unsubscribe from './pages/Unsubscribe.jsx';
 import Panel from './pages/Panel.jsx';
 import Plans from './pages/Plans.jsx';
+import Advertise from './pages/Advertise.jsx';
+import Sponsors from './components/Sponsors.jsx';
 import { PLANS_ENABLED } from './config/plans.js';
 import Subscribe from './components/Subscribe.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
@@ -45,6 +47,7 @@ export default function App({ path }) {
   if (plans) return adult
     ? <Shell lang={lang} path={current}><Plans page={util} lang={lang} /></Shell>
     : <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
+  if (util?.key === 'anunciate') return <Shell lang={lang} path={current}><Advertise page={util} lang={lang} /></Shell>;
   if (util) return <Shell lang={lang} path={current} track={false}>{util.key === 'panel' ? <Panel page={util} lang={lang} /> : <Unsubscribe page={util} lang={lang} />}</Shell>;
   if (!adult) return <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
   return <Shell lang={lang} path={current} home><Home lang={lang} /></Shell>;
@@ -81,7 +84,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
           </div>
         </div>
         <Follow lang={lang} />
-        <nav className="footer-legal" aria-label={ui.legalNav}>{PLANS_ENABLED && <a href={plansPath(lang)}>{ui.plans.nav}</a>}<a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
+        <nav className="footer-legal" aria-label={ui.legalNav}>{PLANS_ENABLED && <a href={plansPath(lang)}>{ui.plans.nav}</a>}<a href={GUIDES_INDEX[lang].path}>{ui.guides.nav}</a><a href={advertisePath(lang)}>{ui.sponsors.nav}</a>{legalPagesIn(lang).map((p) => <a key={p.key} href={p.path}>{p.label}</a>)}<PartnerLink /></nav>
         <p className="footer-fine">{ui.footerFine(SITE.name, RTA_LABEL)}</p>
       </footer>
     </div>
@@ -106,6 +109,7 @@ function Home({ lang }) {
       </nav>
     </section>
     {AFFILIATES.map((slot) => <AffiliateSlot key={slot.id} slot={slot} lang={lang} />)}
+    <Sponsors lang={lang} />
     <Share lang={lang} path={HOME[lang]} />
     <Subscribe lang={lang} source={HOME[lang]} />
     <SubscribeNudge lang={lang} />

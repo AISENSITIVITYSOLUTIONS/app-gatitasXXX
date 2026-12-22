@@ -57,7 +57,7 @@ Los textos van en español (`es`) y en inglés (`en`); si cambias uno, cambia el
 
 ## Reglas
 
-- Solo material de las herramientas oficiales de cada programa. Nada de videos, miniaturas o previews copiados de otros sitios (por ejemplo, el CDN de XVideos).
+- Solo material de las herramientas oficiales de cada programa. Nada de videos, miniaturas o previews copiados de otros sitios sin permiso. Excepción: los videos de `src/config/xvideos.js`, insertados con el reproductor oficial y el [catálogo para webmasters](https://info.xvideos.net/db) de XVideos, sin descargar ni alojar nada.
 - Nunca uses palabras que sugieran menores (teen, colegiala, «jovencita», etc.) en títulos o textos propios; muchos programas y procesadores de pago cierran cuentas por eso.
 - Antes de publicar, rellena el responsable y el correo de contacto en `src/config/site.js`: las páginas legales los muestran.
 - Algunos lugares (varios estados de EE. UU., Reino Unido, Francia) exigen verificación de edad real, no solo una casilla. Este sitio no aloja contenido, pero si llega mucho tráfico de esos lugares conviene revisar con un abogado o bloquearlos.

@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-12-22 — prueba con videos de XVideos
+
+- 48 videos de XVideos debajo del catálogo de TubeProfit, solo con sesión iniciada, con su reproductor oficial (`src/config/xvideos.js`). Sin sesión no se carga nada de XVideos. No pagan comisión ni forman parte de Premium. Se apaga con `XVIDEOS_ENABLED`.
+- `scripts/check-xvideos.mjs` compara la lista con los videos que XVideos ha borrado.
+- Términos, privacidad, 2257, reportes y pie de página actualizados en los cuatro idiomas.
+
 ## 2026-12-22 — chino e hindi
 
 - Versiones completas en chino simplificado (/zh/) e hindi (/hi/): aviso de edad, portada, cuentas, boletín, 7 guías, páginas legales y «Anúnciate aquí». Los textos viven en `src/locales/`; lo que falte sale en inglés y una guía sin traducir no aparece en ese idioma.

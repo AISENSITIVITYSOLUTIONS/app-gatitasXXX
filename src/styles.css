@@ -545,3 +545,18 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 :root:is(:lang(zh),:lang(hi)) :is(h1,h2) em{font-style:normal}
 :root:lang(zh) :is(h1,h2){line-height:1.2}
 :root:lang(hi) :is(h1,h2){line-height:1.35}
+
+/* Videos de XVideos, debajo del catálogo de TubeProfit */
+.xv{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.xv h3{margin:0;font:400 clamp(24px,2.6vw,36px)/1.1 var(--serif)}
+.xv .wall-grid li:last-child{display:block}
+.xv-text{margin:10px 0 20px;max-width:62ch;font-size:14px;color:var(--soft)}
+.xv-player{width:min(960px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line-2);border-radius:18px;background:var(--ink-2);color:var(--paper);overflow:auto}
+.xv-player::backdrop{background:rgba(0,0,0,.82)}
+.xv-box{padding:14px}
+.xv-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.xv-head b{font-size:15px;line-height:1.35}
+.xv-head .button{flex:none;min-height:40px;padding:0 16px}
+.xv-player iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 170px);border:0;border-radius:10px;background:#000}
+.xv-player p{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.xv-player p a{color:var(--gold-2);font-weight:700}

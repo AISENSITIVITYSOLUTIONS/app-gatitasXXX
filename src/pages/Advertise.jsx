@@ -18,7 +18,7 @@ export default function Advertise({ page, lang }) {
         <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
       </section>)}
       <p><a className="button button-primary advertise-cta" href={advertiseMailto(lang)}>{a.cta}</a></p>
-      <p>{a.orWrite} <b>{SITE.contactEmail}</b></p>
+      <p>{a.orWrite} <b>{SITE.adsEmail}</b></p>
     </article>
     <nav className="legal-nav"><a href={HOME[lang]}>{ui.backHome}</a></nav>
   </main>;

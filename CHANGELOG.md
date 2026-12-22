@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-22 — correo para anunciantes
+
+- «Anúnciate» y el aviso fijo usan `SITE.adsEmail` (marcelinopiquette@gmail.com). Las páginas legales y la baja del boletín siguen con `SITE.contactEmail`.
+
 ## 2026-12-22 — botones de registro
 
 - «Iniciar sesión» y «Regístrate» ocupan menos de la mitad de espacio y llevan más color.

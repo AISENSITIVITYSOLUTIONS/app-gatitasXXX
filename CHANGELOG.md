@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-22 — botones de registro
+
+- «Iniciar sesión» y «Regístrate» ocupan menos de la mitad de espacio y llevan más color.
+- Se encienden al pasar sobre un video con candado y al intentar verlo sin cuenta (`src/lib/invite.js`). Si la persona cierra la ventana de registro sin entrar, siguen encendidos y aparece un globo que invita a crear la cuenta.
+
 ## 2026-12-22 — prueba con videos de XVideos
 
 - 48 videos de XVideos debajo del catálogo de TubeProfit, solo con sesión iniciada, con su reproductor oficial (`src/config/xvideos.js`). Sin sesión no se carga nada de XVideos. No pagan comisión ni forman parte de Premium. Se apaga con `XVIDEOS_ENABLED`.

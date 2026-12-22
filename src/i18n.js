@@ -1,4 +1,4 @@
-// Textos de la interfaz en español (es) e inglés (en); chino (zh) e hindi (hi) en src/locales/.
+// Textos de la interfaz en español (es) e inglés (en); chino (zh), hindi (hi) y francés (fr) en src/locales/.
 // Los textos de los espacios y ofertas están en config/affiliates.js; los legales en pages/.
 import { LOCALES } from './locales/index.js';
 

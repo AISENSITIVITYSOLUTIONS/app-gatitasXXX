@@ -1,6 +1,6 @@
 // Guías de texto (sin material explícito) para que los buscadores entiendan el sitio.
 // Se leen sin pasar la puerta de edad, igual que las páginas legales.
-// Aquí van en español e inglés; chino e hindi, en src/locales/ (misma `key`). Una guía sin
+// Aquí van en español e inglés; los demás idiomas, en src/locales/ (misma `key`). Una guía sin
 // traducir no aparece en ese idioma.
 // Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
 import { LOCALES } from '../locales/index.js';

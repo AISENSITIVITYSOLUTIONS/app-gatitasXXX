@@ -1,12 +1,12 @@
-// Rutas del sitio. Español en la raíz; inglés bajo /en/, chino bajo /zh/ e hindi bajo /hi/.
+// Rutas del sitio. Español en la raíz; inglés bajo /en/, chino bajo /zh/, hindi bajo /hi/ y francés bajo /fr/.
 // Las páginas legales se pueden leer sin pasar la puerta de edad
 // (no contienen material para adultos) para que cualquiera revise las condiciones.
 import { GUIDES, GUIDES_INDEX } from './content/guides.js';
 import { PLANS_ENABLED } from './config/plans.js';
 import { LOCALES } from './locales/index.js';
 
-export const LANGS = ['es', 'en', 'zh', 'hi'];
-export const HOME = { es: '/', en: '/en/', zh: '/zh/', hi: '/hi/' };
+export const LANGS = ['es', 'en', 'zh', 'hi', 'fr'];
+export const HOME = { es: '/', en: '/en/', zh: '/zh/', hi: '/hi/', fr: '/fr/' };
 // Los idiomas de src/locales/ usan la misma dirección que el inglés: /en/terms/ → /zh/terms/.
 const localPath = (en, lang) => en.path.replace(/^\/en\//, `/${lang}/`);
 

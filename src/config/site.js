@@ -9,9 +9,9 @@ export const SITE = {
   // Responsable del sitio y contacto para avisos legales, DMCA y reportes.
   operator: 'Felipe de Jesús de Alba Murrieta',
   contactEmail: 'murrieta.filipo@gmail.com',
-  country: { es: 'México', en: 'Mexico', zh: LOCALES.zh.site.country, hi: LOCALES.hi.site.country },
+  country: { es: 'México', en: 'Mexico', zh: LOCALES.zh.site.country, hi: LOCALES.hi.site.country, fr: LOCALES.fr.site.country },
   // Fecha de la última revisión de las páginas legales.
-  legalUpdated: { es: '22 de diciembre de 2026', en: 'December 22, 2026', zh: LOCALES.zh.site.legalUpdated, hi: LOCALES.hi.site.legalUpdated },
+  legalUpdated: { es: '22 de diciembre de 2026', en: 'December 22, 2026', zh: LOCALES.zh.site.legalUpdated, hi: LOCALES.hi.site.legalUpdated, fr: LOCALES.fr.site.legalUpdated },
   // Días que se recuerda la confirmación de edad en este navegador.
   ageGateDays: 30,
 };

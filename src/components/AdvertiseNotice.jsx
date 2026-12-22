@@ -14,7 +14,7 @@ const readSmall = () => { try { return sessionStorage.getItem(KEY) === '1'; } ca
 // Correo para pedir un espacio, con asunto y cuerpo ya escritos.
 export function advertiseMailto(lang) {
   const a = t(lang).advertise;
-  return `mailto:${SITE.adsEmail}?subject=${encodeURIComponent(a.subject)}&body=${encodeURIComponent(a.body)}`;
+  return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(a.subject)}&body=${encodeURIComponent(a.body)}`;
 }
 
 // Aviso «Anúnciate» que acompaña al bajar por la página. No se cierra del todo: la × lo reduce
@@ -53,7 +53,7 @@ export default function AdvertiseNotice({ lang }) {
     <p>
       <b>{n.title}</b>
       <span className="ad-notice-text">{n.text}</span>
-      <a className="ad-notice-mail" href={advertiseMailto(lang)}>{SITE.adsEmail}</a>
+      <a className="ad-notice-mail" href={advertiseMailto(lang)}>{SITE.contactEmail}</a>
     </p>
     <a className="button button-primary" href={advertisePath(lang)}>{n.btn}</a>
     <button type="button" className="nudge-x" onClick={() => resize(true)} aria-label={n.shrink}>×</button>

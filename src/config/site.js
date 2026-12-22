@@ -6,11 +6,9 @@ export const SITE = {
   // Dirección pública: canónicos, sitemap y vistas previas. Cámbiala si el ID del
   // proyecto Firebase es otro (ver docs/publicacion.md) o al conectar un dominio.
   url: 'https://gatitasxxx-18.web.app',
-  // Responsable del sitio y contacto para avisos legales, DMCA y reportes.
+  // Responsable del sitio y contacto para anunciantes, avisos legales, DMCA, reportes y bajas.
   operator: 'Felipe de Jesús de Alba Murrieta',
-  contactEmail: 'murrieta.filipo@gmail.com',
-  // Correo para anunciantes: página «Anúnciate» y aviso fijo.
-  adsEmail: 'marcelinopiquette@gmail.com',
+  contactEmail: 'marcelinopiquette@gmail.com',
   country: { es: 'México', en: 'Mexico', zh: LOCALES.zh.site.country, hi: LOCALES.hi.site.country },
   // Fecha de la última revisión de las páginas legales.
   legalUpdated: { es: '22 de diciembre de 2026', en: 'December 22, 2026', zh: LOCALES.zh.site.legalUpdated, hi: LOCALES.hi.site.legalUpdated },

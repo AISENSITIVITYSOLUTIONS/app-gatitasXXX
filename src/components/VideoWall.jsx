@@ -4,6 +4,7 @@ import { VIDEO_SITES, offerView } from '../config/affiliates.js';
 import { AUTH } from '../config/firebase.js';
 import { useAuth } from '../lib/auth.js';
 import { t } from '../i18n.js';
+import { hintInvite } from '../lib/invite.js';
 import { openAuth } from './AuthModal.jsx';
 
 const Lock = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z" /></svg>;
@@ -60,7 +61,8 @@ export default function VideoWall({ lang = 'es' }) {
         const label = `${name[v.site]} · ${v.length}`;
         return <li key={`${v.site}-${v.id}`} className={big ? 'is-big' : ''}>
           {locked
-            ? <button type="button" className="wall-tile" onClick={ask} aria-label={`${label}. ${w.tileLocked}`}>{body}</button>
+            ? <button type="button" className="wall-tile" onClick={ask}
+              onPointerEnter={() => hintInvite(true)} onPointerLeave={() => hintInvite(false)} onFocus={() => hintInvite(true)} onBlur={() => hintInvite(false)} aria-label={`${label}. ${w.tileLocked}`}>{body}</button>
             : <a className="wall-tile" href={v.url} target="_blank" rel="sponsored nofollow noopener" aria-label={`${label}. ${w.watch(name[v.site])}`}
               onPointerEnter={play} onPointerLeave={stop} onFocus={play} onBlur={stop}>{body}</a>}
         </li>;

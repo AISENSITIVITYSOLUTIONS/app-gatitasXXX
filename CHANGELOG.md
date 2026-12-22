@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-22 — botones de registro
+
+- «Iniciar sesión» y «Regístrate» ocupan menos de la mitad de espacio y llevan más color.
+- Se encienden al pasar sobre un video con candado y al intentar verlo sin cuenta (`src/lib/invite.js`). Si la persona cierra la ventana de registro sin entrar, siguen encendidos y aparece un globo que invita a crear la cuenta.
+
 ## 2026-12-22 — «Anúnciate» en el menú y aviso al bajar
 
 - Botón «Anúnciate» en el menú de arriba, también en el celular, en los cuatro idiomas.

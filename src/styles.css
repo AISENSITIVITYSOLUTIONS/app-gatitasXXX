@@ -518,3 +518,16 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 .live-blocked p{margin:0;max-width:460px;font:italic 300 20px/1.4 var(--serif);color:var(--soft)}
 .live-more{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:640px){.live-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}.live-chips button{flex:none;min-height:34px;padding:0 14px}.live-frame iframe{height:min(var(--slot-h,480px),75svh)}}
+
+/* Patrocinadores directos */
+.sponsors{padding-top:clamp(28px,5vh,56px);padding-bottom:clamp(28px,5vh,56px);border-top:1px solid var(--line)}
+.sponsor-list{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.sponsor-list a{display:grid;gap:4px;height:100%;padding:14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--ink-2);font-size:13px;color:var(--soft)}
+.sponsor-list li{max-width:420px}
+.sponsor-list a:hover{border-color:var(--gold)}
+.sponsor-list img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.sponsor-list b{font-size:16px;color:var(--paper)}
+.sponsor-tag{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+.sponsor-invite{margin:0;font-size:13px;color:var(--muted)}
+.sponsor-invite a{color:var(--gold-2);white-space:nowrap}
+.legal-body a.advertise-cta{color:#1b120c;text-decoration:none;margin-top:18px}

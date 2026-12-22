@@ -24,6 +24,8 @@ test('sección de la página', () => {
   assert.equal(pageOf('/planes/', false), 'plans');
   assert.equal(pageOf('/zh/', true), 'gate');
   assert.equal(pageOf('/hi/guides/privacy/', false), 'guides');
+  assert.equal(pageOf('/fr/guides/privacy/', false), 'guides');
+  assert.equal(pageOf('/fr/terms/', false), 'legal');
   assert.equal(pageOf('/zh/terms/', false), 'legal');
 });
 
@@ -31,6 +33,7 @@ test('campos que suma: siempre conocidos por las reglas y a lo más 6', () => {
   const first = hitFields({ path: '/en/', gated: true, newSession: true, source: 'x', mobile: true });
   assert.deepEqual(first, ['v', 'p_gate', 's', 'src_x', 'd_mobile', 'l_en']);
   assert.ok(hitFields({ path: '/hi/', newSession: true, source: 'x' }).includes('l_hi'));
+  assert.ok(hitFields({ path: '/fr/', newSession: true, source: 'x' }).includes('l_fr'));
   assert.deepEqual(hitFields({ path: '/guias/', gated: false, newSession: false, source: 'direct', mobile: false }), ['v', 'p_guides']);
   for (const f of first) assert.ok(VISIT_KEYS.includes(f));
   const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');

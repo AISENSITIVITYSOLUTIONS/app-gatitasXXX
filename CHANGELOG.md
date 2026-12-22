@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-22 — francés
+
+- Versión completa en francés (/fr/): aviso de edad, portada, cuentas, boletín, 7 guías, páginas legales y «Anúnciate aquí», con botón FR en la barra. hreflang y sitemap con cinco idiomas (65 direcciones).
+- `firestore.rules` acepta `fr` en el boletín y en el conteo de visitas: publicar reglas y hosting juntos.
+
 ## 2026-12-22 — chino e hindi
 
 - Versiones completas en chino simplificado (/zh/) e hindi (/hi/): aviso de edad, portada, cuentas, boletín, 7 guías, páginas legales y «Anúnciate aquí». Los textos viven en `src/locales/`; lo que falte sale en inglés y una guía sin traducir no aparece en ese idioma.

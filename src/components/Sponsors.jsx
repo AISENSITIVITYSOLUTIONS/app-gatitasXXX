@@ -20,7 +20,7 @@ export default function Sponsors({ lang = 'es' }) {
           {it.image && <img src={it.image} alt="" width="600" height="300" loading="lazy" />}
           <span className="sponsor-tag">{s.tag}</span>
           <b>{it.name}</b>
-          <span>{(it[lang] || it.es)?.line}</span>
+          <span>{(it[lang] || (lang !== 'es' && it.en) || it.es)?.line}</span>
         </a>
       </li>)}
     </ul>}

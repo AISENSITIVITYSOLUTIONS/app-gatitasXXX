@@ -129,6 +129,14 @@ body.is-gated{overflow:hidden}
 .lang-switch>*{display:grid;place-items:center;min-width:34px;height:28px;padding:0 8px;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
 .lang-switch a:hover{color:var(--paper)}
 .lang-switch .is-current{background:rgba(239,95,130,.16);color:var(--gold-2)}
+.lang-menu{position:relative;font-size:12px;font-weight:700}
+.lang-menu summary{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;color:var(--gold-2);white-space:nowrap;cursor:pointer;list-style:none}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.lang-menu nav{position:absolute;right:0;top:calc(100% + 10px);z-index:40;display:grid;min-width:150px;padding:6px;border:1px solid var(--line-2);border-radius:16px;background:#1a1315;box-shadow:0 30px 70px -20px rgba(0,0,0,.95)}
+.lang-menu nav>*{padding:11px 14px;border-radius:10px;font-size:14px;color:var(--soft)}
+.lang-menu nav a:hover{color:var(--paper);background:rgba(239,95,130,.1)}
+.lang-menu nav .is-current{color:var(--gold-2);background:rgba(239,95,130,.16)}
 .account{position:relative;display:flex;align-items:center;gap:10px}
 .login-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-size:13px;font-weight:700;color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
 .login-btn:hover,.login-btn[aria-expanded="true"]{color:var(--paper);border-color:var(--gold)}
@@ -531,3 +539,12 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 .sponsor-invite{margin:0;font-size:13px;color:var(--muted)}
 .sponsor-invite a{color:var(--gold-2);white-space:nowrap}
 .legal-body a.advertise-cta{color:#1b120c;text-decoration:none;margin-top:18px}
+
+/* Chino e hindi: fuentes del sistema (Manrope y Fraunces no traen esos caracteres). Sin letras
+   pegadas ni cursiva falsa, y con más interlineado para que el hindi no se corte. */
+:root:lang(zh){--serif:'Fraunces Variable','Songti SC','Noto Serif SC','Noto Serif CJK SC',SimSun,serif;--sans:'Manrope Variable','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+:root:lang(hi){--serif:'Fraunces Variable','Kohinoor Devanagari','Noto Serif Devanagari','Nirmala UI',serif;--sans:'Manrope Variable','Kohinoor Devanagari','Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif}
+:root:is(:lang(zh),:lang(hi)) :is(h1,h2,.eyebrow,.kicker,.adult-pill,.slot-note,.footer-legal,.lang-switch){letter-spacing:0}
+:root:is(:lang(zh),:lang(hi)) :is(h1,h2) em{font-style:normal}
+:root:lang(zh) :is(h1,h2){line-height:1.2}
+:root:lang(hi) :is(h1,h2){line-height:1.35}

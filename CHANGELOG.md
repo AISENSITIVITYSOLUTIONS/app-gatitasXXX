@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-22 — chino e hindi
+
+- Versiones completas en chino simplificado (/zh/) e hindi (/hi/): aviso de edad, portada, cuentas, boletín, 7 guías, páginas legales y «Anúnciate aquí». Los textos viven en `src/locales/`; lo que falte sale en inglés y una guía sin traducir no aparece en ese idioma.
+- Selector de idioma en lista en la barra superior y en fila en el aviso de edad. hreflang y sitemap con los cuatro idiomas (52 direcciones).
+- Los planes Premium (se pagan en México) y el panel siguen solo en español e inglés.
+- `firestore.rules` acepta `zh` y `hi` en el boletín y en el conteo de visitas: publicar reglas y hosting juntos.
+
 ## 2026-12-22 — patrocinadores directos
 
 - Franja de patrocinadores en la portada (`src/config/sponsors.js`): hasta 3 anuncios marcados «Patrocinador», con fecha de fin automática y sin scripts de terceros. Vacía, solo muestra «Anúnciate aquí». Se oculta con Premium.

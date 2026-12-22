@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { LIVE_TAGS, liveUrls } from '../config/affiliates.js';
+import { LIVE_TAGS, liveUrls, tagText } from '../config/affiliates.js';
 import { t } from '../i18n.js';
 
 // Modelos en vivo: widget oficial Universal de Stripcash con botones de categoría.
@@ -12,7 +12,7 @@ export default function LiveCams({ slot, lang = 'es' }) {
   const frameRef = useRef(null);
   const { frame, link } = liveUrls(slot, tag);
   const current = LIVE_TAGS.find((x) => x.tag === tag) || LIVE_TAGS[0];
-  const name = current[lang] || current.es;
+  const name = tagText(current, lang);
 
   // Los bloqueadores esconden el iframe (alto 0 o display:none) o lo quitan de la página.
   useEffect(() => {
@@ -29,7 +29,7 @@ export default function LiveCams({ slot, lang = 'es' }) {
   return <div className="live">
     <div className="wall-chips live-chips" role="group" aria-label={c.filter}>
       {LIVE_TAGS.map((x) => <button key={x.tag} type="button" className={x.tag === tag ? 'is-on' : ''} aria-pressed={x.tag === tag} onClick={() => setTag(x.tag)}>
-        {x.tag === tag && <i className="live-dot" aria-hidden="true" />}{x[lang] || x.es}
+        {x.tag === tag && <i className="live-dot" aria-hidden="true" />}{tagText(x, lang)}
       </button>)}
     </div>
     <div className="live-frame" style={{ '--slot-h': `${slot.height}px` }}>

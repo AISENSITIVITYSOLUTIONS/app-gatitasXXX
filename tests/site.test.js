@@ -55,8 +55,8 @@ test('versión en inglés: rutas, traducción de rutas y textos completos', () =
   assert.equal(translatePath('/terminos/', 'en'), '/en/terms/');
   assert.equal(translatePath('/en/report/', 'es'), '/reportar/');
   assert.equal(translatePath('/', 'en'), '/en/');
-  assert.equal(ALL_PATHS.length, 26);
-  assert.equal(new Set(ALL_PATHS).size, 26);
+  assert.equal(ALL_PATHS.length, 52);
+  assert.equal(new Set(ALL_PATHS).size, 52);
   // Toda clave de la interfaz existe en los dos idiomas.
   assert.deepEqual(Object.keys(UI.en).sort(), Object.keys(UI.es).sort());
   assert.deepEqual(Object.keys(UI.en.age).sort(), Object.keys(UI.es.age).sort());

@@ -280,3 +280,13 @@ test('patrocinadores: solo vigentes, https e imágenes propias; página en los d
   assert.equal(translatePath('/anunciate/', 'en'), advertisePath('en'));
   assert.deepEqual(Object.keys(UI.en.advertise).sort(), Object.keys(UI.es.advertise).sort());
 });
+
+test('textos del aviso «Anúnciate» en todos los idiomas', async () => {
+  const { LANGS: langs } = await import('../src/routes.js');
+  for (const lang of langs) {
+    const n = UI[lang].adNotice;
+    assert.deepEqual(Object.keys(n).sort(), Object.keys(UI.es.adNotice).sort());
+    assert.ok(Object.values(n).every(Boolean), lang);
+    assert.match(n.title, /GatitasXXX/);
+  }
+});

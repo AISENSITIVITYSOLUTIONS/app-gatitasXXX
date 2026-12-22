@@ -1,8 +1,8 @@
 # Cambios
 
-## 2026-12-22 — correo para anunciantes
+## 2026-12-22 — correo de contacto nuevo
 
-- «Anúnciate» y el aviso fijo usan `SITE.adsEmail` (marcelinopiquette@gmail.com). Las páginas legales y la baja del boletín siguen con `SITE.contactEmail`.
+- `SITE.contactEmail` pasa a marcelinopiquette@gmail.com en todo el sitio: «Anúnciate», aviso fijo, páginas legales y baja del boletín. La cuenta admin del panel sigue siendo murrieta.filipo@gmail.com.
 
 ## 2026-12-22 — botones de registro
 

@@ -67,7 +67,7 @@ function Shell({ children, lang, path, home = false, track = true }) {
           {nav.map((slot) => <a key={slot.id} href={`${HOME[lang]}#${slot.anchor}`}>{slotText(slot, lang).nav}</a>)}
         </nav>
         <div className="topbar-actions">
-          <LangSwitch lang={lang} path={path} menu />
+          <LangSwitch lang={lang} path={path} />
           <AccountButtons lang={lang} />
         </div>
       </header>

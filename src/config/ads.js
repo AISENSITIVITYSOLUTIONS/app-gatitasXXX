@@ -8,7 +8,7 @@
 // No se carga ningún píxel ni script de las redes: la puerta de edad y el aviso de
 // cookies no cambian.
 
-export const LANDING = 'https://gatitasxxx-18.web.app/';
+export const LANDING = 'https://gatitasxxx18.com/';
 
 // Macro de cada red para su identificador de clic (lo sustituye la red al servir el anuncio).
 export const AD_NETWORKS = [

@@ -8,7 +8,7 @@
  */
 const PROJECT = 'gatitasxxx-18-76d1d';
 const MEASUREMENT_ID = 'G-LPQNWFN2T1';
-const SITE = 'https://gatitasxxx-18.web.app';
+const SITE = 'https://gatitasxxx18.com';
 const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com', 'aeelenmirandagtz@gmail.com'];
 // Cuentas del equipo: no cuentan como suscriptores.
 const OWN_EMAILS = ['murrieta.filipo@gmail.com', 'fdealbam@gmail.com'];

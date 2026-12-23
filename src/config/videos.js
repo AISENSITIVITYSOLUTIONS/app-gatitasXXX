@@ -4,7 +4,7 @@
 // consentimiento, cámaras ocultas, animación, celebridades o contenido no heterosexual.
 // Las miniaturas y los avances (MP4) se cargan desde los servidores de cada sitio; el video
 // completo se ve en el sitio. TubeProfit paga por las visitas que llegan desde el dominio
-// verificado (gatitasxxx-18.web.app), sin enlaces especiales.
+// verificado (gatitasxxx18.com), sin enlaces especiales.
 export const VIDEO_FEEDS = {
   winporn: { short: 'wnvid.com', pics: 'pics.winporn.com', items: [
     [2216492, '11:03', 5], [2548541, '15:24', 19], [2411217, '16:14', 20], [2175234, '7:59', 2],

@@ -231,7 +231,7 @@ test('cuentas del equipo fuera de los conteos y de Analytics', async () => {
 
 test('compartir: enlaces con UTM y solo redes https conocidas', async () => {
   const { taggedUrl, shareLinks, socialLink } = await import('../src/lib/share.js');
-  assert.equal(taggedUrl('/guias/', 'x'), 'https://gatitasxxx-18.web.app/guias/?utm_source=x&utm_medium=share');
+  assert.equal(taggedUrl('/guias/', 'x'), 'https://gatitasxxx18.com/guias/?utm_source=x&utm_medium=share');
   const links = shareLinks('/', 'Hola');
   assert.deepEqual(links.map((l) => l.id), ['x', 'telegram', 'whatsapp']);
   for (const l of links) assert.ok(l.href.startsWith('https://'));

@@ -17,7 +17,7 @@ Ningún procesador de tarjetas acepta GatitasXXX desde México (Mercado Pago, Pa
 3. Ve tus datos: CLABE, banco, titular y el **concepto** (SPEI) o el número de tarjeta (OXXO), con botones para copiar.
 4. Paga y sube la **clave de rastreo** o el **folio del ticket** y una **foto del comprobante** (se reduce a ~600 KB y se guarda en la orden, sin Cloud Storage).
 5. Te llega un correo «pago(s) Premium por revisar» (cada 15 min, Apps Script «Reporte GatitasXXX»).
-6. Revisa tu banco y en **https://gatitasxxx-18.web.app/panel/#pagos** pulsa **Aprobar** (o **Rechazar** con un motivo que verá el cliente).
+6. Revisa tu banco y en **https://gatitasxxx18.com/panel/#pagos** pulsa **Aprobar** (o **Rechazar** con un motivo que verá el cliente).
 7. Al aprobar se escribe `subscriptions/{uid}` con la fecha de vencimiento. Si ya tenía Premium vigente, los días se suman al final.
 
 Para quitar un Premium (por ejemplo, si el depósito se revirtió) usa **Quitar Premium** en la tabla «Cuentas Premium».

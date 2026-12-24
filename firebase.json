@@ -4,7 +4,7 @@
   },
   "hosting": [
     {
-      "site": "gatitasxxx18",
+      "site": "gatitasxxx-18-76d1d",
       "public": "dist",
       "ignore": [
         "firebase.json",

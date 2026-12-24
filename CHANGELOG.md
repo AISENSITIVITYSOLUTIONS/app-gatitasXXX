@@ -3,7 +3,7 @@
 ## 2026-12-23 — dominio propio gatitasxxx18.com
 
 - `SITE.url`, el sitemap, los canónicos, los enlaces para compartir y el reporte diario usan https://gatitasxxx18.com.
-- `firebase.json` publica dos sitios: el real en `gatitasxxx18` y la redirección 301 de gatitasxxx-18.web.app en `redirect/`.
+- `firebase.json` publica dos sitios: el real en `gatitasxxx-18-76d1d` y la redirección 301 de gatitasxxx-18.web.app en `redirect/`.
 
 ## 2026-12-22 — correo de contacto nuevo
 

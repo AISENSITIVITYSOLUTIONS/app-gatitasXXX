@@ -52,7 +52,7 @@ Verifica en vivo con Ctrl + Shift + R.
 
 - Comprado en Namecheap, cuenta marcelinopiquette. Los DNS están en Namecheap › Domain List › Manage › Advanced DNS.
 - `firebase.json` publica dos sitios de Hosting del mismo proyecto:
-  - `gatitasxxx18`: el sitio real (`dist/`), con el dominio gatitasxxx18.com conectado.
+  - `gatitasxxx-18-76d1d`: el sitio real (`dist/`), con el dominio gatitasxxx18.com conectado.
   - `gatitasxxx-18`: el sitio anterior (`redirect/`). Solo manda cada página de gatitasxxx-18.web.app a la misma página del dominio, con un 301. No lo borres: los enlaces viejos y Google dependen de él.
 - La redirección deja fuera las rutas que empiezan con `/go`, para que el archivo de verificación de Search Console (`google….html`, en `redirect/`) siga respondiendo.
 - `firebase deploy --only hosting` publica los dos.

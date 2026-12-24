@@ -196,7 +196,6 @@ export const UI = {
     },
     guides: { nav: 'Guías', eyebrow: 'Guía', more: 'Más guías', all: 'Todas las guías', cta: (n) => `Entrar a ${n} (solo +18) →` },
     meta: {
-      homeTitle: (n) => `${n} — cámaras en vivo y videos para adultos (18+)`,
       homeDesc: 'Cámaras en vivo, videos y citas de sitios para adultos en un solo lugar. Exclusivo para mayores de 18 años.',
       legalDesc: (t, n) => `${t} de ${n}, sitio exclusivo para mayores de 18 años.`,
     },
@@ -394,7 +393,6 @@ export const UI = {
     },
     guides: { nav: 'Guides', eyebrow: 'Guide', more: 'More guides', all: 'All guides', cta: (n) => `Enter ${n} (18+ only) →` },
     meta: {
-      homeTitle: (n) => `${n} — live cams & adult videos (18+)`,
       homeDesc: 'Live cams, videos and dating from adult sites in one place. For adults 18 and over only.',
       legalDesc: (t, n) => `${t} — ${n}, a website for adults 18 and over only.`,
     },

@@ -3,9 +3,12 @@ import { LOCALES } from '../locales/index.js';
 // Datos generales del sitio.
 export const SITE = {
   name: 'GatitasXXX',
-  // Dirección pública: canónicos, sitemap y vistas previas. Cámbiala si el ID del
-  // proyecto Firebase es otro (ver docs/publicacion.md) o al conectar un dominio.
-  url: 'https://gatitasxxx-18.web.app',
+  // Frase que sale como título al compartir la portada (WhatsApp, Telegram, X…) y al inicio
+  // del título del navegador y de Google. public/og.png lleva la misma frase.
+  tagline: 'Delicious Sensations...',
+  // Dirección pública: canónicos, sitemap y vistas previas. Dominio propio desde el
+  // 2026-12-23; gatitasxxx-18.web.app solo redirige aquí (ver docs/publicacion.md).
+  url: 'https://gatitasxxx18.com',
   // Responsable del sitio y contacto para anunciantes, avisos legales, DMCA, reportes y bajas.
   operator: 'Felipe de Jesús de Alba Murrieta',
   contactEmail: 'marcelinopiquette@gmail.com',

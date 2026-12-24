@@ -3,7 +3,7 @@
 //   npm run indexnow
 // La clave vive en public/<clave>.txt y se publica con el sitio.
 const KEY = '3cd30872d60bc89c5e3ed269934ed47b';
-const SITE = 'https://gatitasxxx-18.web.app';
+const SITE = 'https://gatitasxxx18.com';
 
 const xml = await (await fetch(`${SITE}/sitemap.xml`)).text();
 const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

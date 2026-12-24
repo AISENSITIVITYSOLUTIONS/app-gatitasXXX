@@ -13,10 +13,10 @@
 
 | Red | URL de destino | Depósito mínimo |
 |---|---|---|
-| JuicyAds | `https://gatitasxxx-18.web.app/?utm_source=juicyads&utm_medium=paid&utm_campaign=prueba-mx&cid={dynamicS2S}` | 50 USD |
-| TrafficStars | `https://gatitasxxx-18.web.app/?utm_source=trafficstars&utm_medium=paid&utm_campaign=prueba-mx&cid={click_id}` | 100 USD |
-| ExoClick | `https://gatitasxxx-18.web.app/?utm_source=exoclick&utm_medium=paid&utm_campaign=prueba-mx&cid={conversions_tracking}` | 200 USD |
-| TrafficJunky | `https://gatitasxxx-18.web.app/?utm_source=trafficjunky&utm_medium=paid&utm_campaign=prueba-mx&cid={ref_id}` | ~100 USD |
+| JuicyAds | `https://gatitasxxx18.com/?utm_source=juicyads&utm_medium=paid&utm_campaign=prueba-mx&cid={dynamicS2S}` | 50 USD |
+| TrafficStars | `https://gatitasxxx18.com/?utm_source=trafficstars&utm_medium=paid&utm_campaign=prueba-mx&cid={click_id}` | 100 USD |
+| ExoClick | `https://gatitasxxx18.com/?utm_source=exoclick&utm_medium=paid&utm_campaign=prueba-mx&cid={conversions_tracking}` | 200 USD |
+| TrafficJunky | `https://gatitasxxx18.com/?utm_source=trafficjunky&utm_medium=paid&utm_campaign=prueba-mx&cid={ref_id}` | ~100 USD |
 
 Las macros entre llaves las reemplaza la red. Si su panel muestra otro nombre de macro de clic, cámbialo en `src/config/ads.js` y aquí.
 

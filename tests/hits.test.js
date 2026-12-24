@@ -5,14 +5,14 @@ import { VISIT_KEYS, dayKey, hitFields, pageOf, sourceOf } from '../src/lib/hits
 import { summarizeHits } from '../src/lib/admin.js';
 
 test('origen de la visita: utm primero, luego el sitio que la mandó', () => {
-  assert.equal(sourceOf('bluesky', 'https://www.google.com/', 'gatitasxxx-18.web.app'), 'bluesky');
-  assert.equal(sourceOf('', 'https://www.google.com.mx/', 'gatitasxxx-18.web.app'), 'google');
-  assert.equal(sourceOf('', 'https://t.co/abc', 'gatitasxxx-18.web.app'), 'x');
-  assert.equal(sourceOf('', 'https://web.telegram.org/', 'gatitasxxx-18.web.app'), 'telegram');
-  assert.equal(sourceOf('', 'https://old.reddit.com/r/x', 'gatitasxxx-18.web.app'), 'reddit');
-  assert.equal(sourceOf('', '', 'gatitasxxx-18.web.app'), 'direct');
-  assert.equal(sourceOf('', 'https://gatitasxxx-18.web.app/guias/', 'gatitasxxx-18.web.app'), 'direct');
-  assert.equal(sourceOf('', 'https://algo.test/', 'gatitasxxx-18.web.app'), 'other');
+  assert.equal(sourceOf('bluesky', 'https://www.google.com/', 'gatitasxxx18.com'), 'bluesky');
+  assert.equal(sourceOf('', 'https://www.google.com.mx/', 'gatitasxxx18.com'), 'google');
+  assert.equal(sourceOf('', 'https://t.co/abc', 'gatitasxxx18.com'), 'x');
+  assert.equal(sourceOf('', 'https://web.telegram.org/', 'gatitasxxx18.com'), 'telegram');
+  assert.equal(sourceOf('', 'https://old.reddit.com/r/x', 'gatitasxxx18.com'), 'reddit');
+  assert.equal(sourceOf('', '', 'gatitasxxx18.com'), 'direct');
+  assert.equal(sourceOf('', 'https://gatitasxxx18.com/guias/', 'gatitasxxx18.com'), 'direct');
+  assert.equal(sourceOf('', 'https://algo.test/', 'gatitasxxx18.com'), 'other');
   assert.equal(sourceOf('newsletter', '', 'x'), 'other');
 });
 

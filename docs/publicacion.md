@@ -21,7 +21,7 @@ npm run build
 firebase deploy --only hosting
 ```
 
-El sitio queda en `https://gatitasxxx-18.web.app`.
+El sitio queda en `https://gatitasxxx18.com` (ver «Dominio propio»).
 
 Si `gatitasxxx-18` ya está ocupado, elige otro ID (por ejemplo `gatitasxxx-mx`) y cámbialo en **dos** lugares antes de compilar: `.firebaserc` (`"default"`) y `url` en `src/config/site.js`.
 
@@ -47,6 +47,15 @@ firebase deploy --only hosting --project gatitasxxx-18
 ```
 
 Verifica en vivo con Ctrl + Shift + R.
+
+## Dominio propio (gatitasxxx18.com, desde el 2026-12-23)
+
+- Comprado en Namecheap, cuenta marcelinopiquette. Los DNS están en Namecheap › Domain List › Manage › Advanced DNS.
+- `firebase.json` publica dos sitios de Hosting del mismo proyecto:
+  - `gatitasxxx-18-76d1d`: el sitio real (`dist/`), con el dominio gatitasxxx18.com conectado.
+  - `gatitasxxx-18`: el sitio anterior (`redirect/`). Solo manda cada página de gatitasxxx-18.web.app a la misma página del dominio, con un 301. No lo borres: los enlaces viejos y Google dependen de él.
+- La redirección deja fuera las rutas que empiezan con `/go`, para que el archivo de verificación de Search Console (`google….html`, en `redirect/`) siga respondiendo.
+- `firebase deploy --only hosting` publica los dos.
 
 ## Salir de Firebase
 

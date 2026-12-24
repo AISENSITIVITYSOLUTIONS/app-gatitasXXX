@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026-12-24 — «Delicious Sensations...» al compartir
+
+- La portada, en los cuatro idiomas, se comparte con el título «Delicious Sensations...» (`SITE.tagline`) y una imagen nueva (`public/og.png`). El título del navegador y de Google es «Delicious Sensations... · GatitasXXX (18+)».
+
+## 2026-12-23 — dominio propio gatitasxxx18.com
+
+- `SITE.url`, el sitemap, los canónicos, los enlaces para compartir y el reporte diario usan https://gatitasxxx18.com.
+- `firebase.json` publica dos sitios: el real en `gatitasxxx-18-76d1d` y la redirección 301 de gatitasxxx-18.web.app en `redirect/`.
+
 ## 2026-12-22 — correo de contacto nuevo
 
 - `SITE.contactEmail` pasa a marcelinopiquette@gmail.com en todo el sitio: «Anúnciate», aviso fijo, páginas legales y baja del boletín. La cuenta admin del panel sigue siendo murrieta.filipo@gmail.com.

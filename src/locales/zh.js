@@ -133,7 +133,6 @@ export default {
     },
     guides: { nav: '指南', eyebrow: '指南', more: '更多指南', all: '全部指南', cta: (n) => `进入 ${n}（仅限18+）→` },
     meta: {
-      homeTitle: (n) => `${n} — 真人直播与成人视频（18+）`,
       homeDesc: '真人直播、视频和交友，优质成人网站一站汇集。仅限18岁及以上成年人。',
       legalDesc: (t, n) => `${n} 的${t}。本网站仅限18岁及以上成年人访问。`,
     },

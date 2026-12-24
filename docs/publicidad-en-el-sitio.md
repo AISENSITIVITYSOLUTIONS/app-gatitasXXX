@@ -6,7 +6,7 @@ Cómo cobrar por mostrar anuncios de terceros. Revisado el 22 de diciembre de 20
 
 El anunciante trata contigo, sin red de por medio. No hay mínimo de visitas ni hace falta dominio propio.
 
-1. Llega un correo desde https://gatitasxxx-18.web.app/anunciate/ (o tú ofreces el espacio).
+1. Llega un correo desde https://gatitasxxx18.com/anunciate/ (o tú ofreces el espacio).
 2. Abre el sitio del anunciante y revisa que cumpla las reglas de esa página. Mándale el conteo real de visitas.
 3. Acuerden precio y fechas. Cobra **antes** de publicar.
 4. Guarda la imagen (600 × 300) en `public/patrocinadores/` y agrega el anuncio a `SPONSORS` en `src/config/sponsors.js`.

@@ -3,7 +3,7 @@
 Un script de Google (Apps Script) en la cuenta **murrieta.filipo@gmail.com** corre cada mañana a las 8 AM (hora de México):
 
 1. Lee Google Analytics 4 (propiedad con `G-LPQNWFN2T1`): visitantes, sesiones y páginas por día (30 días), de dónde llegan, páginas, países y dispositivos (7 días).
-2. Guarda el resultado en Firestore `stats/ga`, que el panel muestra en la pestaña **Visitas** de https://gatitasxxx-18.web.app/panel/.
+2. Guarda el resultado en Firestore `stats/ga`, que el panel muestra en la pestaña **Visitas** de https://gatitasxxx18.com/panel/.
 3. No cuenta como suscriptores ni usuarios a murrieta.filipo@gmail.com ni fdealbam@gmail.com; sus navegadores tampoco se miden en Analytics (se marcan al iniciar sesión con esas cuentas o abrir el panel).
 4. Manda un correo con el resumen a los destinatarios de la pestaña **Visitas** (se guardan en `stats/config`; si no hay, va a fdealbam@gmail.com y aeelenmirandagtz@gmail.com).
 

@@ -90,8 +90,9 @@
         "**/.*"
       ],
       "redirects": [
+        { "source": "/", "destination": "https://gatitasxxx18.com/", "type": 301 },
         {
-          "regex": "^/(|[^g].*|g|g[^o].*)$",
+          "regex": "^/([^g].*|g|g[^o].*)$",
           "destination": "https://gatitasxxx18.com/:1",
           "type": 301
         }

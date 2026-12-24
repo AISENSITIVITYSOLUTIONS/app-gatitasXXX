@@ -20,7 +20,9 @@ function page(path) {
   const guide = guidePageFor(path);
   const util = utilityPageFor(path);
   const named = legal || guide || util;
-  const title = named ? `${named.title} · ${SITE.name}` : ui.meta.homeTitle(SITE.name);
+  const title = named ? `${named.title} · ${SITE.name}` : `${SITE.tagline} · ${SITE.name} (18+)`;
+  // Al compartir la portada, el título es solo la frase del sitio.
+  const shareTitle = named ? title : SITE.tagline;
   const description = legal ? ui.meta.legalDesc(legal.title, SITE.name) : guide ? guide.description : ui.meta.homeDesc;
   const url = SITE.url + path;
   const image = `${SITE.url}/og.png`;
@@ -42,14 +44,14 @@ function page(path) {
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="${ui.locale}" />`,
     `<meta property="og:site_name" content="${esc(SITE.name)}" />`,
-    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:title" content="${esc(shareTitle)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:title" content="${esc(shareTitle)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,

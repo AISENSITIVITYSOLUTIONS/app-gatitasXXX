@@ -3,6 +3,9 @@ import { LOCALES } from '../locales/index.js';
 // Datos generales del sitio.
 export const SITE = {
   name: 'GatitasXXX',
+  // Frase que sale como título al compartir la portada (WhatsApp, Telegram, X…) y al inicio
+  // del título del navegador y de Google. public/og.png lleva la misma frase.
+  tagline: 'Delicious Sensations...',
   // Dirección pública: canónicos, sitemap y vistas previas. Dominio propio desde el
   // 2026-12-23; gatitasxxx-18.web.app solo redirige aquí (ver docs/publicacion.md).
   url: 'https://gatitasxxx18.com',

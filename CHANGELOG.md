@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-24 — «Delicious Sensations...» al compartir
+
+- La portada, en los cuatro idiomas, se comparte con el título «Delicious Sensations...» (`SITE.tagline`) y una imagen nueva (`public/og.png`). El título del navegador y de Google es «Delicious Sensations... · GatitasXXX (18+)».
+
 ## 2026-12-23 — dominio propio gatitasxxx18.com
 
 - `SITE.url`, el sitemap, los canónicos, los enlaces para compartir y el reporte diario usan https://gatitasxxx18.com.

@@ -20,7 +20,8 @@ function page(path) {
   const guide = guidePageFor(path);
   const util = utilityPageFor(path);
   const named = legal || guide || util;
-  const title = named ? `${named.title} · ${SITE.name}` : `${SITE.tagline} · ${SITE.name} (18+)`;
+  // `seo` es un título corto para buscadores (Bing avisa si pasa de ~70 caracteres); el h1 conserva el largo.
+  const title = named ? `${named.seo || named.title} · ${SITE.name}` : `${SITE.tagline} · ${SITE.name} (18+)`;
   // Al compartir la portada, el título es solo la frase del sitio.
   const shareTitle = named ? title : SITE.tagline;
   const description = legal ? ui.meta.legalDesc(legal.title, SITE.name) : guide ? guide.description : ui.meta.homeDesc;
@@ -32,6 +33,9 @@ function page(path) {
         datePublished: GUIDES_UPDATED, dateModified: GUIDES_UPDATED, isFamilyFriendly: false,
         author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' } }
     : { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + translatePath('/', lang), inLanguage: ui.htmlLang, description, isFamilyFriendly: false };
+  // Preguntas frecuentes visibles en la guía → FAQPage, para que salgan en los resultados de búsqueda.
+  const faq = guide?.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: ui.htmlLang,
+    mainEntity: guide.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) } : null;
   const head = [
     `<title>${esc(title)}</title>`,
     ...(util ? ['<meta name="robots" content="noindex, nofollow" />'] : []),
@@ -54,7 +58,7 @@ function page(path) {
     `<meta name="twitter:title" content="${esc(shareTitle)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
-    `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+    ...[ld, faq].filter(Boolean).map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`),
   ].join('\n    ');
   const html = template
     .replace('<html lang="es">', `<html lang="${ui.htmlLang}">`)

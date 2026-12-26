@@ -20,7 +20,8 @@ test('chino e hindi: rutas y vuelta al español', () => {
   assert.equal(langFromPath('/historia/'), 'es');
   assert.equal(legalPageFor('/zh/terms/').key, 'terminos');
   assert.equal(guidePageFor('/hi/guides/live-cams/').key, 'camaras');
-  for (const p of ALL_PATHS) for (const l of LANGS) assert.equal(translatePath(translatePath(p, l), langFromPath(p)), p);
+  // Ida y vuelta entre los idiomas en que existe la página (una guía sin traducir lleva al índice).
+  for (const p of ALL_PATHS) for (const l of langsFor(p)) assert.equal(translatePath(translatePath(p, l), langFromPath(p)), p);
   assert.equal(unsubscribePath('hi'), '/hi/unsubscribe/');
   assert.equal(unsubscribePath('xx'), '/baja/');
   assert.equal(advertisePath('zh'), '/zh/advertise/');

@@ -2,13 +2,15 @@
 // Se leen sin pasar la puerta de edad, igual que las páginas legales.
 // Aquí van en español e inglés; chino e hindi, en src/locales/ (misma `key`). Una guía sin
 // traducir no aparece en ese idioma.
+// Campos opcionales: `seo` (título corto para <title>), `faq` ([{ q, a }], se muestra y va como FAQPage)
+// y `related` (claves de guías del mismo idioma, enlaces internos al final).
 // Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
 import { LOCALES } from '../locales/index.js';
 
 export const GUIDES_UPDATED = '2026-12-15';
 
 export const GUIDES_INDEX = {
-  es: { path: '/guias/', title: 'Guías para adultos: cámaras en vivo, privacidad y sitios seguros',
+  es: { path: '/guias/', title: 'Guías para adultos: cámaras en vivo, privacidad y sitios seguros', seo: 'Guías de cámaras en vivo y privacidad',
     description: 'Guías claras para adultos: cómo funcionan las cámaras en vivo, cómo cuidar tu privacidad y cómo reconocer un sitio para adultos seguro.',
     lead: 'Información práctica, sin rodeos, para disfrutar del entretenimiento para adultos con cabeza: qué esperar, cómo proteger tus datos y qué señales indican que un sitio es serio.' },
   en: { path: '/en/guides/', title: 'Adult guides: live cams, privacy and safe sites',
@@ -21,8 +23,9 @@ export const GUIDES = [
     key: 'camaras',
     es: {
       path: '/guias/camaras-en-vivo/',
-      title: 'Cámaras en vivo para adultos: cómo funcionan y cómo empezar',
+      title: 'Cámaras en vivo para adultos: cómo funcionan y cómo empezar', seo: 'Cámaras en vivo para adultos: cómo funcionan',
       description: 'Qué son los sitios de cámaras en vivo para adultos, cómo funcionan los tokens y los shows privados, y consejos para empezar sin gastar de más.',
+      related: ['gratis', 'latinas', 'maduras'],
       sections: [
         { p: ['Los sitios de cámaras en vivo (webcams) transmiten en tiempo real a personas adultas que deciden mostrarse frente a la cámara desde su casa o un estudio. A diferencia de un video grabado, puedes conversar por chat con quien transmite y ver la reacción al momento. Es uno de los formatos de entretenimiento para adultos que más ha crecido porque es interactivo y, en la mayoría de los casos, se puede mirar gratis.'] },
         { h: 'Cómo funcionan', p: [
@@ -42,7 +45,7 @@ export const GUIDES = [
     },
     en: {
       path: '/en/guides/live-cams/',
-      title: 'Adult live cams: how they work and how to get started',
+      title: 'Adult live cams: how they work and how to get started', seo: 'Adult live cams: how they work',
       description: 'What adult live cam sites are, how tokens and private shows work, and tips to get started without overspending.',
       sections: [
         { p: ['Live cam sites stream adults in real time who choose to perform on camera from home or a studio. Unlike a recorded video, you can chat with the performer and see their reaction right away. It is one of the fastest-growing kinds of adult entertainment because it is interactive and, in most cases, free to watch.'] },
@@ -68,6 +71,7 @@ export const GUIDES = [
       path: '/guias/privacidad/',
       title: 'Cómo ver contenido para adultos con privacidad',
       description: 'Consejos prácticos para cuidar tu privacidad al ver contenido para adultos: navegación privada, correo aparte, pagos discretos y control parental.',
+      related: ['gratis', 'seguros'],
       sections: [
         { p: ['Ver contenido para adultos es legal para personas mayores de edad en la mayoría de los países, pero es normal querer discreción. Estos hábitos sencillos protegen tus datos y evitan sorpresas en tu computadora o tu celular.'] },
         { h: 'En tu dispositivo', p: [
@@ -115,7 +119,7 @@ export const GUIDES = [
     key: 'seguros',
     es: {
       path: '/guias/sitios-seguros/',
-      title: 'Cómo reconocer un sitio para adultos seguro y legal',
+      title: 'Cómo reconocer un sitio para adultos seguro y legal', seo: 'Cómo reconocer un sitio para adultos seguro',
       description: 'Lista de verificación para saber si un sitio para adultos es seguro y legal: verificación de edad, aviso 2257, HTTPS, pagos y reportes.',
       sections: [
         { p: ['Internet está lleno de sitios para adultos, y no todos son iguales. Algunos difunden material robado o sin consentimiento, o esconden malware y cobros engañosos. Con esta lista puedes revisar cualquier sitio en un par de minutos.'] },
@@ -162,7 +166,7 @@ export const GUIDES = [
     key: 'etiqueta',
     es: {
       path: '/guias/etiqueta-chat-camaras/',
-      title: 'Etiqueta en el chat de cámaras en vivo: qué hacer y qué no',
+      title: 'Etiqueta en el chat de cámaras en vivo: qué hacer y qué no', seo: 'Etiqueta en el chat de cámaras en vivo',
       description: 'Reglas básicas para comportarte en el chat de un sitio de cámaras en vivo para adultos: saludo, propinas, peticiones, privados y respeto.',
       sections: [
         { p: ['Una sala de cámaras en vivo se parece más a un bar con anfitrión que a un video: hay una persona adulta que dirige la conversación y decenas de usuarios mirando al mismo tiempo. Saber moverte en el chat hace la experiencia más divertida para todos y te evita que te silencien o te saquen de la sala.'] },
@@ -217,7 +221,7 @@ export const GUIDES = [
     key: 'glosario',
     es: {
       path: '/guias/glosario-camaras-en-vivo/',
-      title: 'Glosario de cámaras en vivo: tokens, privados, metas y más',
+      title: 'Glosario de cámaras en vivo: tokens, privados, metas y más', seo: 'Glosario de cámaras en vivo: tokens y privados',
       description: 'Qué significan tokens, menú de propinas, meta, show privado, espía, ticket show y otras palabras que verás en los sitios de cámaras en vivo para adultos.',
       sections: [
         { p: ['Si es tu primera vez en un sitio de cámaras en vivo, el chat puede parecer otro idioma. Este glosario reúne las palabras que más se repiten para que entiendas qué pasa en la sala desde el primer minuto.'] },
@@ -247,7 +251,7 @@ export const GUIDES = [
     },
     en: {
       path: '/en/guides/live-cam-glossary/',
-      title: 'Live cam glossary: tokens, privates, goals and more',
+      title: 'Live cam glossary: tokens, privates, goals and more', seo: 'Live cam glossary: tokens, privates, goals',
       description: 'What tokens, tip menu, goal, private show, spy, ticket show and other words mean on adult live cam sites.',
       sections: [
         { p: ['If it is your first time on a live cam site, the chat can look like another language. This glossary collects the words you will see most often so you understand what is going on in the room from minute one.'] },
@@ -280,7 +284,7 @@ export const GUIDES = [
     key: 'presupuesto',
     es: {
       path: '/guias/cuanto-cuestan-camaras-en-vivo/',
-      title: '¿Cuánto cuestan las cámaras en vivo? Cómo disfrutar sin gastar de más',
+      title: '¿Cuánto cuestan las cámaras en vivo? Cómo disfrutar sin gastar de más', seo: '¿Cuánto cuestan las cámaras en vivo?',
       description: 'Qué se puede ver gratis en los sitios de cámaras para adultos, cuánto cuestan los tokens y los privados, y cómo fijar un presupuesto para no gastar de más.',
       sections: [
         { p: ['La pregunta más común antes de entrar a un sitio de cámaras en vivo es cuánto cuesta. La respuesta corta: mirar es gratis y solo pagas si decides interactuar. La respuesta útil está en saber dónde se va el dinero y cómo ponerle un límite desde el principio.'] },
@@ -306,7 +310,7 @@ export const GUIDES = [
     },
     en: {
       path: '/en/guides/live-cam-costs/',
-      title: 'How much do live cams cost? Enjoy them without overspending',
+      title: 'How much do live cams cost? Enjoy them without overspending', seo: 'How much do live cams cost?',
       description: 'What you can watch for free on adult cam sites, how much tokens and private shows cost, and how to set a budget so you do not overspend.',
       sections: [
         { p: ['The most common question before trying a live cam site is how much it costs. The short answer: watching is free and you only pay if you choose to interact. The useful answer is knowing where the money goes and how to set a limit from the start.'] },
@@ -335,8 +339,9 @@ export const GUIDES = [
     key: 'fin-de-ano',
     es: {
       path: '/guias/camaras-en-vivo-fin-de-ano/',
-      title: 'Cámaras en vivo en fin de año: shows temáticos, horarios y privacidad en las fiestas',
+      title: 'Cámaras en vivo en fin de año: shows temáticos, horarios y privacidad en las fiestas', seo: 'Cámaras en vivo en fin de año y fiestas',
       description: 'Cámaras para adultos en diciembre y año nuevo: shows temáticos, horas con más modelos en línea, presupuesto y privacidad en las fiestas.',
+      related: ['latinas', 'gratis'],
       sections: [
         { p: ['Diciembre cambia el ritmo de los sitios de cámaras en vivo: muchas personas tienen días libres, hay más gente conectada y varias modelos preparan shows temáticos. Esta guía te ayuda a aprovechar la temporada sin gastar de más y sin sustos de privacidad en casa llena.'] },
         { h: 'Shows temáticos de temporada', p: [
@@ -364,7 +369,7 @@ export const GUIDES = [
     },
     en: {
       path: '/en/guides/holiday-live-cams/',
-      title: 'Live cams over the holidays: themed shows, peak hours and privacy',
+      title: 'Live cams over the holidays: themed shows, peak hours and privacy', seo: 'Holiday live cams: shows, hours and privacy',
       description: 'Adult live cams in December and New Year: themed shows, peak hours, and keeping your budget and privacy safe over the holidays.',
       sections: [
         { p: ['December changes the pace of live cam sites: many people have days off, more viewers are online and many models plan themed shows. This guide helps you enjoy the season without overspending or privacy scares in a full house.'] },
@@ -390,6 +395,207 @@ export const GUIDES = [
           'The GatitasXXX home page has live models by category and free videos. If it is your first time, read our glossary and privacy guide too. For adults 18 and over only.',
         ] },
       ],
+    },
+  },
+  {
+    key: 'latinas',
+    es: {
+      path: '/guias/camaras-latinas-en-vivo/',
+      title: 'Cámaras latinas en vivo: modelos que hablan español',
+      seo: 'Cámaras latinas en vivo en español',
+      description: 'Cómo encontrar modelos latinas en vivo que hablan español: categorías, horarios con más salas abiertas y consejos para chatear con respeto. Solo +18.',
+      sections: [
+        { p: ['Muchas personas prefieren las cámaras en vivo con modelos latinas porque pueden platicar en su idioma, entender las bromas del chat y sentirse en confianza. Las plataformas grandes tienen cientos de salas de México, Colombia, Venezuela, Argentina y otros países de la región, y la mayoría se pueden mirar gratis.'] },
+        { h: 'Cómo encontrarlas', list: true, p: [
+          'En la portada de GatitasXXX, en la sección En vivo, elige la categoría Latinas: verás solo salas abiertas en ese momento.',
+          'Dentro de cada plataforma puedes filtrar por idioma o por país. Las salas suelen indicar en su descripción si la modelo habla español.',
+          'Guarda tus salas favoritas para recibir aviso cuando la modelo se conecte.',
+        ] },
+        { h: 'Horarios con más salas abiertas', p: [
+          'Las modelos de Colombia y México transmiten sobre todo por la tarde y la noche, hora del centro de México. Los fines de semana hay más salas que entre semana. Si entras temprano, prueba otras categorías y vuelve más tarde.',
+        ] },
+        { h: 'Cómo chatear con respeto', list: true, p: [
+          'Saluda por su nombre y lee el menú de la sala antes de pedir algo.',
+          'Respeta el «no»: cada modelo pone sus propias reglas.',
+          'Nunca pidas datos personales ni contacto fuera de la plataforma.',
+        ] },
+        { h: 'Para empezar', p: [
+          'Entra a la portada de GatitasXXX, abre la sección En vivo y elige Latinas. Mirar es gratis; registrarte o comprar tokens es opcional. Solo para mayores de 18 años.',
+        ] },
+      ],
+      faq: [
+        { q: '¿Las cámaras latinas en vivo son gratis?', a: 'Sí. Puedes mirar las salas públicas sin pagar. Los tokens solo se usan si quieres dejar propinas o entrar a un show privado.' },
+        { q: '¿Las modelos hablan español?', a: 'Muchas sí. Busca la bandera de su país o la palabra «español» en la descripción de la sala, o usa el filtro de idioma de la plataforma.' },
+        { q: '¿A qué hora hay más modelos latinas en línea?', a: 'Por la tarde y la noche, hora del centro de México, y en fines de semana.' },
+        { q: '¿Es seguro?', a: 'GatitasXXX solo enlaza programas oficiales de plataformas que verifican la edad de todas sus modelos y usan pagos conocidos.' },
+      ],
+      related: ['gratis', 'etiqueta', 'privacidad'],
+    },
+    en: {
+      path: '/en/guides/latina-live-cams/',
+      title: 'Latina live cams: Spanish-speaking models online now',
+      seo: 'Latina live cams',
+      description: 'How to find Latina live cam models who speak Spanish: categories, peak hours with more open rooms and tips for chatting respectfully. 18+ only.',
+      sections: [
+        { p: ['Many viewers prefer live cams with Latina models for their warmth, humor and the chance to chat in Spanish. The big platforms have hundreds of rooms from Mexico, Colombia, Venezuela, Argentina and elsewhere in the region, and most can be watched for free.'] },
+        { h: 'How to find them', list: true, p: [
+          'On the GatitasXXX home page, in the Live section, pick the Latinas category: you will only see rooms that are open right now.',
+          'Inside each platform you can filter by language or country. Room descriptions usually say whether the model speaks Spanish or English.',
+          'Save your favorite rooms to get an alert when the model goes live.',
+        ] },
+        { h: 'Peak hours', p: [
+          'Models from Colombia and Mexico mostly stream in the afternoon and evening, Mexico City time. Weekends have more rooms than weekdays. If you come early, try other categories and check back later.',
+        ] },
+        { h: 'Chat respectfully', list: true, p: [
+          'Greet the model by name and read the room menu before asking for anything.',
+          'Respect a "no": every model sets her own rules.',
+          'Never ask for personal details or contact outside the platform.',
+        ] },
+        { h: 'Get started', p: [
+          'Open the GatitasXXX home page, go to Live and choose Latinas. Watching is free; signing up or buying tokens is optional. For adults 18 and over only.',
+        ] },
+      ],
+      faq: [
+        { q: 'Are Latina live cams free?', a: 'Yes. Public rooms are free to watch. Tokens are only needed to tip or join a private show.' },
+        { q: 'Do the models speak English?', a: 'Many do, and most speak Spanish. Check the room description or use the platform language filter.' },
+        { q: 'When are most Latina models online?', a: 'Afternoons and evenings, Mexico City time, and on weekends.' },
+        { q: 'Is it safe?', a: 'GatitasXXX only links to official programs from platforms that verify the age of every model and use well-known payment processors.' },
+      ],
+      related: ['gratis', 'etiqueta', 'privacidad'],
+    },
+  },
+  {
+    key: 'gratis',
+    es: {
+      path: '/guias/camaras-gratis-sin-registro/',
+      title: 'Cámaras en vivo gratis y sin registro: qué puedes ver sin pagar',
+      seo: 'Cámaras en vivo gratis y sin registro',
+      description: 'Qué puedes ver gratis y sin crear cuenta en los sitios de cámaras en vivo para adultos, qué pide registro y cómo cuidar tu privacidad. Solo +18.',
+      sections: [
+        { p: ['Una de las dudas más comunes es si de verdad se pueden ver cámaras en vivo sin pagar y sin registrarse. La respuesta corta es que sí: las salas públicas están abiertas a cualquier persona adulta. Esta guía explica qué es gratis, qué pide una cuenta y cuándo se paga.'] },
+        { h: 'Lo que puedes hacer sin cuenta', list: true, p: [
+          'Mirar las salas públicas en vivo, con audio y video.',
+          'Leer el chat y ver las metas de cada sala.',
+          'Cambiar de sala y de categoría cuantas veces quieras.',
+        ] },
+        { h: 'Lo que pide una cuenta gratuita', list: true, p: [
+          'Escribir en el chat y guardar salas favoritas.',
+          'Recibir avisos cuando una modelo se conecta.',
+          'Crear la cuenta no cuesta nada; usa un correo aparte y un apodo que no te identifique.',
+        ] },
+        { h: 'Cuándo se paga', p: [
+          'Solo si compras tokens para dejar propinas o entrar a un show privado. Cada sala muestra sus precios antes, así que nunca se cobra nada por sorpresa. Fija un presupuesto y compra el paquete más pequeño la primera vez.',
+        ] },
+        { h: 'Para empezar', p: [
+          'En la portada de GatitasXXX tienes modelos en vivo por categoría, listas para mirar gratis y sin registro. Solo para mayores de 18 años.',
+        ] },
+      ],
+      faq: [
+        { q: '¿Puedo ver cámaras en vivo sin registrarme?', a: 'Sí. Las salas públicas se pueden mirar sin cuenta. La cuenta gratuita solo hace falta para escribir en el chat o guardar favoritas.' },
+        { q: '¿Me van a cobrar algo por mirar?', a: 'No. Solo pagas si decides comprar tokens. Nadie te pide tarjeta para mirar una sala pública.' },
+        { q: '¿Qué es un token?', a: 'Es la moneda interna de la plataforma. Se compra por paquetes y sirve para propinas o shows privados.' },
+        { q: '¿Cómo cuido mi privacidad?', a: 'Usa una ventana privada, un correo aparte y un apodo. Lee nuestra guía de privacidad para más consejos.' },
+      ],
+      related: ['camaras', 'presupuesto', 'privacidad'],
+    },
+    en: {
+      path: '/en/guides/free-live-cams-no-signup/',
+      title: 'Free live cams with no sign-up: what you can watch without paying',
+      seo: 'Free live cams, no sign-up',
+      description: 'What you can watch for free and without an account on adult live cam sites, what needs a sign-up and how to protect your privacy. 18+ only.',
+      sections: [
+        { p: ['One of the most common questions is whether you can really watch live cams without paying or signing up. The short answer is yes: public rooms are open to any adult. This guide explains what is free, what needs an account and when you pay.'] },
+        { h: 'What you can do without an account', list: true, p: [
+          'Watch public live rooms with audio and video.',
+          'Read the chat and see each room goal.',
+          'Switch rooms and categories as often as you like.',
+        ] },
+        { h: 'What a free account adds', list: true, p: [
+          'Typing in the chat and saving favorite rooms.',
+          'Alerts when a model goes live.',
+          'Creating an account costs nothing; use a separate email and a username that does not identify you.',
+        ] },
+        { h: 'When you pay', p: [
+          'Only if you buy tokens to tip or to join a private show. Each room shows its prices up front, so nothing is ever charged by surprise. Set a budget and buy the smallest pack the first time.',
+        ] },
+        { h: 'Get started', p: [
+          'The GatitasXXX home page has live models by category, ready to watch for free with no sign-up. For adults 18 and over only.',
+        ] },
+      ],
+      faq: [
+        { q: 'Can I watch live cams without signing up?', a: 'Yes. Public rooms can be watched without an account. A free account is only needed to chat or save favorites.' },
+        { q: 'Will I be charged for watching?', a: 'No. You only pay if you choose to buy tokens. Nobody asks for a card to watch a public room.' },
+        { q: 'What is a token?', a: 'It is the platform currency. You buy it in packs and use it for tips or private shows.' },
+        { q: 'How do I protect my privacy?', a: 'Use a private window, a separate email and a username. Read our privacy guide for more tips.' },
+      ],
+      related: ['camaras', 'presupuesto', 'privacidad'],
+    },
+  },
+  {
+    key: 'maduras',
+    es: {
+      path: '/guias/modelos-maduras-en-vivo/',
+      title: 'Modelos maduras en vivo: cámaras con mujeres de más de 30 y 40',
+      seo: 'Modelos maduras en vivo',
+      description: 'Dónde ver modelos maduras en vivo, mujeres adultas de 30, 40 y más años, cómo filtrar por categoría y consejos para disfrutar con respeto. Solo +18.',
+      sections: [
+        { p: ['La categoría de modelos maduras reúne a mujeres adultas de más de 30 y 40 años que transmiten en vivo con experiencia, buena plática y mucha seguridad frente a la cámara. Es una de las categorías con público más fiel en los sitios de cámaras.'] },
+        { h: 'Cómo encontrarlas', list: true, p: [
+          'En la portada de GatitasXXX, en la sección En vivo, elige la categoría Maduras.',
+          'En las plataformas también aparecen como «MILF» o «mature». Combina el filtro con el idioma si buscas modelos que hablen español.',
+          'Guarda tus favoritas: muchas tienen horarios fijos y avisan cuando se conectan.',
+        ] },
+        { h: 'Qué esperar de la sala', p: [
+          'Las salas de modelos maduras suelen ser más tranquilas y conversadas. Muchas tienen menú de propinas y metas claras en la descripción. Léelo antes de pedir algo y respeta sus reglas.',
+        ] },
+        { h: 'Presupuesto y privacidad', list: true, p: [
+          'Mirar las salas públicas es gratis; los tokens son opcionales.',
+          'Fija un límite antes de comprar y revisa el precio por minuto de los privados.',
+          'Usa ventana privada y un correo aparte si compartes el equipo.',
+        ] },
+        { h: 'Para empezar', p: [
+          'Abre la portada de GatitasXXX, ve a En vivo y elige Maduras. Todas las modelos son personas adultas verificadas por la plataforma. Solo para mayores de 18 años.',
+        ] },
+      ],
+      faq: [
+        { q: '¿Qué significa «modelos maduras»?', a: 'Es una categoría de mujeres adultas, por lo general de más de 30 o 40 años. En inglés se busca como «mature» o «MILF».' },
+        { q: '¿Se pueden ver gratis?', a: 'Sí. Las salas públicas son gratis. Solo pagas si quieres dejar propinas o entrar a un privado.' },
+        { q: '¿Hay modelos maduras que hablen español?', a: 'Sí. Combina la categoría con el filtro de idioma o busca la bandera de su país en la sala.' },
+        { q: '¿Las modelos están verificadas?', a: 'Las plataformas que enlazamos verifican la edad e identidad de todas las personas que transmiten.' },
+      ],
+      related: ['latinas', 'gratis', 'seguros'],
+    },
+    en: {
+      path: '/en/guides/mature-live-cams/',
+      title: 'Mature live cams: models in their 30s, 40s and beyond',
+      seo: 'Mature live cams',
+      description: 'Where to watch mature live cam models, adult women in their 30s, 40s and beyond, how to filter by category and tips to enjoy respectfully. 18+ only.',
+      sections: [
+        { p: ['The mature category brings together adult women in their 30s, 40s and older who stream live with experience, great conversation and plenty of confidence on camera. It is one of the categories with the most loyal audience on cam sites.'] },
+        { h: 'How to find them', list: true, p: [
+          'On the GatitasXXX home page, in the Live section, pick the Mature category.',
+          'On the platforms they also appear as "MILF" or "mature". Combine the filter with a language if you want Spanish- or English-speaking models.',
+          'Save your favorites: many keep a fixed schedule and send an alert when they go live.',
+        ] },
+        { h: 'What to expect in the room', p: [
+          'Mature rooms tend to be calmer and chattier. Many have a tip menu and clear goals in the description. Read it before asking for anything and respect the rules.',
+        ] },
+        { h: 'Budget and privacy', list: true, p: [
+          'Watching public rooms is free; tokens are optional.',
+          'Set a limit before buying and check the per-minute price of private shows.',
+          'Use a private window and a separate email if you share the device.',
+        ] },
+        { h: 'Get started', p: [
+          'Open the GatitasXXX home page, go to Live and choose Mature. Every model is an adult verified by the platform. For adults 18 and over only.',
+        ] },
+      ],
+      faq: [
+        { q: 'What does "mature" mean on cam sites?', a: 'It is a category of adult women, usually in their 30s or 40s and older. It is also searched as "MILF".' },
+        { q: 'Can I watch for free?', a: 'Yes. Public rooms are free. You only pay to tip or join a private show.' },
+        { q: 'Are there mature models who speak Spanish?', a: 'Yes. Combine the category with the language filter or look for the country flag in the room.' },
+        { q: 'Are the models verified?', a: 'The platforms we link to verify the age and identity of everyone who streams.' },
+      ],
+      related: ['latinas', 'gratis', 'seguros'],
     },
   },
 ];

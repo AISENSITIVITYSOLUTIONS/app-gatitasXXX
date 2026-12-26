@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-26 — cambios visibles al instante
+
+- Las páginas ya no se guardan una hora en el navegador: se comprueba la versión en cada visita. Los archivos de `/assets/` siguen guardados, porque su nombre cambia con cada versión.
+
 ## 2026-12-26 — destacado en grande
 
 - La sección de videos abre con el destacado del turno en 16:9, sin recortar, con sus cuadros en HD y un acercamiento lento, más duración, categorías y botón. Con un filtro puesto se oculta.

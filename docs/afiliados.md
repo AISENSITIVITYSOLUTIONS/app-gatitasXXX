@@ -34,7 +34,7 @@ Mientras no pegues enlaces, la sección «Videos» ya muestra Winporn, HD21 y Ye
 En `src/config/affiliates.js`, la lista `OFFERS` tiene 10 etiquetas. Cada una tiene:
 
 - `link`: el enlace de afiliado de esa oferta. Sin enlace, la etiqueta dice «Pronto» y no se puede abrir.
-- `image` (opcional): dirección `https://` de un banner o logotipo **oficial** del programa (Promo Tools / Banners). Sin imagen se ve una portada propia.
+- `image` (opcional): dirección `https://` de un banner o logotipo **oficial** del programa (Promo Tools / Banners). Sin imagen se ve la portada propia de `public/portadas/<id>.webp` (800 × 400).
 
 | Etiqueta | Dónde sacar el enlace |
 | --- | --- |

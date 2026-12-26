@@ -139,7 +139,7 @@ export const tagText = (x, lang = 'es') => x[lang] || LOCALES[lang]?.tags[x.tag]
 //             loginUrl, la etiqueta se ve pero dice «Pronto» y no se puede abrir.
 //   image     Opcional: dirección https de un banner o logotipo OFICIAL sacado de las
 //             herramientas promocionales del programa (Promo Tools / Banners). Sin
-//             imagen se muestra una portada de diseño propio con el nombre.
+//             imagen se muestra la portada propia de `public/portadas/<id>.webp`.
 //   loginUrl  Página pública del sitio. Mientras no haya `link`, la etiqueta y el menú
 //             «Iniciar sesión» abren esta página (no paga comisión). Con `link`, se usa
 //             siempre el enlace de afiliado.
@@ -204,6 +204,9 @@ export const VIDEO_SITES = [
     link: '', image: '', widgetUrl: '', adCode: '' },
 ];
 
+// Portadas 3D de diseño propio (sin personas, logotipos ni material de terceros), 800 × 400.
+const COVERS = new Set(OFFERS.map((o) => o.id));
+
 const isHttps = (value) => {
   try { return new URL(value).protocol === 'https:'; } catch { return false; }
 };
@@ -223,6 +226,6 @@ export function offerView(offer, lang = 'es') {
     name: t.name || offer.name, tag: t.tag, line: t.line,
     href: isHttps(offer.link) ? offer.link : (isHttps(offer.loginUrl) ? offer.loginUrl : ''),
     affiliate: isHttps(offer.link),
-    image: isHttps(offer.image) ? offer.image : '',
+    image: isHttps(offer.image) ? offer.image : (COVERS.has(offer.id) ? `/portadas/${offer.id}.webp` : ''),
   };
 }

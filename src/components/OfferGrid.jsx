@@ -1,7 +1,7 @@
 import { OFFERS, VIDEO_SITES, offerView } from '../config/affiliates.js';
 import { t } from '../i18n.js';
 
-// Glifos propios por tipo de oferta (sin logotipos ni imágenes de terceros).
+// Glifos propios por tipo de oferta, para las etiquetas sin portada (sin logotipos ni imágenes de terceros).
 const GLYPH = {
   cams: <path d="M3.5 7.5h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 15V9a1.5 1.5 0 0 1 1.5-1.5Zm12.5 3 6-3.5v10l-6-3.5" />,
   dating: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />,
@@ -23,9 +23,9 @@ export default function OfferGrid({ lang = 'es', list = 'offers' }) {
         const body = <>
           <span className={`offer-cover kind-${o.kind}`}>
             {o.image
-              ? <img src={o.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
+              ? <img src={o.image} alt="" width="800" height="400" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
               : <svg viewBox="0 0 24 24" aria-hidden="true">{GLYPH[o.kind]}</svg>}
-            <span className={`offer-badge ${o.href ? '' : 'is-soon'}`}>{o.href ? ui.offerOpen + ' ↗' : ui.offerSoon}</span>
+            <span className={`offer-badge ${o.href ? '' : 'is-soon'}`}>{o.href ? <><span className="offer-open">{ui.offerOpen} </span>↗</> : ui.offerSoon}</span>
           </span>
           <span className="offer-text">
             <b>{o.name}</b>

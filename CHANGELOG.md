@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-12-26 — destacado en grande
+
+- La sección de videos abre con el destacado del turno en 16:9, sin recortar, con sus cuadros en HD y un acercamiento lento, más duración, categorías y botón. Con un filtro puesto se oculta.
+- El segundo destacado pasa a la primera miniatura grande de la cuadrícula.
+- 16 videos de imagen floja cambiados por otros más nítidos.
+
 ## 2026-12-26 — primera vista nítida
 
 - El primer video ya no reproduce el avance MP4 de TubeProfit, que solo existe en 240p y se veía borroso: pasa cuadros en HD del mismo video. Lo mismo al pasar el cursor por cualquier video.

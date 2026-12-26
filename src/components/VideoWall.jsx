@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { catalog, STAR_SPOTS, VIDEO_CATS } from '../config/videos.js';
+import { catalog, VIDEO_CATS } from '../config/videos.js';
 import { VIDEO_SITES, offerView } from '../config/affiliates.js';
 import { AUTH } from '../config/firebase.js';
 import { useAuth } from '../lib/auth.js';
@@ -14,10 +14,11 @@ const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v1
 // Miniaturas grandes (2 x 2): dos por cada bloque de PAGE videos, para que la cuadrícula de
 // 6 columnas cierre en filas completas (48 + 2 x 3 = 54 celdas = 9 filas).
 const PAGE = 48;
-const isBig = (i, one) => one ? [0, 5].includes(i % 24) : STAR_SPOTS.includes(i % PAGE);
+const isBig = (i, one) => one ? [0, 5].includes(i % 24) : [0, 13].includes(i % PAGE);
 
 // Catálogo de la portada: todos los videos de TubeProfit en una cuadrícula tipo revista.
-// El primer video pasa solo sus cuadros en HD. Sin sesión se ven las miniaturas y la duración;
+// Abre con el destacado del turno en grande (16:9), que pasa solo sus cuadros en HD; con un filtro
+// puesto, los pasa la primera miniatura. Sin sesión se ven las miniaturas y la duración;
 // los demás avances y el video completo piden
 // cuenta gratis (AUTH.requireForVideos). Con sesión, cada miniatura abre el video en su sitio.
 export default function VideoWall({ lang = 'es' }) {
@@ -32,7 +33,8 @@ export default function VideoWall({ lang = 'es' }) {
   const name = Object.fromEntries(sites.map((s) => [s.id, s.name]));
   const everything = catalog(VIDEO_SITES.map((s) => s.id));
   const all = everything.filter((v) => (!only || v.site === only) && (!cat || v.cats.includes(cat)));
-  const items = all.slice(0, shown);
+  const star = only || cat ? null : all[0];
+  const items = star ? all.slice(1, shown + 1) : all.slice(0, shown);
   const ask = () => openAuth('signup', ui.auth.videosReason);
 
   // Avance en HD al pasar el cursor o el teclado; pide sesión, como el video.
@@ -53,12 +55,25 @@ export default function VideoWall({ lang = 'es' }) {
         <button type="button" className="link-plain" onClick={() => openAuth('login', ui.auth.videosReason)}>{ui.auth.toLoginLink}</button>
       </div>}
     </div>
+    {star && <div className="wall-star">
+      {locked
+        ? <button type="button" className="wall-tile" onClick={ask} aria-label={`${w.star}: ${name[star.site]} · ${star.length}. ${w.tileLocked}`}><VideoImage video={star} eager first show every={3600} /></button>
+        : <a className="wall-tile" href={star.url} target="_blank" rel="sponsored nofollow noopener" aria-label={`${w.star}: ${name[star.site]} · ${star.length}. ${w.watch(name[star.site])}`}><VideoImage video={star} eager first show every={3600} /></a>}
+      <div className="wall-star-text">
+        <h3>{w.star}</h3>
+        <p className="wall-star-meta">{[name[star.site], star.length, ...[...star.cats].map((c) => w.cats[VIDEO_CATS[c]])].map((x) => <span key={x}>{x}</span>)}</p>
+        <p>{w.starText}</p>
+        {locked
+          ? <button type="button" className="button button-primary" disabled={!ready} onClick={ask}>{w.unlock}</button>
+          : <a className="button button-primary" href={star.url} target="_blank" rel="sponsored nofollow noopener">{w.watch(name[star.site])} <span aria-hidden="true">↗</span></a>}
+      </div>
+    </div>}
     <ul className={`wall-grid ${locked ? 'is-locked' : ''}`} aria-label={ui.videosLabel}>
       {items.map((v, i) => {
         const big = isBig(i, !!(only || cat));
         const key = `${v.site}-${v.id}`;
         const body = <>
-          <VideoImage video={v} eager={i < 8} show={i === 0 || hover === key} every={hover === key ? 1000 : 3200} />
+          <VideoImage video={v} eager={i < 8} show={(!star && i === 0) || hover === key} every={hover === key ? 1000 : 3200} />
           <span className="wall-shade" />
           <span className="wall-site">{name[v.site]}</span>
           <span className="wall-len">{v.length}</span>
@@ -74,7 +89,7 @@ export default function VideoWall({ lang = 'es' }) {
         </li>;
       })}
     </ul>
-    {shown < all.length && <div className="wall-load">
+    {items.length + (star ? 1 : 0) < all.length && <div className="wall-load">
       <button type="button" className="button button-quiet" onClick={() => setShown((n) => n + PAGE)}>{w.showMore} <span aria-hidden="true">↓</span></button>
     </div>}
     <div className="wall-more">

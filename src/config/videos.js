@@ -5,6 +5,11 @@
 // Las miniaturas y los avances (MP4) se cargan desde los servidores de cada sitio; el video
 // completo se ve en el sitio. TubeProfit paga por las visitas que llegan desde el dominio
 // verificado (gatitasxxx18.com), sin enlaces especiales.
+import { rotate, rotationTurn } from '../lib/rotation.js';
+
+// Videos de cada sitio que entran por turno en la primera vista (6 sitios x 8 = 48).
+export const PER_TURN = 8;
+
 export const VIDEO_FEEDS = {
   winporn: { short: 'wnvid.com', pics: 'pics.winporn.com', items: [
     [2216492, '11:03', 5], [2548541, '15:24', 19], [2411217, '16:14', 20], [2175234, '7:59', 2],
@@ -77,9 +82,10 @@ export function videosFor(siteId) {
 }
 
 // Catálogo de la portada: los videos de todos los sitios intercalados (uno de cada sitio
-// por turno), cada uno con el id del sitio. `only` limita a un sitio.
-export function catalog(siteIds, only = '') {
-  const lists = siteIds.filter((s) => !only || s === only).map((s) => videosFor(s).map((v) => ({ ...v, site: s })));
+// por turno), cada uno con el id del sitio. `only` limita a un sitio. El orden rota solo cada
+// 3 días (src/lib/rotation.js).
+export function catalog(siteIds, only = '', turn = rotationTurn()) {
+  const lists = siteIds.filter((s) => !only || s === only).map((s) => rotate(videosFor(s), PER_TURN, turn).map((v) => ({ ...v, site: s })));
   const out = [];
   for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) out.push(l[i]);
   return out;

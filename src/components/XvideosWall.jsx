@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { xvideosList } from '../config/xvideos.js';
+import { rotate } from '../lib/rotation.js';
 import { useAuth } from '../lib/auth.js';
 import { t } from '../i18n.js';
 import { openAuth } from './AuthModal.jsx';
@@ -14,7 +15,7 @@ export default function XvideosWall({ lang = 'es' }) {
   const { user } = useAuth();
   const [shown, setShown] = useState(PAGE);
   const [playing, setPlaying] = useState(null);
-  const all = xvideosList();
+  const all = rotate(xvideosList(), PAGE);
   if (!all.length) return null;
   return <div className="xv" id="xvideos">
     <h3>{x.title}</h3>

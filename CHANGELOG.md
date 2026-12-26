@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-26 — los videos rotan solos cada 3 días
+
+- El catálogo de TubeProfit y el de XVideos cambian de orden cada 3 días, a medianoche de la Ciudad de México, sin republicar (`src/lib/rotation.js`). En TubeProfit los 48 videos de la primera vista son otros en cada turno y se repiten a los 9 días; en XVideos, los 24 primeros se alternan cada 3 días. Se apaga con `ROTATION.enabled`.
+
 ## 2026-12-24 — «Delicious Sensations...» al compartir
 
 - La portada, en los cuatro idiomas, se comparte con el título «Delicious Sensations...» (`SITE.tagline`) y una imagen nueva (`public/og.png`). El título del navegador y de Google es «Delicious Sensations... · GatitasXXX (18+)».

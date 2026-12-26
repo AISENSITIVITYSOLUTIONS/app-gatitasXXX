@@ -8,7 +8,8 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Imagen de un video. Carga primero la miniatura de 320x240 y, cuando se acerca a la pantalla,
 // pone encima el cuadro original en HD: se ve nítida y solo se descarga lo que se mira.
 // Con `show` pasa los cuadros en HD del video como avance (`every` ms cada uno).
-export default function VideoImage({ video, eager, show, every }) {
+// Con `first` se pide antes que las demás: es lo primero que se ve.
+export default function VideoImage({ video, eager, first, show, every }) {
   const box = useRef(null);
   const [near, setNear] = useState(false);
   const [sharp, setSharp] = useState(false);
@@ -58,7 +59,7 @@ export default function VideoImage({ video, eager, show, every }) {
 
   return <span ref={box} className={`wall-pic ${on ? 'is-live' : ''}`}>
     <img src={video.thumb} alt="" decoding="async" loading={eager ? 'eager' : 'lazy'} referrerPolicy={POLICY} />
-    {near && <img className={`is-hd ${sharp ? 'is-in' : ''}`} src={video.thumbBig} alt="" decoding="async" referrerPolicy={POLICY} onLoad={() => setSharp(true)} />}
+    {near && <img className={`is-hd ${sharp ? 'is-in' : ''}`} src={video.thumbBig} alt="" decoding="async" fetchPriority={first ? 'high' : 'auto'} referrerPolicy={POLICY} onLoad={() => setSharp(true)} />}
     {slides.map((src) => <img key={src} className="is-slide" src={src} alt="" referrerPolicy={POLICY} />)}
   </span>;
 }

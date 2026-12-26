@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-26 — portadas propias en «Más para adultos»
+
+- Cada una de las 10 etiquetas tiene su portada 3D (`public/portadas/<id>.webp`), de diseño propio y sin personas, logotipos ni material de terceros. Un banner oficial en `image` sigue teniendo prioridad.
+
 ## 2026-12-26 — 432 videos y categorías
 
 - El catálogo de TubeProfit pasa de 144 a 432 videos nuevos (72 por sitio), del canal «Pornstar», de 5 a 40 minutos. Salen los 144 anteriores, muchos de webcam y aficionados. Con la rotación de 3 días, la primera vista tarda 27 días en repetirse.

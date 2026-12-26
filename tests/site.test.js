@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { AFFILIATES, OFFERS, VIDEO_SITES, offerView, slotMode } from '../src/config/affiliates.js';
 import { ALL_PATHS, langFromPath, legalPageFor, normalizePath, translatePath } from '../src/routes.js';
 import { UI } from '../src/i18n.js';
@@ -74,7 +75,10 @@ test('ofertas: exactamente 10, ids únicos, textos en los dos idiomas, solo http
   }
   const v = offerView({ ...OFFERS[0], loginUrl: '', link: 'javascript:alert(1)', image: 'http://x.test/a.png' });
   assert.equal(v.href, '');
-  assert.equal(v.image, '');
+  assert.equal(v.image, '/portadas/stripchat.webp');
+  for (const o of OFFERS) assert.ok(existsSync(new URL(`../public/portadas/${o.id}.webp`, import.meta.url)), `portada de ${o.id}`);
+  assert.equal(offerView({ ...OFFERS[0], image: 'https://aff.test/b.png' }).image, 'https://aff.test/b.png');
+  assert.equal(offerView(VIDEO_SITES[0]).image, '');
   assert.equal(offerView({ ...OFFERS[0], link: 'https://aff.test/x' }).href, 'https://aff.test/x');
 });
 

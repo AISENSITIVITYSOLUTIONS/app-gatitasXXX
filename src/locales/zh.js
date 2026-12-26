@@ -26,6 +26,7 @@ export default {
     },
     wall: {
       filter: '按网站筛选', all: '全部',
+      catFilter: '按分类筛选', cats: { milf: '熟女', latin: '拉丁', curvy: '丰满', ebony: '黑人', asian: '亚洲', lesbian: '女同', group: '三人与多人' },
       lockedHint: '登录账号即可免费观看预览和完整视频。',
       unlock: '免费注册', tileLocked: '注册后免费看',
       watch: (n) => `在 ${n} 观看`, more: '更多视频请访问', showMore: '显示更多视频',

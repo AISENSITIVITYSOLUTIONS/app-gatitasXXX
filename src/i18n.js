@@ -33,6 +33,7 @@ export const UI = {
     },
     wall: {
       filter: 'Filtrar por sitio', all: 'Todos',
+      catFilter: 'Filtrar por categoría', cats: { milf: 'MILF', latin: 'Latinas', curvy: 'Curvy', ebony: 'Ébano', asian: 'Asiáticas', lesbian: 'Lesbianas', group: 'Tríos y grupos' },
       lockedHint: 'Los avances y los videos completos son gratis con tu cuenta.',
       unlock: 'Crear cuenta gratis', tileLocked: 'Gratis con registro',
       watch: (n) => `Ver en ${n}`, more: 'Miles de videos más en', showMore: 'Ver más videos',
@@ -230,6 +231,7 @@ export const UI = {
     },
     wall: {
       filter: 'Filter by site', all: 'All',
+      catFilter: 'Filter by category', cats: { milf: 'MILF', latin: 'Latinas', curvy: 'Curvy', ebony: 'Ebony', asian: 'Asian', lesbian: 'Lesbian', group: 'Threesomes & groups' },
       lockedHint: 'Previews and full videos are free with your account.',
       unlock: 'Create free account', tileLocked: 'Free with sign-up',
       watch: (n) => `Watch on ${n}`, more: 'Thousands more videos on', showMore: 'Show more videos',

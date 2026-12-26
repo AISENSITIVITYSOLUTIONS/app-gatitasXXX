@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-26 — primera vista nítida
+
+- El primer video ya no reproduce el avance MP4 de TubeProfit, que solo existe en 240p y se veía borroso: pasa cuadros en HD del mismo video. Lo mismo al pasar el cursor por cualquier video.
+- Los dos lugares grandes de cada turno son para los videos más nítidos de su bloque (`STARS`).
+- Los videos con miniatura floja usan un cuadro más nítido del mismo video.
+- El cuadro original en HD se carga al acercarse a la pantalla, también en el celular.
+
 ## 2026-12-26 — miniaturas y videos en HD
 
 - Las miniaturas de TubeProfit pasan de 160x120 a 320x240 o al cuadro original (hasta 1920x1080), según el tamaño y la pantalla (`srcset`). En el celular solo la primera usa el original, para no gastar datos.

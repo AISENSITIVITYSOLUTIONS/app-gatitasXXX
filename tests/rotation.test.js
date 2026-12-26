@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ROTATION, rotate, rotationTurn } from '../src/lib/rotation.js';
-import { catalog, VIDEO_CATS, VIDEO_FEEDS } from '../src/config/videos.js';
+import { catalog, STARS, STAR_SPOTS, VIDEO_CATS, VIDEO_FEEDS } from '../src/config/videos.js';
 import { UI } from '../src/i18n.js';
 import { xvideosList } from '../src/config/xvideos.js';
 
@@ -40,4 +40,18 @@ test('cada video tiene categorías válidas y cada categoría tiene videos y nom
     assert.ok(all.filter((v) => v.cats.includes(k)).length >= 24, id);
     for (const [lang, ui] of Object.entries(UI)) assert.ok(ui.wall.cats[id], `${lang} ${id}`);
   }
+});
+
+test('cada turno abre con sus dos destacados en los lugares grandes, con cuadros en HD', () => {
+  const sites = Object.keys(VIDEO_FEEDS);
+  STARS.forEach((stars, turn) => {
+    const view = catalog(sites, '', turn);
+    stars.forEach(([id, frames], n) => {
+      const v = view[STAR_SPOTS[n]];
+      assert.equal(key(v), id);
+      assert.equal(new Set(frames).size, 5);
+      assert.equal(v.frames[0], v.thumbBig);
+    });
+  });
+  for (const v of catalog(sites)) assert.ok(v.frames.length === 5 && v.frames.every((f) => f.includes('/preview/')), key(v));
 });

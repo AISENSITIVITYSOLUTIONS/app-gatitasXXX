@@ -13,6 +13,10 @@ const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v1
 // Miniaturas grandes (2 x 2): dos por cada bloque de PAGE videos, para que la cuadrícula de
 // 6 columnas cierre en filas completas (48 + 2 x 3 = 54 celdas = 9 filas).
 const PAGE = 48;
+// Ancho en pantalla de cada miniatura, para que el navegador escoja la versión. En el celular
+// las chicas declaran 100px a propósito: así usan la de 320x240 (30 KB, no 300) y se gastan
+// menos datos; ahí miden unos 180 px y se ven bien.
+const sizesFor = (big, first) => `(max-width: 640px) ${first ? '94vw' : '100px'}, ${big ? 490 : 240}px`;
 const isBig = (i, one) => one ? [0, 5].includes(i % 24) : [0, 13].includes(i % PAGE);
 
 // Catálogo de la portada: todos los videos de TubeProfit en una cuadrícula tipo revista.
@@ -55,7 +59,7 @@ export default function VideoWall({ lang = 'es' }) {
       {items.map((v, i) => {
         const big = isBig(i, !!(only || cat));
         const body = <>
-          <img src={v.thumb} alt="" loading={i < 8 ? 'eager' : 'lazy'} referrerPolicy="strict-origin-when-cross-origin" />
+          <img src={v.thumb} srcSet={`${v.thumb} 320w, ${v.thumbBig} 1280w`} sizes={sizesFor(big, i === 0)} alt="" decoding="async" loading={i < 8 ? 'eager' : 'lazy'} referrerPolicy="strict-origin-when-cross-origin" />
           {!locked && <video src={v.trailer} muted loop playsInline preload="none" aria-hidden="true"
             autoPlay={big && i === 0} />}
           <span className="wall-shade" />

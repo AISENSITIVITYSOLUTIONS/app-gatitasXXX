@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-26 — miniaturas y videos en HD
+
+- Las miniaturas de TubeProfit pasan de 160x120 a 320x240 o al cuadro original (hasta 1920x1080), según el tamaño y la pantalla (`srcset`). En el celular solo la primera usa el original, para no gastar datos.
+- 181 de los 432 videos venían de fuentes de 480p o menos: se cambiaron por otros en HD, medidos por el tamaño del cuadro original.
+
 ## 2026-12-26 — portadas propias en «Más para adultos»
 
 - Cada una de las 10 etiquetas tiene su portada 3D (`public/portadas/<id>.webp`), de diseño propio y sin personas, logotipos ni material de terceros. Un banner oficial en `image` sigue teniendo prioridad.

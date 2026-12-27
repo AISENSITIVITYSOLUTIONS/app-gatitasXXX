@@ -4,17 +4,23 @@
 // dónde llegan, qué sección ven, móvil o computadora e idioma. No guarda IP, ni
 // identificadores, ni nada que permita reconocer a una persona. Así se ve el tráfico real
 // aunque casi nadie acepte las cookies de Google Analytics.
+// Además, la primera vez que alguien mueve el ratón, toca la pantalla o usa el teclado se suma
+// +1 a `h` (personas) y a su origen `h_src_*`. Una visita sin esa señal es probablemente un robot.
 import { FIREBASE } from '../config/firebase.js';
 import { readAttribution } from './attribution.js';
 import { isInternal } from './analytics.js';
 import { HOME, LANGS, langFromPath } from '../routes.js';
 
 // Mismos nombres que en firestore.rules (match /visits/{day}).
-export const SOURCES = ['direct', 'google', 'bing', 'x', 'bluesky', 'telegram', 'reddit', 'other'];
+export const SOURCES = ['direct', 'google', 'bing', 'x', 'bluesky', 'telegram', 'whatsapp', 'reddit', 'yandex', 'other'];
 export const PAGES = ['home', 'gate', 'guides', 'legal', 'plans', 'other'];
 export const VISIT_KEYS = ['v', 's', ...SOURCES.map((k) => `src_${k}`), ...PAGES.map((k) => `p_${k}`), 'd_mobile', 'd_desktop', ...LANGS.map((l) => `l_${l}`)];
+export const HUMAN_KEYS = ['h', ...SOURCES.map((k) => `h_src_${k}`)];
 
-const SESSION = 'gx-hit-session';
+const SESSION = 'gx-hit-session'; // guarda el origen de la visita
+const HUMAN = 'gx-hit-human';
+// Solo gestos reales: `scroll` no cuenta porque también lo dispara el propio código.
+const GESTURES = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
 const SKIP = /^\/(panel|baja|zonas|(en|zh|hi)\/(panel|unsubscribe))\//;
 
 // Fecha del día en la Ciudad de México (igual que el correo diario).
@@ -31,6 +37,8 @@ export function sourceOf(utm, referrer, ownHost) {
     if (/^(x|twitter)$/.test(s) || /(^|\.)(x\.com|twitter\.com|t\.co)$/.test(s)) return 'x';
     if (s === 'bluesky' || s === 'bsky' || /(^|\.)bsky\.(app|social)$/.test(s)) return 'bluesky';
     if (s === 'telegram' || /(^|\.)(t\.me|telegram\.(org|me))$/.test(s)) return 'telegram';
+    if (s === 'whatsapp' || /(^|\.)(whatsapp\.com|wa\.me)$/.test(s)) return 'whatsapp';
+    if (s === 'yandex' || /(^|\.)(yandex\.[a-z.]+|ya\.ru)$/.test(s)) return 'yandex';
     if (s === 'reddit' || /(^|\.)reddit\.com$/.test(s)) return 'reddit';
     return 'other';
   };
@@ -57,26 +65,49 @@ export function hitFields({ path, gated, newSession, source, mobile }) {
   return f;
 }
 
+function send(fields) {
+  const db = `projects/${FIREBASE.projectId}/databases/(default)/documents`;
+  fetch(`https://firestore.googleapis.com/v1/${db}:commit?key=${FIREBASE.apiKey}`, {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ writes: [{
+      update: { name: `${db}/visits/${dayKey()}`, fields: {} },
+      updateMask: { fieldPaths: [] },
+      updateTransforms: fields.map((fieldPath) => ({ fieldPath, increment: { integerValue: '1' } })),
+    }] }),
+  }).catch(() => {});
+}
+
+// Espera el primer gesto de la visita y la cuenta como persona, una sola vez por pestaña.
+let watching = false;
+function watchHuman(source) {
+  if (watching || sessionStorage.getItem(HUMAN)) return;
+  watching = true;
+  const opts = { capture: true, passive: true };
+  const onGesture = (e) => {
+    if (!e.isTrusted) return;
+    GESTURES.forEach((g) => window.removeEventListener(g, onGesture, opts));
+    try {
+      if (isInternal() || sessionStorage.getItem(HUMAN)) return;
+      sessionStorage.setItem(HUMAN, '1');
+      send(['h', `h_src_${source}`]);
+    } catch { /* nunca rompe la página */ }
+  };
+  GESTURES.forEach((g) => window.addEventListener(g, onGesture, opts));
+}
+
 export function countVisit({ gated = false } = {}) {
   try {
     if (typeof window === 'undefined' || navigator.webdriver || isInternal()) return;
     const path = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
     if (SKIP.test(path)) return;
-    const newSession = !sessionStorage.getItem(SESSION);
-    sessionStorage.setItem(SESSION, '1');
-    const source = sourceOf(readAttribution()?.utm_source, document.referrer, location.hostname);
+    const saved = sessionStorage.getItem(SESSION);
+    const newSession = !saved;
+    const source = SOURCES.includes(saved) ? saved : sourceOf(readAttribution()?.utm_source, document.referrer, location.hostname);
+    sessionStorage.setItem(SESSION, source);
     const mobile = matchMedia('(pointer: coarse)').matches || /Mobi|Android/i.test(navigator.userAgent);
-    const fields = hitFields({ path, gated, newSession, source, mobile });
-    const db = `projects/${FIREBASE.projectId}/databases/(default)/documents`;
-    fetch(`https://firestore.googleapis.com/v1/${db}:commit?key=${FIREBASE.apiKey}`, {
-      method: 'POST',
-      keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ writes: [{
-        update: { name: `${db}/visits/${dayKey()}`, fields: {} },
-        updateMask: { fieldPaths: [] },
-        updateTransforms: fields.map((fieldPath) => ({ fieldPath, increment: { integerValue: '1' } })),
-      }] }),
-    }).catch(() => {});
+    send(hitFields({ path, gated, newSession, source, mobile }));
+    watchHuman(source);
   } catch { /* nunca rompe la página */ }
 }

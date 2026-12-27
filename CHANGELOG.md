@@ -1,5 +1,17 @@
 # Cambios
 
+## 2026-12-27 — personas y probables robots por separado
+
+- El panel y el correo diario muestran cuántas visitas fueron de personas (hubo algún gesto) y cuántas son probables robots.
+- WhatsApp y Yandex ya no caen en «other».
+- El aviso de privacidad explica la nueva señal en los cuatro idiomas.
+
+## 2026-12-27 — guía del celular, canal de Telegram y dirección en la imagen
+
+- Guía nueva en español e inglés: cámaras en vivo en el celular, sin instalar nada.
+- Invitación al canal de Telegram en la portada y al final de cada guía.
+- La imagen que sale al compartir lleva escrito gatitasxxx18.com.
+
 ## 2026-12-26 — sin el texto «Destacado»
 
 - El video grande que abre la sección ya no lleva ese título, en ningún idioma.

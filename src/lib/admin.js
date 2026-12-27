@@ -75,6 +75,10 @@ export async function loadHits(days = 30) {
   return summarizeHits(snap.docs.map((d) => ({ day: d.id, ...d.data() })), days);
 }
 
+// Primer día completo con la señal de persona (`h`); antes no se medía.
+export const HUMANS_SINCE = '2026-12-28';
+const addHumans = (list) => (list.some((x) => x.humans !== null) ? list.reduce((a, x) => a + (x.humans || 0), 0) : null);
+
 // Resume los contadores diarios: totales, serie por día (con ceros) y repartos de 7 días.
 export function summarizeHits(docs, days = 30, now = new Date()) {
   const byDay = new Map(docs.map((d) => [d.day, d]));
@@ -83,22 +87,22 @@ export function summarizeHits(docs, days = 30, now = new Date()) {
   for (let i = days - 1; i >= 0; i--) {
     const day = key(new Date(now.getTime() - i * 864e5));
     const d = byDay.get(day) || {};
-    series.push({ day, views: d.v || 0, sessions: d.s || 0, gate: d.p_gate || 0, raw: d });
+    series.push({ day, views: d.v || 0, sessions: d.s || 0, gate: d.p_gate || 0, humans: day >= HUMANS_SINCE ? d.h || 0 : null, raw: d });
   }
   const last7 = series.slice(-7);
   const sum = (list, k) => list.reduce((a, x) => a + x[k], 0);
   const split = (prefix) => {
     const totals = {};
-    for (const { raw } of last7) for (const [k, v] of Object.entries(raw)) if (k.startsWith(prefix)) totals[k.slice(prefix.length)] = (totals[k.slice(prefix.length)] || 0) + v;
+    for (const { raw, humans } of last7) if (prefix !== 'h_src_' || humans !== null) for (const [k, v] of Object.entries(raw)) if (k.startsWith(prefix)) totals[k.slice(prefix.length)] = (totals[k.slice(prefix.length)] || 0) + v;
     return Object.entries(totals).sort((a, b) => b[1] - a[1]);
   };
   const today = series[series.length - 1];
   return {
     series: series.map(({ raw, ...x }) => x),
-    today: { views: today.views, sessions: today.sessions },
-    yesterday: { views: series[series.length - 2]?.views || 0, sessions: series[series.length - 2]?.sessions || 0 },
-    week: { views: sum(last7, 'views'), sessions: sum(last7, 'sessions') },
+    today: { views: today.views, sessions: today.sessions, humans: today.humans },
+    yesterday: { views: series[series.length - 2]?.views || 0, sessions: series[series.length - 2]?.sessions || 0, humans: series[series.length - 2]?.humans ?? null },
+    week: { views: sum(last7, 'views'), sessions: sum(last7, 'sessions'), humans: addHumans(last7) },
     month: { views: sum(series, 'views'), sessions: sum(series, 'sessions') },
-    sources: split('src_'), pages: split('p_'), devices: split('d_'), langs: split('l_'),
+    sources: split('src_'), humanSources: split('h_src_'), pages: split('p_'), devices: split('d_'), langs: split('l_'),
   };
 }

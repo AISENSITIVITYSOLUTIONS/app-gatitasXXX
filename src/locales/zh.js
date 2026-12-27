@@ -104,6 +104,7 @@ export default {
       error: '保存失败，请稍后重试。',
     },
     share: { label: '分享', title: '分享本站', copy: '复制链接', copied: '已复制！', text: '免费成人视频和真人直播（18+），一站汇集' },
+    channel: { label: 'Telegram 频道', title: '加入 Telegram 频道', text: '有新视频和新指南时会通知你（西班牙语内容）。免费，仅限18+，可随时退出。', btn: '加入频道' },
     nudge: { label: '邮件通讯', title: '喜欢吗？', text: '每周一次，免费获取最新内容。', btn: '订阅邮件', close: '关闭' },
     sponsors: { label: '赞助商', tag: '赞助商', nav: '在此投放广告', invite: '你有成人网站或品牌吗？' },
     adNotice: { label: '在 GatitasXXX 投放广告', menu: '投放广告', title: '在 GatitasXXX 投放广告', text: '让你的成人品牌或网站登上我们的首页。请来信：', btn: '查看广告位', shrink: '缩小' },

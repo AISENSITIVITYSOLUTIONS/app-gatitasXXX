@@ -7,7 +7,7 @@
 // Reglas: nada de términos que sugieran menores, nada de contenido de terceros, solo texto propio.
 import { LOCALES } from '../locales/index.js';
 
-export const GUIDES_UPDATED = '2026-12-15';
+export const GUIDES_UPDATED = '2026-12-27';
 
 export const GUIDES_INDEX = {
   es: { path: '/guias/', title: 'Guías para adultos: cámaras en vivo, privacidad y sitios seguros', seo: 'Guías de cámaras en vivo y privacidad',
@@ -496,7 +496,7 @@ export const GUIDES = [
         { q: '¿Qué es un token?', a: 'Es la moneda interna de la plataforma. Se compra por paquetes y sirve para propinas o shows privados.' },
         { q: '¿Cómo cuido mi privacidad?', a: 'Usa una ventana privada, un correo aparte y un apodo. Lee nuestra guía de privacidad para más consejos.' },
       ],
-      related: ['camaras', 'presupuesto', 'privacidad'],
+      related: ['celular', 'camaras', 'presupuesto', 'privacidad'],
     },
     en: {
       path: '/en/guides/free-live-cams-no-signup/',
@@ -528,7 +528,7 @@ export const GUIDES = [
         { q: 'What is a token?', a: 'It is the platform currency. You buy it in packs and use it for tips or private shows.' },
         { q: 'How do I protect my privacy?', a: 'Use a private window, a separate email and a username. Read our privacy guide for more tips.' },
       ],
-      related: ['camaras', 'presupuesto', 'privacidad'],
+      related: ['celular', 'camaras', 'presupuesto', 'privacidad'],
     },
   },
   {
@@ -596,6 +596,87 @@ export const GUIDES = [
         { q: 'Are the models verified?', a: 'The platforms we link to verify the age and identity of everyone who streams.' },
       ],
       related: ['latinas', 'gratis', 'seguros'],
+    },
+  },
+  {
+    key: 'celular',
+    es: {
+      path: '/guias/camaras-en-vivo-en-el-celular/',
+      title: 'Cámaras en vivo en el celular: cómo verlas sin instalar nada',
+      seo: 'Cámaras en vivo en el celular, sin instalar',
+      description: 'Cómo ver cámaras en vivo para adultos desde el celular: sin instalar apps, cuidando tus datos, tu batería y tu privacidad. Solo +18.',
+      sections: [
+        { p: ['Para ver cámaras en vivo en el celular no hace falta instalar nada: basta con el navegador que ya tienes, sea Chrome, Safari u otro. Esta guía explica cómo verlas bien en una pantalla chica, cuántos datos gastan y cómo evitar que alguien más se entere.'] },
+        { h: 'Por qué conviene el navegador y no una app', list: true, p: [
+          'Google Play no acepta aplicaciones de contenido sexual, así que desconfía de una «app oficial» de cámaras que encuentres ahí.',
+          'No instales archivos APK que te ofrezca una ventana emergente o un chat: pueden traer programas maliciosos.',
+          'En el navegador no queda un icono en la pantalla de inicio y puedes cerrar todo con un toque.',
+        ] },
+        { h: 'Cómo verlas mejor', list: true, p: [
+          'Gira el teléfono: la mayoría de las salas se ven más grandes en horizontal.',
+          'Si el video se corta, baja la calidad desde el engrane del reproductor.',
+          'Usa audífonos. Muchas salas empiezan sin sonido y lo activas con un toque.',
+          'Si la sala no carga, revisa si tienes un bloqueador de anuncios o el modo de ahorro de datos encendido.',
+        ] },
+        { h: 'Datos y batería', p: [
+          'El video en alta definición puede gastar alrededor de 1 GB o más por hora; en calidad baja gasta bastante menos. Conéctate a tu Wi-Fi de casa si vas a ver un buen rato y evita las redes públicas. El video en vivo también consume batería, así que ten el cargador cerca.',
+        ] },
+        { h: 'Privacidad en el teléfono', list: true, p: [
+          'Abre una pestaña de incógnito para que la visita no quede en el historial del navegador.',
+          'No aceptes las notificaciones del sitio si otras personas ven tu pantalla.',
+          'Niega el permiso de cámara, micrófono y ubicación: para mirar no se necesitan.',
+          'Si creas una cuenta, usa un correo aparte y no dejes la contraseña guardada en un equipo compartido.',
+        ] },
+        { h: 'Para empezar', p: [
+          'Abre gatitasxxx18.com en tu celular, confirma tu edad y baja a la sección En vivo. Mirar las salas públicas es gratis. Solo para mayores de 18 años.',
+        ] },
+      ],
+      faq: [
+        { q: '¿Necesito una app para ver cámaras en vivo?', a: 'No. Funcionan en el navegador del celular, tanto en Android como en iPhone.' },
+        { q: '¿Cuántos datos gastan?', a: 'Depende de la calidad. En alta definición puede ser alrededor de 1 GB o más por hora. Con Wi-Fi no gastas datos de tu plan.' },
+        { q: '¿La modelo puede verme a mí?', a: 'No, salvo que tú actives tu cámara en una función que lo permita y des permiso al navegador. Para mirar no hace falta.' },
+        { q: '¿Queda registro en mi celular?', a: 'En una pestaña normal queda en el historial. En incógnito el navegador no lo guarda, aunque tu proveedor de internet o la red que uses sí pueden ver a qué sitio te conectas.' },
+      ],
+      related: ['gratis', 'privacidad', 'seguros'],
+    },
+    en: {
+      path: '/en/guides/live-cams-on-your-phone/',
+      title: 'Live cams on your phone: how to watch without installing anything',
+      seo: 'Live cams on your phone, no app needed',
+      description: 'How to watch adult live cams on your phone with no app to install, while looking after your data, battery and privacy. 18+ only.',
+      sections: [
+        { p: ['You do not need to install anything to watch live cams on your phone: the browser you already have, whether Chrome, Safari or another, is enough. This guide covers how to get a good picture on a small screen, how much data it uses and how to keep it private.'] },
+        { h: 'Why the browser beats an app', list: true, p: [
+          'Google Play does not accept apps with sexual content, so be wary of any "official" cam app you find there.',
+          'Do not install APK files offered by a pop-up or a chat: they can carry malware.',
+          'The browser leaves no icon on your home screen and you can close everything with one tap.',
+        ] },
+        { h: 'How to get a better picture', list: true, p: [
+          'Turn the phone sideways: most rooms look bigger in landscape.',
+          'If the video stutters, lower the quality from the gear icon in the player.',
+          'Use headphones. Many rooms start muted and a tap turns the sound on.',
+          'If a room does not load, check whether an ad blocker or data saver mode is on.',
+        ] },
+        { h: 'Data and battery', p: [
+          'High-definition video can use around 1 GB or more per hour; low quality uses much less. Use your home Wi-Fi for longer sessions and avoid public networks. Live video also drains the battery, so keep a charger nearby.',
+        ] },
+        { h: 'Privacy on your phone', list: true, p: [
+          'Open a private or incognito tab so the visit is not saved in the browser history.',
+          'Do not accept site notifications if other people see your screen.',
+          'Deny camera, microphone and location access: you do not need them to watch.',
+          'If you create an account, use a separate email and do not save the password on a shared device.',
+        ] },
+        { h: 'Get started', p: [
+          'Open gatitasxxx18.com on your phone, confirm your age and scroll to the Live section. Watching public rooms is free. For adults 18 and over only.',
+        ] },
+      ],
+      faq: [
+        { q: 'Do I need an app to watch live cams?', a: 'No. They work in the phone browser on both Android and iPhone.' },
+        { q: 'How much data do they use?', a: 'It depends on the quality. High definition can use around 1 GB or more per hour. On Wi-Fi you do not use your mobile plan.' },
+        { q: 'Can the model see me?', a: 'No, unless you turn on your own camera in a feature that allows it and give the browser permission. You do not need it to watch.' },
+        { q: 'Is there a record on my phone?', a: 'A normal tab is saved in your history. In a private tab the browser does not save it, although your internet provider or the network you use can still see which site you connect to.' },
+      ],
+      related: ['gratis', 'privacidad', 'seguros'],
     },
   },
 ];

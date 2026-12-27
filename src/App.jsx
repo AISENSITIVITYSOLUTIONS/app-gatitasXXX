@@ -24,6 +24,7 @@ import Subscribe from './components/Subscribe.jsx';
 import AdvertiseNotice from './components/AdvertiseNotice.jsx';
 import CookieNotice from './components/CookieNotice.jsx';
 import Share from './components/Share.jsx';
+import TelegramInvite from './components/TelegramInvite.jsx';
 import SubscribeNudge from './components/SubscribeNudge.jsx';
 import { CursorAura, ScrollProgress, useGlobalEffects } from './effects/Effects.jsx';
 import './effects/effects.css';
@@ -43,7 +44,7 @@ export default function App({ path }) {
   useEffect(() => { document.body.classList.toggle('is-gated', !legal && !guide && (!util || plans) && !adult); }, [legal, guide, util, plans, adult]);
 
   if (legal) return <Shell lang={lang} path={current}><Legal page={legal} lang={lang} /></Shell>;
-  if (guide) return <Shell lang={lang} path={current}><Guide page={guide} lang={lang} /><Share lang={lang} path={current} text={guide.title} /><Subscribe lang={lang} source={current} /><SubscribeNudge lang={lang} /></Shell>;
+  if (guide) return <Shell lang={lang} path={current}><Guide page={guide} lang={lang} /><Share lang={lang} path={current} text={guide.title} /><TelegramInvite lang={lang} /><Subscribe lang={lang} source={current} /><SubscribeNudge lang={lang} /></Shell>;
   if (plans) return adult
     ? <Shell lang={lang} path={current}><Plans page={util} lang={lang} /></Shell>
     : <div className={checked ? '' : 'age-pending'}><AgeGate lang={lang} path={current} onConfirm={() => setAdult(true)} /></div>;
@@ -113,6 +114,7 @@ function Home({ lang }) {
     {AFFILIATES.map((slot) => <AffiliateSlot key={slot.id} slot={slot} lang={lang} />)}
     <Sponsors lang={lang} />
     <Share lang={lang} path={HOME[lang]} />
+    <TelegramInvite lang={lang} />
     <Subscribe lang={lang} source={HOME[lang]} />
     <SubscribeNudge lang={lang} />
   </main>;

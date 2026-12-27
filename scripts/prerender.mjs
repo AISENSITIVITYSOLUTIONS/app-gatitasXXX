@@ -26,7 +26,8 @@ function page(path) {
   const shareTitle = named ? title : SITE.tagline;
   const description = legal ? ui.meta.legalDesc(legal.title, SITE.name) : guide ? guide.description : ui.meta.homeDesc;
   const url = SITE.url + path;
-  const image = `${SITE.url}/og.png`;
+  // Sube `v` al cambiar og.png: las redes guardan la imagen anterior.
+  const image = `${SITE.url}/og.png?v=2`;
   // Datos estructurados (schema.org) para que Google entienda qué es cada página.
   const ld = guide && guide.key !== 'index'
     ? { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description, inLanguage: ui.htmlLang, url, image,

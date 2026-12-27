@@ -1,5 +1,9 @@
 # Cambios
 
+## 2026-12-26 — sin el texto «Destacado»
+
+- El video grande que abre la sección ya no lleva ese título, en ningún idioma.
+
 ## 2026-12-26 — cambios visibles al instante
 
 - Las páginas ya no se guardan una hora en el navegador: se comprueba la versión en cada visita. Los archivos de `/assets/` siguen guardados, porque su nombre cambia con cada versión.

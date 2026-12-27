@@ -29,7 +29,7 @@ export default {
       catFilter: '按分类筛选', cats: { milf: '熟女', latin: '拉丁', curvy: '丰满', ebony: '黑人', asian: '亚洲', lesbian: '女同', group: '三人与多人' },
       lockedHint: '登录账号即可免费观看预览和完整视频。',
       unlock: '免费注册', tileLocked: '注册后免费看',
-      watch: (n) => `在 ${n} 观看`, more: '更多视频请访问', showMore: '显示更多视频', star: '精选', starText: '因画面清晰而入选，每 3 天更换。',
+      watch: (n) => `在 ${n} 观看`, more: '更多视频请访问', showMore: '显示更多视频', starText: '因画面清晰而入选，每 3 天更换。',
     },
     xv: { title: '更多视频，来自 XVideos', text: '使用 XVideos 官方播放器在本站观看。登录免费账号即可观看，本站不从中获得佣金。', unlock: (n) => `免费注册，观看 ${n} 个视频`, close: '关闭', source: (c) => `频道：${c}。视频由 XVideos 提供和存储。`, report: '举报此视频', reportPath: '/zh/report/' },
     cams: { label: '真人直播网站', live: '直播中', enter: '进入', filter: '直播分类', more: (c) => `更多${c}直播 ↗`, moreAll: '查看全部直播 ↗', blocked: '你的广告拦截器隐藏了直播内容。请在本站关闭拦截，或直接前往 Stripchat 观看。', open: '在 Stripchat 打开直播 ↗' },

@@ -57,10 +57,9 @@ export default function VideoWall({ lang = 'es' }) {
     </div>
     {star && <div className="wall-star">
       {locked
-        ? <button type="button" className="wall-tile" onClick={ask} aria-label={`${w.star}: ${name[star.site]} · ${star.length}. ${w.tileLocked}`}><VideoImage video={star} eager first show every={3600} /></button>
-        : <a className="wall-tile" href={star.url} target="_blank" rel="sponsored nofollow noopener" aria-label={`${w.star}: ${name[star.site]} · ${star.length}. ${w.watch(name[star.site])}`}><VideoImage video={star} eager first show every={3600} /></a>}
+        ? <button type="button" className="wall-tile" onClick={ask} aria-label={`${name[star.site]} · ${star.length}. ${w.tileLocked}`}><VideoImage video={star} eager first show every={3600} /></button>
+        : <a className="wall-tile" href={star.url} target="_blank" rel="sponsored nofollow noopener" aria-label={`${name[star.site]} · ${star.length}. ${w.watch(name[star.site])}`}><VideoImage video={star} eager first show every={3600} /></a>}
       <div className="wall-star-text">
-        <h3>{w.star}</h3>
         <p className="wall-star-meta">{[name[star.site], star.length, ...[...star.cats].map((c) => w.cats[VIDEO_CATS[c]])].map((x) => <span key={x}>{x}</span>)}</p>
         <p>{w.starText}</p>
         {locked

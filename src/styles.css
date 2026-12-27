@@ -468,11 +468,10 @@ button.offer:hover{transform:translateY(-3px);border-color:var(--gold)}
 .wall-star .is-slide{animation:wall-slide .9s ease both,wall-zoom 6s linear both}
 @keyframes wall-zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
 .wall-star-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:clamp(18px,3vw,44px)}
-.wall-star-text h3{margin:0;font:500 clamp(28px,3.2vw,46px)/1.05 var(--serif)}
 .wall-star-text p{margin:0;font-size:14px;line-height:1.6;color:var(--soft)}
 .wall-star-text .button{min-height:48px;justify-content:center;gap:10px}
 .wall-star-meta{display:flex;flex-wrap:wrap;gap:6px}
-.wall-star-meta span{padding:3px 11px;border:1px solid var(--line-2);border-radius:999px;font-size:12px;font-weight:700;color:var(--paper)}
+.wall-star-meta span{padding:5px 14px;border:1px solid var(--line-2);border-radius:999px;font-size:14px;font-weight:700;color:var(--paper)}
 .wall-tile:hover img{transform:scale(1.05)}
 .wall-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))}
 .wall-site{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:999px;background:rgba(12,10,11,.72);backdrop-filter:blur(6px);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}

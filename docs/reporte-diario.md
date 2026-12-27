@@ -28,6 +28,8 @@ las bajas, ni los navegadores del equipo.
 
 - Panel › Visitas: arriba «Conteo propio», en vivo.
 - Correo diario: primero «Todas las visitas», luego Google Analytics.
+- `h` = personas: visitas con algún gesto (ratón, pantalla, teclado); `h_src_*` = su origen. `s - h` = probables
+  robots, o alguien que salió sin tocar nada. Se mide completo desde el 28-dic-2026 (`HUMANS_SINCE`).
 - `p_gate` = vistas del aviso de edad sin confirmar; sirve para ver cuántos se van ahí.
 - Las reglas (`firestore.rules`) solo permiten sumar 1 a campos conocidos del día actual.
 - Tras cambiar `Code.gs`: `clasp push` en `scripts/apps-script`.

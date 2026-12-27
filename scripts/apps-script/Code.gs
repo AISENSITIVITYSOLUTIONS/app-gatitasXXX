@@ -12,6 +12,8 @@ const SITE = 'https://gatitasxxx18.com';
 const DEFAULT_RECIPIENTS = ['fdealbam@gmail.com', 'aeelenmirandagtz@gmail.com'];
 // Cuentas del equipo: no cuentan como suscriptores.
 const OWN_EMAILS = ['murrieta.filipo@gmail.com', 'fdealbam@gmail.com'];
+// Primer día completo con la señal de persona (igual que HUMANS_SINCE en src/lib/admin.js).
+const HUMANS_SINCE = '2026-12-28';
 const HOUR = 8; // hora del envío (zona horaria de appsscript.json)
 // Aviso de pagos Premium (SPEI/OXXO) con comprobante: a quién y cada cuántos minutos se revisa.
 const PAY_ALERTS = ['fdealbam@gmail.com'];
@@ -39,7 +41,9 @@ function reporteDiario() {
   if (recipients.length) {
     MailApp.sendEmail({
       to: recipients.join(','),
-      subject: `GatitasXXX · ${ga.own.yesterday.sessions} visitas ayer (${ga.yesterday.date})`,
+      subject: ga.own.yesterday.humans === null
+        ? `GatitasXXX · ${ga.own.yesterday.sessions} visitas ayer (${ga.yesterday.date})`
+        : `GatitasXXX · ${ga.own.yesterday.humans} personas de ${ga.own.yesterday.sessions} visitas ayer (${ga.yesterday.date})`,
       htmlBody: emailHtml_(ga),
       name: 'GatitasXXX',
     });
@@ -118,20 +122,20 @@ function readHits_() {
       docs[d.name.split('/').pop()] = f;
     });
   }
-  const days = keys.map((k) => ({ date: k, sessions: (docs[k] || {}).s || 0, views: (docs[k] || {}).v || 0, gate: (docs[k] || {}).p_gate || 0 }));
+  const days = keys.map((k) => ({ date: k, sessions: (docs[k] || {}).s || 0, views: (docs[k] || {}).v || 0, gate: (docs[k] || {}).p_gate || 0, humans: k >= HUMANS_SINCE ? (docs[k] || {}).h || 0 : null }));
   const last7 = keys.slice(-7);
   const split = (prefix) => {
     const t = {};
-    last7.forEach((k) => Object.keys(docs[k] || {}).forEach((f) => { if (f.indexOf(prefix) === 0) t[f.slice(prefix.length)] = (t[f.slice(prefix.length)] || 0) + docs[k][f]; }));
+    last7.filter((k) => prefix !== 'h_src_' || k >= HUMANS_SINCE).forEach((k) => Object.keys(docs[k] || {}).forEach((f) => { if (f.indexOf(prefix) === 0) t[f.slice(prefix.length)] = (t[f.slice(prefix.length)] || 0) + docs[k][f]; }));
     return Object.keys(t).map((k) => [k, t[k]]).sort((a, b) => b[1] - a[1]);
   };
   const sum = (list, k) => list.reduce((a, x) => a + x[k], 0);
   return {
     days,
     yesterday: days[days.length - 1],
-    week: { sessions: sum(days.slice(-7), 'sessions'), views: sum(days.slice(-7), 'views') },
+    week: { humans: days.slice(-7).some((d) => d.humans !== null) ? sum(days.slice(-7), 'humans') : null, sessions: sum(days.slice(-7), 'sessions'), views: sum(days.slice(-7), 'views') },
     month: { sessions: sum(days, 'sessions'), views: sum(days, 'views') },
-    sources: split('src_'), pages: split('p_'), devices: split('d_'),
+    sources: split('src_'), humanSources: split('h_src_'), pages: split('p_'), devices: split('d_'),
   };
 }
 
@@ -184,9 +188,11 @@ function emailHtml_(ga) {
   return `<div style="max-width:640px;margin:auto;color:#222">
     <h2 style="font:700 20px sans-serif;margin:0 0 4px">GatitasXXX · reporte del ${y.date}</h2>
     <h3 style="margin:14px 0 4px;font:600 15px sans-serif">Todas las visitas (conteo propio, sin cookies)</h3>
-    <table style="width:100%;border-spacing:6px"><tr>${kpi(o.yesterday.sessions, 'Visitas ayer')}${kpi(o.yesterday.views, 'Páginas vistas ayer')}${kpi(o.week.sessions, 'Visitas 7 días')}${kpi(ga.subscribers.total ?? '—', 'Suscriptores')}</tr></table>
-    ${table('Por día (todas las visitas)', o.days.slice(-7).reverse().map((d) => [d.date, d.sessions, d.views, d.gate]), ['Día', 'Visitas', 'Páginas', 'Aviso de edad'])}
-    ${table('De dónde llegan (7 días)', o.sources, ['Origen', 'Visitas'])}
+    <table style="width:100%;border-spacing:6px"><tr>${kpi(o.yesterday.humans ?? '—', 'Personas ayer')}${kpi(o.yesterday.sessions, 'Visitas ayer (con robots)')}${kpi(o.yesterday.views, 'Páginas vistas ayer')}${kpi(o.week.sessions, 'Visitas 7 días')}${kpi(ga.subscribers.total ?? '—', 'Suscriptores')}</tr></table>
+    <p style="font:13px sans-serif;color:#666;margin:6px 0 0">Personas = visitas que movieron el ratón, tocaron la pantalla o usaron el teclado. El resto son probables robots, o alguien que salió sin tocar nada. Se mide completo desde el 28 de diciembre de 2026.</p>
+    ${table('Por día', o.days.slice(-7).reverse().map((d) => [d.date, d.humans ?? '—', d.humans === null ? '—' : Math.max(0, d.sessions - d.humans), d.sessions, d.views, d.gate]), ['Día', 'Personas', 'Probables robots', 'Visitas', 'Páginas', 'Aviso de edad'])}
+    ${table('De dónde llegan las personas (7 días)', o.humanSources, ['Origen', 'Personas'])}
+    ${table('De dónde llegan todas las visitas (7 días)', o.sources, ['Origen', 'Visitas'])}
     ${table('Secciones (7 días)', o.pages, ['Sección', 'Vistas'])}
     <h3 style="margin:26px 0 4px;font:600 15px sans-serif">Google Analytics</h3>
     <p style="font:13px sans-serif;color:#666;margin:0 0 8px">Solo cuenta a quienes aceptan cookies de analítica (por eso da menos).</p>

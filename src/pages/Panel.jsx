@@ -103,16 +103,16 @@ export default function Panel({ page, lang }) {
           <h2>{o.title}</h2>
           <p className="panel-note">{o.note}</p>
           {!hits ? <p>{p.loading}</p> : hits.none || !hits.month.views ? <p className="panel-note">{o.none}</p> : <>
-            {kpis([[o.today, hits.today.sessions], [o.yesterday, hits.yesterday.sessions], [o.week, hits.week.sessions], [o.month, hits.month.sessions], [o.views7, hits.week.views]])}
+            {kpis([[o.hToday, hits.today.humans ?? '—'], [o.hYesterday, hits.yesterday.humans ?? '—'], [o.hWeek, hits.week.humans ?? '—'], [o.today, hits.today.sessions], [o.yesterday, hits.yesterday.sessions], [o.week, hits.week.sessions], [o.month, hits.month.sessions], [o.views7, hits.week.views]])}
             <Bars title={o.perDay} days={hits.series.map((d) => ({ day: d.day, subs: d.sessions }))} />
-            <Table head={o.cols} rows={[...hits.series].reverse().slice(0, 14).map((d) => [d.day, d.sessions, d.views, d.gate])} />
+            <Table head={o.cols} rows={[...hits.series].reverse().slice(0, 14).map((d) => [d.day, d.humans ?? '—', d.humans === null ? '—' : Math.max(0, d.sessions - d.humans), d.sessions, d.views, d.gate])} />
             <div className="panel-split">
+              <div><h2>{o.hSources}</h2>{hits.humanSources.length ? <Table rows={hits.humanSources} /> : <p className="panel-note">{o.hNone}</p>}</div>
               <div><h2>{o.sources}</h2><Table rows={hits.sources} /></div>
-              <div><h2>{o.pages}</h2><Table rows={hits.pages} /></div>
             </div>
             <div className="panel-split">
+              <div><h2>{o.pages}</h2><Table rows={hits.pages} /></div>
               <div><h2>{o.devices}</h2><Table rows={hits.devices} /></div>
-              <div />
             </div>
           </>}
           <h2>{o.gaTitle}</h2>

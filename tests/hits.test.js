@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { VISIT_KEYS, dayKey, hitFields, pageOf, sourceOf } from '../src/lib/hits.js';
+import { HUMAN_KEYS, VISIT_KEYS, dayKey, hitFields, pageOf, sourceOf } from '../src/lib/hits.js';
 import { summarizeHits } from '../src/lib/admin.js';
 
 test('origen de la visita: utm primero, luego el sitio que la mandó', () => {
@@ -13,6 +13,11 @@ test('origen de la visita: utm primero, luego el sitio que la mandó', () => {
   assert.equal(sourceOf('', '', 'gatitasxxx18.com'), 'direct');
   assert.equal(sourceOf('', 'https://gatitasxxx18.com/guias/', 'gatitasxxx18.com'), 'direct');
   assert.equal(sourceOf('', 'https://algo.test/', 'gatitasxxx18.com'), 'other');
+  assert.equal(sourceOf('whatsapp', '', 'x'), 'whatsapp');
+  assert.equal(sourceOf('', 'https://web.whatsapp.com/', 'x'), 'whatsapp');
+  assert.equal(sourceOf('', 'https://yandex.com.tr/', 'x'), 'yandex');
+  assert.equal(sourceOf('', 'https://ya.ru/', 'x'), 'yandex');
+  assert.equal(sourceOf('', 'https://notyandex.com/', 'x'), 'other');
   assert.equal(sourceOf('newsletter', '', 'x'), 'other');
 });
 
@@ -34,7 +39,7 @@ test('campos que suma: siempre conocidos por las reglas y a lo más 6', () => {
   assert.deepEqual(hitFields({ path: '/guias/', gated: false, newSession: false, source: 'direct', mobile: false }), ['v', 'p_guides']);
   for (const f of first) assert.ok(VISIT_KEYS.includes(f));
   const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
-  for (const k of VISIT_KEYS) assert.ok(rules.includes(`'${k}'`), `falta ${k} en firestore.rules`);
+  for (const k of [...VISIT_KEYS, ...HUMAN_KEYS]) assert.ok(rules.includes(`'${k}'`), `falta ${k} en firestore.rules`);
   assert.match(dayKey(new Date('2026-12-15T05:00:00Z')), /^2026-12-14$/);
 });
 
@@ -46,8 +51,22 @@ test('resumen del panel: totales y repartos de 7 días', () => {
     { day: '2026-11-01', v: 99, s: 99 },
   ], 30, now);
   assert.equal(h.series.length, 30);
-  assert.deepEqual(h.today, { views: 5, sessions: 3 });
-  assert.deepEqual(h.yesterday, { views: 4, sessions: 2 });
-  assert.deepEqual(h.week, { views: 9, sessions: 5 });
+  assert.deepEqual(h.today, { views: 5, sessions: 3, humans: null });
+  assert.deepEqual(h.yesterday, { views: 4, sessions: 2, humans: null });
+  assert.deepEqual(h.week, { views: 9, sessions: 5, humans: null });
   assert.deepEqual(h.sources[0], ['x', 3]);
+});
+
+test('personas: solo desde el primer día completo; antes queda sin dato', () => {
+  const h = summarizeHits([
+    { day: '2026-12-29', v: 9, s: 8, h: 3, h_src_google: 2, h_src_yandex: 1, src_direct: 5 },
+    { day: '2026-12-27', v: 4, s: 4, h: 1, h_src_direct: 1 },
+  ], 30, new Date('2026-12-29T18:00:00Z'));
+  assert.equal(h.today.humans, 3);
+  assert.equal(h.yesterday.humans, 0);
+  assert.equal(h.week.humans, 3);
+  assert.equal(h.series.at(-3).humans, null);
+  assert.deepEqual(h.humanSources, [['google', 2], ['yandex', 1]]);
+  assert.deepEqual(h.sources, [['direct', 5]]);
+  assert.equal(summarizeHits([], 30, new Date('2026-12-20T18:00:00Z')).week.humans, null);
 });

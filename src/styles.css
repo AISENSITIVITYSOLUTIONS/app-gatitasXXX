@@ -538,6 +538,10 @@ a.cam:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18p
 .share-row{display:flex;gap:8px;flex-wrap:wrap}
 .share-btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--paper);font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
 .share-btn:hover,.share-btn:focus-visible{border-color:var(--gold-2);color:var(--gold-2)}
+.channel{padding-top:28px}
+.channel-card{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:20px 24px;border:1px solid var(--line-2);border-radius:var(--r)}
+.channel-card b{font-size:17px}
+.channel-card p{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.6}
 .footer-follow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font-size:13px;color:var(--soft)}
 .footer-follow span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .footer-follow a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}

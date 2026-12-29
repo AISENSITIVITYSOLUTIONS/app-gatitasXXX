@@ -154,7 +154,8 @@ export const OFFERS = [
     link: '', image: '' },
   { id: 'chaturbate', name: 'Chaturbate', program: 'Chaturbate Affiliates', kind: 'cams', loginUrl: 'https://chaturbate.com/',
     es: { tag: 'Cámaras gratis', line: 'Salas abiertas sin pagar' }, en: { tag: 'Free cams', line: 'Open rooms, no payment' },
-    link: '', image: '' },
+    // tour=grq0 es la portada (revshare). El enlace de «mi sala» (tour=LQps&room=...) lleva a una sala vacía.
+    link: 'https://chaturbate.com/in/?tour=grq0&campaign=OpGlq&track=default', image: '' },
   { id: 'bongacams', name: 'BongaCams', program: 'BongaCash', kind: 'cams', loginUrl: 'https://bongacams.com/',
     es: { tag: 'Cámaras', line: 'Modelos de todo el mundo' }, en: { tag: 'Cams', line: 'Models from everywhere' },
     link: '', image: '' },

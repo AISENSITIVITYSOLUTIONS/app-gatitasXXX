@@ -40,7 +40,7 @@ En `src/config/affiliates.js`, la lista `OFFERS` tiene 10 etiquetas. Cada una ti
 | --- | --- |
 | Stripchat | Stripcash › Tools › Links |
 | Jerkmate | CrakRevenue › Offers › Jerkmate |
-| Chaturbate | https://chaturbate.com/affiliates/ |
+| Chaturbate | https://chaturbate.com/affiliates/ › Linking Codes › portada (`tour=grq0`, revshare); no el de «mi sala» |
 | BongaCams | BongaCash (https://bongacash.com/) |
 | CamSoda | CamSoda Affiliates |
 | Flirt4Free | Flirt4Free Affiliates |

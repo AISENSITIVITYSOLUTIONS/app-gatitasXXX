@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CLICK_KEYS, HUMAN_KEYS, VISIT_KEYS, dayKey, hitFields, pageOf, programOf, sourceOf } from '../src/lib/hits.js';
 import { summarizeHits } from '../src/lib/admin.js';
+import { OFFERS } from '../src/config/affiliates.js';
 
 test('origen de la visita: utm primero, luego el sitio que la mandó', () => {
   assert.equal(sourceOf('bluesky', 'https://www.google.com/', 'gatitasxxx18.com'), 'bluesky');
@@ -83,4 +84,13 @@ test('clics: a qué programa lleva cada enlace', () => {
   assert.equal(programOf('https://chaturbate.com/', offers), 'unpaid');
   const h = summarizeHits([{ day: '2026-12-29', c: 2, c_to_stripchat: 2, c_src_telegram: 2 }], 30, new Date('2026-12-29T18:00:00Z'));
   assert.deepEqual([h.clicks, h.clickSources, h.sources], [[['stripchat', 2]], [['telegram', 2]], []]);
+});
+
+test('la etiqueta de Chaturbate lleva el código de afiliado y se cuenta como chaturbate', () => {
+  const offer = OFFERS.find((o) => o.id === 'chaturbate');
+  const url = new URL(offer.link);
+  assert.equal(url.hostname, 'chaturbate.com');
+  assert.equal(url.searchParams.get('campaign'), 'OpGlq');
+  assert.equal(url.searchParams.has('room'), false);
+  assert.equal(programOf(offer.link, OFFERS), 'chaturbate');
 });

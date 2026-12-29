@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { HUMAN_KEYS, VISIT_KEYS, dayKey, hitFields, pageOf, sourceOf } from '../src/lib/hits.js';
+import { CLICK_KEYS, HUMAN_KEYS, VISIT_KEYS, dayKey, hitFields, pageOf, programOf, sourceOf } from '../src/lib/hits.js';
 import { summarizeHits } from '../src/lib/admin.js';
 
 test('origen de la visita: utm primero, luego el sitio que la mandó', () => {
@@ -39,7 +39,7 @@ test('campos que suma: siempre conocidos por las reglas y a lo más 6', () => {
   assert.deepEqual(hitFields({ path: '/guias/', gated: false, newSession: false, source: 'direct', mobile: false }), ['v', 'p_guides']);
   for (const f of first) assert.ok(VISIT_KEYS.includes(f));
   const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
-  for (const k of [...VISIT_KEYS, ...HUMAN_KEYS]) assert.ok(rules.includes(`'${k}'`), `falta ${k} en firestore.rules`);
+  for (const k of [...VISIT_KEYS, ...HUMAN_KEYS, ...CLICK_KEYS]) assert.ok(rules.includes(`'${k}'`), `falta ${k} en firestore.rules`);
   assert.match(dayKey(new Date('2026-12-15T05:00:00Z')), /^2026-12-14$/);
 });
 
@@ -69,4 +69,18 @@ test('personas: solo desde el primer día completo; antes queda sin dato', () =>
   assert.deepEqual(h.humanSources, [['google', 2], ['yandex', 1]]);
   assert.deepEqual(h.sources, [['direct', 5]]);
   assert.equal(summarizeHits([], 30, new Date('2026-12-20T18:00:00Z')).week.humans, null);
+});
+
+test('clics: a qué programa lleva cada enlace', () => {
+  assert.equal(programOf('https://go.whitetrafsa.com/api/goToTheTag?tag=girls&userId=x'), 'stripchat');
+  assert.equal(programOf('https://www.hd21.com/video/1'), 'tubeprofit');
+  assert.equal(programOf('https://jerkmate.com/'), 'unpaid');
+  assert.equal(programOf('https://patrocinador.test/'), 'other');
+  assert.equal(programOf('nada'), 'other');
+  const offers = [{ program: 'CrakRevenue (AI)', link: 'https://t.test/abc?aff=1' }, { program: 'Chaturbate Affiliates', link: 'https://chaturbate.com/in/?c=1', loginUrl: 'https://chaturbate.com/' }];
+  assert.equal(programOf('https://t.test/abc?aff=1&sub=2', offers), 'crakrevenue');
+  assert.equal(programOf('https://chaturbate.com/in/?c=1', offers), 'chaturbate');
+  assert.equal(programOf('https://chaturbate.com/', offers), 'unpaid');
+  const h = summarizeHits([{ day: '2026-12-29', c: 2, c_to_stripchat: 2, c_src_telegram: 2 }], 30, new Date('2026-12-29T18:00:00Z'));
+  assert.deepEqual([h.clicks, h.clickSources, h.sources], [[['stripchat', 2]], [['telegram', 2]], []]);
 });

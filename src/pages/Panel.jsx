@@ -111,6 +111,10 @@ export default function Panel({ page, lang }) {
               <div><h2>{o.sources}</h2><Table rows={hits.sources} /></div>
             </div>
             <div className="panel-split">
+              <div><h2>{o.clicks}</h2>{hits.clicks.length ? <Table rows={hits.clicks} /> : <p className="panel-note">{o.hNone}</p>}</div>
+              <div><h2>{o.clickSources}</h2>{hits.clickSources.length ? <Table rows={hits.clickSources} /> : <p className="panel-note">{o.hNone}</p>}</div>
+            </div>
+            <div className="panel-split">
               <div><h2>{o.pages}</h2><Table rows={hits.pages} /></div>
               <div><h2>{o.devices}</h2><Table rows={hits.devices} /></div>
             </div>

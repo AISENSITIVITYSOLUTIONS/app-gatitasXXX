@@ -7,7 +7,7 @@ import App from './App.jsx';
 import './styles.css';
 import { captureAttribution, readAttribution, withSubId } from './lib/attribution.js';
 import { track } from './lib/analytics.js';
-import { countVisit } from './lib/hits.js';
+import { countClick, countVisit } from './lib/hits.js';
 import { readAgeConfirmation } from './lib/age.js';
 import { SITE } from './config/site.js';
 
@@ -18,6 +18,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a[rel~="sponsored"]');
   if (!a) return;
   a.href = withSubId(a.href);
+  if (e.isTrusted) countClick(a.href);
   let host = '';
   try { host = new URL(a.href).hostname; } catch { /* nada */ }
   track('affiliate_click', { link_domain: host, traffic_source: readAttribution()?.utm_source || '(direct)' });

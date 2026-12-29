@@ -30,6 +30,8 @@ las bajas, ni los navegadores del equipo.
 - Correo diario: primero «Todas las visitas», luego Google Analytics.
 - `h` = personas: visitas con algún gesto (ratón, pantalla, teclado); `h_src_*` = su origen. `s - h` = probables
   robots, o alguien que salió sin tocar nada. Se mide completo desde el 28-dic-2026 (`HUMANS_SINCE`).
+- `c` = clics a sitios externos; `c_to_*` = programa (`unpaid` = enlaces sin código de afiliado); `c_src_*` = red de
+  la que llegó la visita. No cuenta clics dentro del widget de Stripchat. Se mide desde el 29-dic-2026.
 - `p_gate` = vistas del aviso de edad sin confirmar; sirve para ver cuántos se van ahí.
 - Las reglas (`firestore.rules`) solo permiten sumar 1 a campos conocidos del día actual.
 - Tras cambiar `Code.gs`: `clasp push` en `scripts/apps-script`.

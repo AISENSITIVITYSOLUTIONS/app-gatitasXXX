@@ -135,7 +135,7 @@ function readHits_() {
     yesterday: days[days.length - 1],
     week: { humans: days.slice(-7).some((d) => d.humans !== null) ? sum(days.slice(-7), 'humans') : null, sessions: sum(days.slice(-7), 'sessions'), views: sum(days.slice(-7), 'views') },
     month: { sessions: sum(days, 'sessions'), views: sum(days, 'views') },
-    sources: split('src_'), humanSources: split('h_src_'), pages: split('p_'), devices: split('d_'),
+    sources: split('src_'), humanSources: split('h_src_'), clicks: split('c_to_'), clickSources: split('c_src_'), pages: split('p_'), devices: split('d_'),
   };
 }
 
@@ -193,6 +193,8 @@ function emailHtml_(ga) {
     ${table('Por día', o.days.slice(-7).reverse().map((d) => [d.date, d.humans ?? '—', d.humans === null ? '—' : Math.max(0, d.sessions - d.humans), d.sessions, d.views, d.gate]), ['Día', 'Personas', 'Probables robots', 'Visitas', 'Páginas', 'Aviso de edad'])}
     ${table('De dónde llegan las personas (7 días)', o.humanSources, ['Origen', 'Personas'])}
     ${table('De dónde llegan todas las visitas (7 días)', o.sources, ['Origen', 'Visitas'])}
+    ${table('Clics a cada programa (7 días; «unpaid» = enlaces que aún no pagan)', o.clicks, ['Programa', 'Clics'])}
+    ${table('Desde qué red llegó quien dio clic (7 días)', o.clickSources, ['Origen', 'Clics'])}
     ${table('Secciones (7 días)', o.pages, ['Sección', 'Vistas'])}
     <h3 style="margin:26px 0 4px;font:600 15px sans-serif">Google Analytics</h3>
     <p style="font:13px sans-serif;color:#666;margin:0 0 8px">Solo cuenta a quienes aceptan cookies de analítica (por eso da menos).</p>

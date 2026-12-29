@@ -52,7 +52,7 @@ service cloud.firestore {
     }
 
     // Conteo propio de visitas sin cookies (src/lib/hits.js). Cualquiera puede sumar +1 a
-    // contadores conocidos del día (vistas, visitas, origen, sección, dispositivo, idioma, personas);
+    // contadores conocidos del día (vistas, visitas, origen, sección, dispositivo, idioma, personas, clics);
     // nadie puede restar, borrar ni escribir otros campos. Solo el admin lo lee.
     match /visits/{day} {
       function visitKeys() {
@@ -65,6 +65,12 @@ service cloud.firestore {
       function humanKeys() {
         return ['h', 'h_src_direct', 'h_src_google', 'h_src_bing', 'h_src_x', 'h_src_bluesky',
           'h_src_telegram', 'h_src_whatsapp', 'h_src_reddit', 'h_src_yandex', 'h_src_other'];
+      }
+      function clickKeys() {
+        return ['c', 'c_to_stripchat', 'c_to_tubeprofit', 'c_to_crakrevenue', 'c_to_chaturbate', 'c_to_unpaid',
+          'c_to_other', 'c_src_direct', 'c_src_google', 'c_src_bing', 'c_src_x',
+          'c_src_bluesky', 'c_src_telegram', 'c_src_whatsapp', 'c_src_reddit', 'c_src_yandex',
+          'c_src_other'];
       }
       function before(k) { return resource == null ? 0 : resource.data.get(k, 0); }
       function after(k) { return request.resource.data.get(k, 0); }
@@ -98,7 +104,17 @@ service cloud.firestore {
           && step('h_src_direct') && step('h_src_google') && step('h_src_bing') && step('h_src_x') && step('h_src_bluesky')
           && step('h_src_telegram') && step('h_src_whatsapp') && step('h_src_reddit') && step('h_src_yandex') && step('h_src_other');
       }
-      allow create, update: if dayOk() && (viewOk() || humanOk());
+      // Clic en un enlace externo: c +1, su programa y su origen, nada más.
+      function clickOk() {
+        return changed().hasOnly(clickKeys())
+          && changed().size() == 3
+          && after('c') == before('c') + 1
+          && step('c_to_stripchat') && step('c_to_tubeprofit') && step('c_to_crakrevenue') && step('c_to_chaturbate')
+          && step('c_to_unpaid') && step('c_to_other') && step('c_src_direct') && step('c_src_google')
+          && step('c_src_bing') && step('c_src_x') && step('c_src_bluesky') && step('c_src_telegram')
+          && step('c_src_whatsapp') && step('c_src_reddit') && step('c_src_yandex') && step('c_src_other');
+      }
+      allow create, update: if dayOk() && (viewOk() || humanOk() || clickOk());
       allow read: if isAdmin();
       allow delete: if false;
     }

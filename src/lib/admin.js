@@ -103,6 +103,6 @@ export function summarizeHits(docs, days = 30, now = new Date()) {
     yesterday: { views: series[series.length - 2]?.views || 0, sessions: series[series.length - 2]?.sessions || 0, humans: series[series.length - 2]?.humans ?? null },
     week: { views: sum(last7, 'views'), sessions: sum(last7, 'sessions'), humans: addHumans(last7) },
     month: { views: sum(series, 'views'), sessions: sum(series, 'sessions') },
-    sources: split('src_'), humanSources: split('h_src_'), pages: split('p_'), devices: split('d_'), langs: split('l_'),
+    sources: split('src_'), humanSources: split('h_src_'), clicks: split('c_to_'), clickSources: split('c_src_'), pages: split('p_'), devices: split('d_'), langs: split('l_'),
   };
 }

@@ -93,7 +93,7 @@ for (const s of SHARES) {
   const desc = UI.es.meta.homeDesc;
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(s.title)} · ${esc(SITE.name)} (18+)</title><meta name="robots" content="noindex, follow"><meta name="rating" content="${RTA_LABEL}">
-<link rel="canonical" href="${to}"><meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE.url}/s/${s.slug}/"><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:title" content="${esc(s.title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE.url}/s/${s.slug}/">
 <meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

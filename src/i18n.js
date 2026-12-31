@@ -87,6 +87,8 @@ export const UI = {
     age: {
       title: ['Solo para', 'adultos.'],
       text: 'Este sitio contiene material sexualmente explícito, solo para personas mayores de edad.',
+      teaser: 'Cámaras en vivo, cientos de videos y citas en un solo lugar. Mirar es gratis.',
+      perks: ['🔴 En vivo ahora', '🎬 +400 videos', '🔒 Discreto', '💸 Gratis para mirar'],
       confirm: 'Al entrar confirmas que:',
       items: [
         ['tienes ', '18 años o más', ', o la mayoría de edad que marque la ley de tu lugar si es mayor;'],
@@ -287,6 +289,8 @@ export const UI = {
     age: {
       title: ['Adults', 'only.'],
       text: 'This site contains sexually explicit material, for adults only.',
+      teaser: 'Live cams, hundreds of videos and dating in one place. Watching is free.',
+      perks: ['🔴 Live now', '🎬 400+ videos', '🔒 Discreet', '💸 Free to watch'],
       confirm: 'By entering you confirm that:',
       items: [
         ['you are ', '18 years or older', ', or the age of majority where you live if it is higher;'],

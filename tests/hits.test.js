@@ -74,6 +74,7 @@ test('personas: solo desde el primer día completo; antes queda sin dato', () =>
 
 test('clics: a qué programa lleva cada enlace', () => {
   assert.equal(programOf('https://go.whitetrafsa.com/api/goToTheTag?tag=girls&userId=x'), 'stripchat');
+  assert.equal(programOf('https://go.septaent.com/api/goToTheTag?tag=girls&userId=x'), 'stripchat');
   assert.equal(programOf('https://www.hd21.com/video/1'), 'tubeprofit');
   assert.equal(programOf('https://jerkmate.com/'), 'unpaid');
   assert.equal(programOf('https://patrocinador.test/'), 'other');

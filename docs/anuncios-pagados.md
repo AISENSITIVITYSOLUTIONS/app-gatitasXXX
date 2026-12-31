@@ -25,7 +25,7 @@ Las macros entre llaves las reemplaza la red. Si su panel muestra otro nombre de
 El postback es servidor a servidor: Stripcash avisa a la red cuando hay registro/venta. No toca el sitio.
 
 1. En Stripcash › Tools/Postback, ver el nombre del parámetro de sub-ID que acepta el enlace (p. ej. `sourceId`, `subid`, `p1`).
-2. Poner ese nombre en `SUBID_PARAMS` de `src/config/ads.js` (`'go.whitetrafsa.com': '<nombre>'`), compilar y publicar. Desde ahí el sitio añade el `cid` a los enlaces de Stripcash al hacer clic.
+2. Poner ese nombre en `SUBID_PARAMS` de `src/config/ads.js` (`'go.septaent.com': '<nombre>'`), compilar y publicar. Desde ahí el sitio añade el `cid` a los enlaces de Stripcash al hacer clic.
 3. En la red, crear la meta de conversión y copiar su URL de postback; pegarla en Stripcash poniendo su macro de sub-ID donde va el clic:
    - ExoClick: Conversion tracking › New goal → `https://s.magsrv.com/tag.php?goal=<GOAL_ID>&tag=<subid de Stripcash>`.
    - TrafficStars: Tracking › S2S → URL con `key` de la cuenta y `clickid=<subid>`.

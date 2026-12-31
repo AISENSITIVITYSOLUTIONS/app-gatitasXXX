@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-31 — dominio nuevo de los enlaces de Stripcash
+
+- Los enlaces y el widget de Stripchat usan septaent.com, como pide el aviso de Stripcash del 28-dic. El identificador de afiliado es el mismo.
+- El conteo de clics reconoce el dominio nuevo y el anterior.
+
 ## 2026-12-27 — personas y probables robots por separado
 
 - El panel y el correo diario muestran cuántas visitas fueron de personas (hubo algún gesto) y cuántas son probables robots.

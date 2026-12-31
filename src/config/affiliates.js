@@ -65,9 +65,9 @@ export const AFFILIATES = [
     // Sección de modelos en vivo: el widget Universal con botones de categoría (LIVE_TAGS).
     offers: 'cams',
     signup: 'https://stripcash.com/',
-    link: 'https://go.whitetrafsa.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540',
+    link: 'https://go.septaent.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540',
     // Widget oficial «Universal» de Stripcash (Ad Creatives Builder): modelos en vivo.
-    widgetUrl: 'https://creative.whitetrafsa.com/widgets/v4/Universal?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540&tag=girls',
+    widgetUrl: 'https://creative.septaent.com/widgets/v4/Universal?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540&tag=girls',
     adCode: '',
     height: 560,
   },
@@ -123,7 +123,7 @@ export function liveUrls(slot, tag) {
     w.searchParams.set('tag', tag);
     out.frame = w.toString();
     const userId = w.searchParams.get('userId');
-    if (userId) out.link = `https://go.whitetrafsa.com/api/goToTheTag?tag=${encodeURIComponent(tag)}&userId=${userId}`;
+    if (userId) out.link = `https://go.septaent.com/api/goToTheTag?tag=${encodeURIComponent(tag)}&userId=${userId}`;
   } catch { /* sin widget */ }
   return out;
 }
@@ -148,7 +148,7 @@ export const tagText = (x, lang = 'es') => x[lang] || LOCALES[lang]?.tags[x.tag]
 export const OFFERS = [
   { id: 'stripchat', name: 'Stripchat', program: 'Stripcash', kind: 'cams', loginUrl: 'https://stripchat.com/',
     es: { tag: 'Cámaras en vivo', line: 'Miles de shows ahora' }, en: { tag: 'Live cams', line: 'Thousands of shows now' },
-    link: 'https://go.whitetrafsa.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540', image: '' },
+    link: 'https://go.septaent.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540', image: '' },
   { id: 'jerkmate', name: 'Jerkmate', program: 'CrakRevenue', kind: 'cams', loginUrl: 'https://jerkmate.com/',
     es: { tag: 'Cámaras 1 a 1', line: 'Te empareja con una modelo' }, en: { tag: '1-on-1 cams', line: 'Matches you with a model' },
     link: '', image: '' },

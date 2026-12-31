@@ -35,7 +35,7 @@ export function programOf(href, offers = OFFERS) {
   try { u = new URL(href); } catch { return 'other'; }
   const same = (link) => { try { const l = new URL(link); return l.hostname === u.hostname && l.pathname === u.pathname; } catch { return false; } };
   const host = u.hostname.replace(/^www\./, '');
-  if (/(^|\.)whitetrafsa\.com$/.test(host)) return 'stripchat';
+  if (/(^|\.)(septaent|whitetrafsa)\.com$/.test(host)) return 'stripchat';
   if (VIDEO_SITES.some((s) => new URL(s.loginUrl).hostname.replace(/^www\./, '') === host)) return 'tubeprofit';
   const paid = offers.find((o) => same(o.link));
   if (paid) return PROGRAMS.find((p) => paid.program.toLowerCase().startsWith(p)) || 'other';

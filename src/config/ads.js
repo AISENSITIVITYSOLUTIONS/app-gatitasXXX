@@ -34,5 +34,5 @@ export function adLandingUrl(networkId, campaign = 'prueba-mx', base = LANDING) 
 // Vacío = no se añade nada. Llénalo con el nombre exacto que indique el panel del
 // programa (p. ej. Stripcash › Tools › Postback) antes de activar postbacks.
 export const SUBID_PARAMS = {
-  // 'go.whitetrafsa.com': 'sourceId',
+  // 'go.septaent.com': 'sourceId',
 };

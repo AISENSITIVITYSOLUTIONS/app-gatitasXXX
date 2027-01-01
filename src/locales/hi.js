@@ -154,7 +154,7 @@ export default {
   },
   offers: {
     stripchat: { tag: 'लाइव कैम', line: 'अभी हज़ारों शो चल रहे हैं' },
-    jerkmate: { tag: '1-ऑन-1 कैम', line: 'आपको एक मॉडल से मिलाता है' },
+    jerkmate: { tag: 'कैम', line: 'प्रीमियम कैम साइट' },
     chaturbate: { tag: 'मुफ़्त कैम', line: 'खुले रूम, बिना भुगतान' },
     bongacams: { tag: 'कैम', line: 'दुनिया भर की मॉडल' },
     camsoda: { tag: 'लाइव शो', line: 'शो और लाइव गेम' },

@@ -21,7 +21,7 @@ export default function OfferGrid({ lang = 'es', list = 'offers' }) {
       {items.map((offer) => {
         const o = offerView(offer, lang);
         const body = <>
-          <span className={`offer-cover kind-${o.kind}`}>
+          <span className={`offer-cover kind-${o.kind}${o.official ? ' is-banner' : ''}`}>
             {o.image
               ? <img src={o.image} alt="" width="800" height="400" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
               : <svg viewBox="0 0 24 24" aria-hidden="true">{GLYPH[o.kind]}</svg>}

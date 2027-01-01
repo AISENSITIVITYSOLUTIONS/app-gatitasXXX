@@ -140,40 +140,47 @@ export const tagText = (x, lang = 'es') => x[lang] || LOCALES[lang]?.tags[x.tag]
 //   image     Opcional: dirección https de un banner o logotipo OFICIAL sacado de las
 //             herramientas promocionales del programa (Promo Tools / Banners). Sin
 //             imagen se muestra la portada propia de `public/portadas/<id>.webp`.
+//   ownCover  `false` si la oferta prohíbe imágenes propias y no da banner: se ve solo el ícono.
 //   loginUrl  Página pública del sitio. Mientras no haya `link`, la etiqueta y el menú
 //             «Iniciar sesión» abren esta página (no paga comisión). Con `link`, se usa
 //             siempre el enlace de afiliado.
 //   program   Programa de afiliados donde se consigue el enlace (ver docs/afiliados.md).
 // Nunca uses imágenes copiadas de otros sitios ni palabras que sugieran menores.
+// Enlaces de CrakRevenue: cuenta 430240, sin el parámetro `po` (abre ventanas emergentes).
 export const OFFERS = [
   { id: 'stripchat', name: 'Stripchat', program: 'Stripcash', kind: 'cams', loginUrl: 'https://stripchat.com/',
     es: { tag: 'Cámaras en vivo', line: 'Miles de shows ahora' }, en: { tag: 'Live cams', line: 'Thousands of shows now' },
     link: 'https://go.septaent.com?userId=63638e0c32037af8f4282e988b476d58fad09a8243daf3bcd24426452fdf2540', image: '' },
   { id: 'jerkmate', name: 'Jerkmate', program: 'CrakRevenue', kind: 'cams', loginUrl: 'https://jerkmate.com/',
-    es: { tag: 'Cámaras 1 a 1', line: 'Te empareja con una modelo' }, en: { tag: '1-on-1 cams', line: 'Matches you with a model' },
-    link: '', image: '' },
+    es: { tag: 'Cámaras', line: 'Sitio de cámaras premium' }, en: { tag: 'Cams', line: 'Premium cam site' },
+    // Regla de la oferta: nada de imágenes ni textos propios sin aprobación. Banner oficial (Ad Tools) y
+    // texto tomado de la descripción oficial («Premium cam site»).
+    link: 'https://t.ajrkmx7.com/430240/6224/0?aff_sub5=SF_006OG000004lmDN', image: 'https://www.imglnky.com/6224/DESIGN-19806_Neon_300100_6.gif' },
   { id: 'chaturbate', name: 'Chaturbate', program: 'Chaturbate Affiliates', kind: 'cams', loginUrl: 'https://chaturbate.com/',
     es: { tag: 'Cámaras gratis', line: 'Salas abiertas sin pagar' }, en: { tag: 'Free cams', line: 'Open rooms, no payment' },
     // tour=grq0 es la portada (revshare). El enlace de «mi sala» (tour=LQps&room=...) lleva a una sala vacía.
     link: 'https://chaturbate.com/in/?tour=grq0&campaign=OpGlq&track=default', image: '' },
-  { id: 'bongacams', name: 'BongaCams', program: 'BongaCash', kind: 'cams', loginUrl: 'https://bongacams.com/',
+  { id: 'bongacams', name: 'BongaCams', program: 'CrakRevenue (BongaCams)', kind: 'cams', loginUrl: 'https://bongacams.com/',
     es: { tag: 'Cámaras', line: 'Modelos de todo el mundo' }, en: { tag: 'Cams', line: 'Models from everywhere' },
-    link: '', image: '' },
+    // «No Third-Party Creatives» y la oferta no trae banners: se muestra el ícono, sin portada propia.
+    link: 'https://t.camsk5.com/430240/7683/0?aff_sub5=SF_006OG000004lmDN', image: '', ownCover: false },
   { id: 'camsoda', name: 'CamSoda', program: 'CamSoda Affiliates', kind: 'cams', loginUrl: 'https://www.camsoda.com/',
     es: { tag: 'Shows en vivo', line: 'Shows y juegos en directo' }, en: { tag: 'Live shows', line: 'Shows and live games' },
     link: '', image: '' },
-  { id: 'flirt4free', name: 'Flirt4Free', program: 'Flirt4Free Affiliates', kind: 'cams', loginUrl: 'https://www.flirt4free.com/',
+  { id: 'flirt4free', name: 'Flirt4Free', program: 'CrakRevenue (Flirt4Free)', kind: 'cams', loginUrl: 'https://www.flirt4free.com/',
     es: { tag: 'Shows privados', line: 'Cámaras en HD' }, en: { tag: 'Private shows', line: 'HD cams' },
-    link: '', image: '' },
+    link: 'https://t.camsk5.com/430240/6177?aff_sub5=SF_006OG000004lmDN', image: '' },
   { id: 'citas', name: 'Citas', program: 'CrakRevenue (Dating Smartlink)', kind: 'dating',
     es: { name: 'Citas', tag: 'Citas adultas', line: 'Conoce gente cerca de ti' }, en: { name: 'Dating', tag: 'Adult dating', line: 'Meet people near you' },
-    link: '', image: '' },
+    link: 'https://t.datsk9.com/430240/9986/0?target=listing&aff_sub5=SF_006OG000004lmDN', image: '' },
   { id: 'ia', name: 'Compañía IA', program: 'CrakRevenue (AI)', kind: 'ai',
     es: { name: 'Compañía IA', tag: 'Chat con IA', line: 'Personajes virtuales +18' }, en: { name: 'AI companion', tag: 'AI chat', line: '18+ virtual characters' },
-    link: '', image: '' },
+    // Oferta: Girlfriend GPT (acepta 245 países).
+    link: 'https://t.vlmai-5.com/430240/7477?aff_sub5=SF_006OG000004lmDN', image: '' },
   { id: 'juegos', name: 'Juegos', program: 'CrakRevenue (Games)', kind: 'games',
     es: { name: 'Juegos', tag: 'Juegos para adultos', line: 'Gratis en el navegador' }, en: { name: 'Games', tag: 'Adult games', line: 'Free in your browser' },
-    link: '', image: '' },
+    // Oferta: Pornstar Harem, con actrices reales. No usar juegos hentai.
+    link: 'https://t.mbagm.link/430240/8403/0?aff_sub5=SF_006OG000004lmDN', image: '' },
   { id: 'videos-hd', name: 'Videos HD', program: 'TubeProfit', kind: 'videos',
     es: { name: 'Videos HD', tag: 'Videos', line: 'Videos completos en HD' }, en: { name: 'HD videos', tag: 'Videos', line: 'Full-length HD videos' },
     link: '', image: '' },
@@ -227,6 +234,7 @@ export function offerView(offer, lang = 'es') {
     name: t.name || offer.name, tag: t.tag, line: t.line,
     href: isHttps(offer.link) ? offer.link : (isHttps(offer.loginUrl) ? offer.loginUrl : ''),
     affiliate: isHttps(offer.link),
-    image: isHttps(offer.image) ? offer.image : (COVERS.has(offer.id) ? `/portadas/${offer.id}.webp` : ''),
+    official: isHttps(offer.image),
+    image: isHttps(offer.image) ? offer.image : (COVERS.has(offer.id) && offer.ownCover !== false ? `/portadas/${offer.id}.webp` : ''),
   };
 }

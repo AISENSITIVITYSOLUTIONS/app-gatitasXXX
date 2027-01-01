@@ -154,7 +154,7 @@ export default {
   },
   offers: {
     stripchat: { tag: '真人直播', line: '数千场直播进行中' },
-    jerkmate: { tag: '一对一直播', line: '为你匹配主播' },
+    jerkmate: { tag: '直播', line: '高级直播网站' },
     chaturbate: { tag: '免费直播', line: '公开房间，无需付费' },
     bongacams: { tag: '直播', line: '来自世界各地的主播' },
     camsoda: { tag: '现场表演', line: '直播表演与互动游戏' },

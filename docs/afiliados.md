@@ -27,7 +27,8 @@ Mientras no pegues enlaces, la sección «Videos» ya muestra Winporn, HD21 y Ye
 
 1. Regístrate en https://www.crakrevenue.com/ (pago neto 30, mínimo US$100 por Paxum/cheque o US$500 por transferencia).
 2. En **Smartlinks** genera un Smartlink (por ejemplo, de cámaras o citas) → `link`. El Smartlink elige la oferta según el país y dispositivo del visitante.
-3. Si quieres un banner o widget (Promo Tools), su `src` va en `widgetUrl` o su código en `adCode`.
+3. Apaga **Pop-Unders** antes de copiar cada enlace: si trae `po=`, abre ventanas emergentes.
+4. Si quieres un banner o widget (Promo Tools), su `src` va en `widgetUrl` o su código en `adCode`.
 
 ## 4. Las 10 etiquetas de «Más para adultos» y los botones de la barra
 
@@ -39,14 +40,14 @@ En `src/config/affiliates.js`, la lista `OFFERS` tiene 10 etiquetas. Cada una ti
 | Etiqueta | Dónde sacar el enlace |
 | --- | --- |
 | Stripchat | Stripcash › Tools › Links |
-| Jerkmate | CrakRevenue › Offers › Jerkmate |
+| Jerkmate | CrakRevenue › Offers › Jerkmate - Revshare Lifetime (6224); solo banners y textos oficiales |
 | Chaturbate | https://chaturbate.com/affiliates/ › Linking Codes › portada (`tour=grq0`, revshare); no el de «mi sala» |
-| BongaCams | BongaCash (https://bongacash.com/) |
+| BongaCams | CrakRevenue › Offers › Bongacams - Revshare Lifetime (7683); sin imágenes propias |
 | CamSoda | CamSoda Affiliates |
-| Flirt4Free | Flirt4Free Affiliates |
-| Citas | CrakRevenue › Smartlinks › Dating |
-| Compañía IA | CrakRevenue › oferta de AI companion |
-| Juegos | CrakRevenue › oferta de juegos para adultos |
+| Flirt4Free | CrakRevenue › Offers › Flirt4Free - Revshare (4490) |
+| Citas | CrakRevenue › Smartlinks › Dating (9986), método «Listing» |
+| Compañía IA | CrakRevenue › Offers › Girlfriend GPT - PPS (10046) |
+| Juegos | CrakRevenue › Offers › Pornstar Harem - Revshare Lifetime (8403) |
 | Videos HD | TubeProfit › enlace de tráfico |
 
 Botones de la barra: **Iniciar sesión** y **Regístrate** son cuentas propias de GatitasXXX (Firebase Authentication, ver `src/config/firebase.js`). La sección «Videos» pide cuenta.

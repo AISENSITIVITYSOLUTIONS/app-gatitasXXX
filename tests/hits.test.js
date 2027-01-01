@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CLICK_KEYS, HUMAN_KEYS, VISIT_KEYS, dayKey, hitFields, pageOf, programOf, sourceOf } from '../src/lib/hits.js';
 import { summarizeHits } from '../src/lib/admin.js';
-import { OFFERS } from '../src/config/affiliates.js';
+import { OFFERS, offerView } from '../src/config/affiliates.js';
 
 test('origen de la visita: utm primero, luego el sitio que la mandó', () => {
   assert.equal(sourceOf('bluesky', 'https://www.google.com/', 'gatitasxxx18.com'), 'bluesky');
@@ -94,4 +94,17 @@ test('la etiqueta de Chaturbate lleva el código de afiliado y se cuenta como ch
   assert.equal(url.searchParams.get('campaign'), 'OpGlq');
   assert.equal(url.searchParams.has('room'), false);
   assert.equal(programOf(offer.link, OFFERS), 'chaturbate');
+});
+
+test('las ofertas de CrakRevenue llevan su enlace, sin ventanas emergentes, y se cuentan en su programa', () => {
+  for (const id of ['jerkmate', 'bongacams', 'flirt4free', 'citas', 'ia', 'juegos']) {
+    const o = OFFERS.find((x) => x.id === id);
+    const u = new URL(o.link);
+    assert.equal(u.pathname.split('/')[1], '430240', id);
+    assert.equal(u.searchParams.has('po'), false, id);
+    assert.equal(programOf(o.link), 'crakrevenue', id);
+  }
+  const view = (id) => offerView(OFFERS.find((x) => x.id === id));
+  assert.equal(view('bongacams').image, '');
+  assert.equal(view('jerkmate').official, true);
 });

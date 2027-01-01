@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-31 — seis ofertas de CrakRevenue con comisión
+
+- Jerkmate, BongaCams, Flirt4Free, citas, compañía con IA y juegos llevan enlace de afiliado, sin ventanas emergentes.
+- Jerkmate usa su banner y su texto oficiales; BongaCams se muestra sin imagen propia, como piden sus reglas.
+
 ## 2026-12-31 — dominio nuevo de los enlaces de Stripcash
 
 - Los enlaces y el widget de Stripchat usan septaent.com, como pide el aviso de Stripcash del 28-dic. El identificador de afiliado es el mismo.
